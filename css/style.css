@@ -26,6 +26,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; }
 h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 1.5rem; }
 h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); margin: 3rem 0 1rem; }
 h3 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+h2.job { margin: 0 0 0.35rem; font-size: 1.35rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: var(--panel); padding: 0.5rem 0.9rem; border-radius: 6px; }
 .skip:focus { top: 0.75rem; }
