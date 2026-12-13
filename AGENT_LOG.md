@@ -37,3 +37,22 @@ Replace the static staircase on the home page with a 3D version that visitors ca
 - Added `js/stairs3d.js`: a 3D staircase loop with an orthographic camera. Dragging rotates it; on release it eases back to the resting angle. Hovering a pillar or its label lifts the pillar and adds an amber glow; on touch screens a tap highlights the pillar before opening the page. Dotted leader lines follow the pillars as they move.
 - The static SVG staircase stays in the page as the fallback when WebGL or JavaScript is unavailable.
 - Checked the layout at 1440 × 900, 390 × 844 and 844 × 390 with screenshots.
+
+## 2026-12-12 (third session)
+
+- **Agent:** Claude (claude.ai chat with GitHub access)
+- **Model:** Opus 5.5
+
+### What was asked
+
+Restyle the site after comparing four colour studies (the olive version was chosen): Times New Roman throughout, a grainy textured background with a soft gradient, more detailed stairs, a pillar that lights up from inside with a slight lift on hover, labels that hide while the staircase is rotating, a Contact button with email and LinkedIn icons, the current location in the top right, and a background that responds while rotating.
+
+### What was changed
+
+- New palette (off-white #F7F5F1, viridian text #344945, olive accent #6F6C43) and Times New Roman on every page; the Figtree web font was removed.
+- A film-grain texture over every page; an olive radial gradient behind the staircase on the home page that grows slightly while the staircase rotates.
+- Stairs: thin outlines on every step and pillar, lighter stone, and pillar bottoms that fade out.
+- Hover: the whole pillar lights up from inside and lifts slightly.
+- Labels and leader lines fade out while rotating and return 0.5 s after the staircase settles.
+- Footer replaced with a Contact button that opens email and LinkedIn links; "Champaign, Illinois" added in the top right.
+- Checked at 1440 × 900 and 390 × 844, plus the BigCurry and About pages.
