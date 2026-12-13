@@ -23,106 +23,98 @@ camera.position.set(40, 40, 40);
 camera.lookAt(0, 0, 0);
 camera.updateMatrixWorld();
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6c43, 0.95));
-const sun = new THREE.DirectionalLight(0xfffbf0, 1.6);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6c43, 0.8));
+const sun = new THREE.DirectionalLight(0xfffbf0, 2.0);
 sun.position.set(0.25, 1, 0.85);
 scene.add(sun);
 
 // ---------- geometry ----------
-const L = 8;          // distance between pillar centres
-const P = 2;          // pillar width
-const W = 1.6;        // stair width
-const N = 14;         // steps per flight
-const RISE = 1;       // height gained per flight
-const FLOOR = -3.2;   // where pillars fade out
+// A Penrose staircase: one ring of stone columns that climbs a step at every
+// column and still seems to close on itself. The trick only works through an
+// orthographic camera looking along (1, 1, 1): the ring is really a spiral
+// whose end sits exactly in front of its start, offset by (R, R, R).
+// Drag it away from that angle and the gap shows.
+const SIDES = [8, 7, 4, 3];          // columns along +x, +z, -x, -z
+const STEPS = SIDES.reduce((a, b) => a + b, 0);
+const R = SIDES[0] - SIDES[2];       // = SIDES[1] - SIDES[3], the hidden offset
+const RISE = R / STEPS;              // height of one step
+const DEPTH = 7;                     // how far each column reaches down
 
-const corners = {
-  about:    { x: 0, z: 0, top: 3 },
-  work:     { x: L, z: 0, top: 2 },
-  projects: { x: 0, z: L, top: 2 },
-  more:     { x: L, z: L, top: 1 },
-};
+const cells = [];
+{
+  const dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  let x = 0, z = 0, i = 0;
+  SIDES.forEach((n, side) => {
+    for (let k = 0; k < n; k++) {
+      cells.push({ x, z, top: i * RISE, side, k });
+      x += dirs[side][0]; z += dirs[side][1]; i++;
+    }
+  });
+}
 
-// Brighter near the top, fading into the background below.
-function shade(geo) {
+// Light at the top of each column, fading out towards its foot.
+function shade(geo, top) {
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
   for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    const t = THREE.MathUtils.smoothstep(y, FLOOR + 0.2, 3.2);
-    const v = 0.5 + 0.5 * t;
+    const t = THREE.MathUtils.clamp(1 - (top - pos.getY(i)) / DEPTH, 0, 1);
+    const v = 0.35 + 0.65 * Math.pow(t, 1.4);
     colors[i * 3] = v; colors[i * 3 + 1] = v; colors[i * 3 + 2] = v;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   return geo;
 }
 
-function box(w, h, d, x, y, z) {
-  const g = new THREE.BoxGeometry(w, h, d);
-  g.translate(x, y, z);
-  return shade(g);
-}
-
-const stone = new THREE.MeshLambertMaterial({ color: 0xe6e2d8, vertexColors: true });
+const STONE = new THREE.Color(0xe6e2d8);
+const stone = new THREE.MeshLambertMaterial({ color: STONE, vertexColors: true });
 const lineMat = new THREE.LineBasicMaterial({ color: 0x344945, transparent: true, opacity: 0.45 });
-const edgesOf = (w, h, d, x, y, z) => new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d).translate(x, y, z)), lineMat);
 const root = new THREE.Group();
-root.position.set(-L / 2, -1, -L / 2);
 const spin = new THREE.Group();
 spin.add(root);
 scene.add(spin);
 
-// Flights: each climbs RISE from the lower pillar to the higher one.
-function flight(from, to) {
-  const a = corners[from], b = corners[to];
-  const dx = Math.sign(b.x - a.x), dz = Math.sign(b.z - a.z);
-  const run = L - P;
-  const tread = run / N;
-  for (let i = 0; i < N; i++) {
-    const along = P / 2 + (i + 0.5) * tread;
-    const top = a.top + ((i + 1) * RISE) / N;
-    const bottom = a.top - 1.4 + (i * RISE) / N;
-    const cx = a.x + dx * along, cz = a.z + dz * along;
-    const w = dx ? tread + 0.002 : W;
-    const d = dz ? tread + 0.002 : W;
-    root.add(new THREE.Mesh(box(w, top - bottom, d, cx, (top + bottom) / 2, cz), stone));
-    root.add(edgesOf(w, top - bottom, d, cx, (top + bottom) / 2, cz));
-  }
+// centre the ring on the rotation axis
+{
+  const xs = cells.map((c) => c.x), zs = cells.map((c) => c.z);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+  root.position.set(-cx, -R / 2, -cz);
 }
-flight('more', 'work');
-flight('more', 'projects');
-flight('work', 'about');
-flight('projects', 'about');
 
-// Pillars: on hover the whole block lights up, as if lit from inside.
+// Corner columns are the four links.
+const cornerIndex = { about: 0, work: SIDES[0], more: SIDES[0] + SIDES[1], projects: SIDES[0] + SIDES[1] + SIDES[2] };
+const keyOfIndex = {};
+for (const [key, i] of Object.entries(cornerIndex)) keyOfIndex[i] = key;
+
 const pillars = {};
-for (const [key, c] of Object.entries(corners)) {
+const pickables = [];
+cells.forEach((c, i) => {
   const group = new THREE.Group();
   group.position.set(c.x, 0, c.z);
-  const h = c.top - FLOOR;
-  const geo = box(P, h, P, 0, FLOOR + h / 2, 0);
-  const mat = new THREE.MeshLambertMaterial({ color: 0xe6e2d8, vertexColors: true, emissive: 0xf1edc4, emissiveIntensity: 0 });
+  const geo = shade(new THREE.BoxGeometry(1, DEPTH, 1).translate(0, c.top - DEPTH / 2, 0), c.top);
+  const key = keyOfIndex[i];
+  const mat = key ? new THREE.MeshLambertMaterial({ color: STONE.clone(), vertexColors: true, emissive: 0xf3efd2, emissiveIntensity: 0 }) : stone;
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.userData.key = key;
   group.add(mesh);
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x344945, transparent: true, opacity: 0.45 });
-  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(P, h, P).translate(0, FLOOR + h / 2, 0)), edgeMat));
+  const edgeMat = key ? lineMat.clone() : lineMat;
+  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, DEPTH, 1).translate(0, c.top - DEPTH / 2, 0)), edgeMat));
   root.add(group);
-  pillars[key] = { group, mesh, mat, edgeMat, anchor: new THREE.Vector3(0, c.top + 0.02, 0), lift: 0, glow: 0, kick: 0 };
-}
-const INK = new THREE.Color(0x344945), LIT = new THREE.Color(0xfff8d8);
-const pickables = Object.values(pillars).map((p) => p.mesh);
+  if (key) {
+    mesh.userData.key = key;
+    pickables.push(mesh);
+    pillars[key] = { group, mesh, mat, edgeMat, anchor: new THREE.Vector3(0, c.top + 0.01, 0), lift: 0, glow: 0, kick: 0 };
+  }
+});
+const INK = new THREE.Color(0x344945), LIT = new THREE.Color(0xfbf6dc);
+const BRIGHT = new THREE.Color(0xfffdf2);
 
 // ---------- sizing ----------
-// Fit the staircase (at its resting angle) into the .fitbox area.
-// Ignore the faded pillar bottoms when fitting: use the visible height range.
 function viewExtent() {
   const pts = [];
   root.updateMatrixWorld(true);
-  for (const p of Object.values(pillars)) {
-    for (const y of [p.anchor.y, -1.6]) {
-      for (const sx of [-P / 2, P / 2]) for (const sz of [-P / 2, P / 2]) {
-        pts.push(p.group.localToWorld(new THREE.Vector3(sx, y, sz)).applyMatrix4(camera.matrixWorldInverse));
+  for (const c of cells) {
+    for (const y of [c.top, c.top - 2.4]) {
+      for (const sx of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
+        pts.push(root.localToWorld(new THREE.Vector3(c.x + sx, y, c.z + sz)).applyMatrix4(camera.matrixWorldInverse));
       }
     }
   }
@@ -250,16 +242,19 @@ canvas.addEventListener('pointermove', (e) => {
     setActive(pick(e.clientX, e.clientY));
   }
 });
-let rotateTimer = 0, waitingToSettle = false;
+let rotateTimer = 0;
 function startRotating() {
   clearTimeout(rotateTimer);
-  waitingToSettle = false;
   document.body.classList.add('rotating');
 }
 function endDrag(e) {
   if (!dragging) return;
   dragging = false;
-  if (moved > 4) waitingToSettle = true;
+  if (moved > 4) {
+    vel = 0;
+    clearTimeout(rotateTimer);
+    rotateTimer = setTimeout(() => document.body.classList.remove('rotating'), 100);
+  }
   stage.classList.remove('dragging');
   if (!touch.matches && e && e.type === 'pointerup') setActive(pick(e.clientX, e.clientY));
   canvas.style.cursor = active ? 'pointer' : 'grab';
@@ -290,31 +285,19 @@ window.addEventListener('pageshow', () => setActive(null));
 const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05);
-  if (!dragging) {
-    // drift, then ease back to the resting angle the short way round
-    yaw += vel;
-    vel *= Math.pow(0.02, dt);
-    yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
-    if (Math.abs(vel) < 0.002) yaw += (0 - yaw) * (1 - Math.pow(0.003, dt));
-    // labels come back half a second after the staircase has settled
-    if (waitingToSettle && Math.abs(yaw) < 0.004 && Math.abs(vel) < 0.002) {
-      waitingToSettle = false;
-      yaw = 0;
-      rotateTimer = setTimeout(() => document.body.classList.remove('rotating'), 500);
-    }
-  }
   spin.rotation.y = yaw;
 
   for (const [key, p] of Object.entries(pillars)) {
     const on = key === active ? 1 : 0;
-    p.glow += (on - p.glow) * (1 - Math.pow(0.0005, dt));
+    p.glow += (on - p.glow) * (1 - Math.pow(0.01, dt));
     // small bounce: a quick hop that settles slightly raised
-    p.kick = Math.max(0, p.kick - dt * 2.2);
-    const hop = reduceMotion ? 0 : Math.sin((1 - p.kick) * Math.PI) * p.kick * 0.22;
-    const restLift = reduceMotion ? 0 : 0.1 * p.glow;
+    p.kick = Math.max(0, p.kick - dt * 1.1);
+    const hop = reduceMotion ? 0 : Math.sin((1 - p.kick) * Math.PI) * p.kick * 0.28;
+    const restLift = reduceMotion ? 0 : 0.12 * p.glow;
     p.lift = restLift + hop;
     p.group.position.y = p.lift;
-    p.mat.emissiveIntensity = 0.55 * p.glow;
+    p.mat.color.lerpColors(STONE, BRIGHT, p.glow);
+    p.mat.emissiveIntensity = 0.12 * p.glow;
     p.edgeMat.color.lerpColors(INK, LIT, p.glow);
     p.edgeMat.opacity = 0.45 + 0.4 * p.glow;
   }
