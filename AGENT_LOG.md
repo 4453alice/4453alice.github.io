@@ -72,3 +72,17 @@ Rebuild the staircase as a real Penrose staircase (reference: an impossible stai
 - No snap-back: the staircase stays where it is released, and labels return 0.1 s later.
 - Hover brightens the corner column's own colour instead of flooding it with light, so the top-to-bottom gradient stays; the bounce is slower; the description turns light grey.
 - Phone layout: the staircase is smaller and fades out above the lower labels.
+
+## 2026-12-12 (fifth session)
+
+- **Agent:** Claude (claude.ai chat with GitHub access)
+- **Model:** Opus 5.5
+
+### What was asked
+
+At some angles the staircase was cut off behind the name area; let it appear across the whole page. Also let the staircase keep turning a little with the drag's momentum instead of stopping instantly.
+
+### What was changed
+
+- The 3D canvas now fills the whole window (behind the name, tagline and labels), so the staircase is no longer clipped at the top of the stage area. Columns reach past the bottom of the screen and fade out.
+- After release, the staircase keeps the drag's speed and slows to a stop over about a second; labels return 0.1 s after it stops.
