@@ -1,0 +1,6 @@
+date,device,weight_kg,skeletal_muscle_kg,body_fat_kg,body_fat_pct,fat_free_mass_kg,total_body_water_l,protein_kg,mineral_kg,bmr_kcal,bmi,smi,visceral_fat_level,waist_hip_ratio,score,lean_left_arm_kg,lean_right_arm_kg,lean_trunk_kg,lean_left_leg_kg,lean_right_leg_kg,fat_left_arm_kg,fat_right_arm_kg,fat_trunk_kg,fat_left_leg_kg,fat_right_leg_kg
+2025-02-10,InBody270,52.2,23.3,10.0,19.1,42.2,30.9,8.4,2.90,1282,19.4,6.7,3,0.76,74,1.79,1.88,17.7,7.10,7.12,0.6,0.6,4.1,1.9,1.9
+2025-04-27,InBody270,52.7,24.7,8.0,15.1,44.7,32.8,8.9,3.04,1336,19.6,6.9,2,0.75,75,1.99,2.05,18.5,7.29,7.32,0.5,0.5,3.2,1.5,1.5
+2026-03-01,InBody270,53.3,24.6,8.8,16.4,44.5,32.6,8.9,3.03,1332,19.8,6.9,2,0.75,75,1.90,2.00,18.1,7.36,7.37,0.5,0.5,3.6,1.6,1.6
+2026-04-04,Fitdays (different device),55.5,25.9,8.9,16.0,46.5,34.1,9.3,3.1,1376,20.6,7.3,2,0.80,79,2.3,2.4,20.2,7.4,7.4,0.4,0.4,4.1,1.5,1.5
+2026-05-01,InBody270,52.5,25.1,7.4,14.2,45.1,33.0,9.0,3.14,1343,19.5,7.0,2,0.74,75,2.02,2.05,18.8,7.45,7.42,0.4,0.4,2.8,1.4,1.4
