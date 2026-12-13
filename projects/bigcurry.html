@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BigCurry: Where Does U.S. Grain Move? · Alice Cheng</title>
+<meta name="description" content="A four-person team built a star-schema data warehouse from four public datasets to see where U.S. corn and wheat leave the country. I built the rail tariff pipeline and deployed the warehouse to BigQuery.">
+<meta name="theme-color" content="#17110d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a class="brand" href="../index.html">Alice Cheng</a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu">
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../work.html">Work</a></li>
+    <li><a href="../projects.html" aria-current="true">Projects &amp; Competitions</a></li>
+    <li><a href="../more.html">More About Me</a></li>
+  </ul>
+</nav>
+<main id="main">
+<h1>BigCurry: Where Does U.S. Grain Move?</h1>
+<p class="meta">Team project · BADM 554 Enterprise Database Management · University of Illinois · Fall 2026</p>
+<h2>The question</h2>
+<p>Do grain-producing states move corn and wheat differently than they move freight overall, and how much of that grain reaches export markets? We answered it for a logistics analyst, using 2022 data.</p>
+<h2>What we found</h2>
+<p>Four states ship 81% of assigned port grain. Of the 80.4 million metric tons of corn and wheat assigned to a state in 2022, 81% left through Louisiana, Washington, Illinois and Missouri, and Louisiana alone handled 42%. On the export side, 85% of $23.1 billion in cereal exports were recorded in Louisiana, Texas and Oregon. Another 17.9 million metric tons could not be assigned to a single state and are kept out of these totals.</p>
+<figure class="panel">
+<figcaption>Corn + wheat shipped out through ports, 2022 (million metric tons)</figcaption>
+<svg class="chart" height="204" role="img" aria-label="Horizontal bar chart. LA 33.6, WA 15.8, IL 10.8, MO 5.3, TX 3.6, OR 2.0 million metric tons.">
+<g><title>LA: 33.6 million metric tons</title><text x="0" y="19">LA</text><svg x="34" y="4" width="100%" height="22" overflow="visible"><rect class="bar" width="74.00%" height="22" rx="4"/><rect class="bar" width="4" height="22"/><text x="74.00%" dx="8" y="16">33.6</text></svg></g>
+<g><title>WA: 15.8 million metric tons</title><text x="0" y="53">WA</text><svg x="34" y="38" width="100%" height="22" overflow="visible"><rect class="bar" width="34.80%" height="22" rx="4"/><rect class="bar" width="4" height="22"/><text x="34.80%" dx="8" y="16">15.8</text></svg></g>
+<g><title>IL: 10.8 million metric tons</title><text x="0" y="87">IL</text><svg x="34" y="72" width="100%" height="22" overflow="visible"><rect class="bar" width="23.79%" height="22" rx="4"/><rect class="bar" width="4" height="22"/><text x="23.79%" dx="8" y="16">10.8</text></svg></g>
+<g><title>MO: 5.3 million metric tons</title><text x="0" y="121">MO</text><svg x="34" y="106" width="100%" height="22" overflow="visible"><rect class="bar" width="11.67%" height="22" rx="4"/><rect class="bar" width="4" height="22"/><text x="11.67%" dx="8" y="16">5.3</text></svg></g>
+<g><title>TX: 3.6 million metric tons</title><text x="0" y="155">TX</text><svg x="34" y="140" width="100%" height="22" overflow="visible"><rect class="bar" width="7.93%" height="22" rx="4"/><rect class="bar" width="3.6" height="22"/><text x="7.93%" dx="8" y="16">3.6</text></svg></g>
+<g><title>OR: 2.0 million metric tons</title><text x="0" y="189">OR</text><svg x="34" y="174" width="100%" height="22" overflow="visible"><rect class="bar" width="4.40%" height="22" rx="4"/><rect class="bar" width="2.0" height="22"/><text x="4.40%" dx="8" y="16">2.0</text></svg></g>
+</svg>
+</figure>
+<h2>How we built it</h2>
+<p>Each of us owned one public source and its pipeline. Freight came from the Census 2022 Commodity Flow Survey (Yufan Xi), rail tariffs from USDA AgTransport (Pin-Chia Cheng), water shipments from USACE Waterborne Commerce (Waleed Almahamood), and exports from USITC DataWeb (Hsuan-Yu Shih). We combined them into a DuckDB star schema with one row per state, commodity and year. The hardest part was the state field. The sources wrote states three different ways, so one crosswalk maps every value to a single state key, and an unknown value stops the build instead of disappearing.</p>
+<figure class="panel">
+<figcaption class="sr-only">Four sources flow through one state crosswalk into the warehouse tables</figcaption>
+<div class="flow">
+  <ul class="lanes" aria-label="Sources">
+    <li>Freight</li>
+    <li class="mine">Rail tariff <small>My lane</small></li>
+    <li>Water</li>
+    <li>Export</li>
+  </ul>
+  <div class="arrow join" aria-hidden="true"></div>
+  <div class="crosswalk">State crosswalk</div>
+  <div class="arrow" aria-hidden="true"></div>
+  <ul class="tables" aria-label="Warehouse tables">
+    <li><code>dim_state</code><span>50 rows</span></li>
+    <li><code>dim_commodity</code><span>Corn, Wheat</span></li>
+    <li><code>fact_state_year_commodity</code><span>100 rows</span></li>
+    <li><code>fact_water_unassigned</code><span>2 rows</span></li>
+  </ul>
+</div>
+</figure>
+<h2>What I built</h2>
+<p>Rail tariff pipeline. I took 6,802 raw tariff rows, kept 2022 (456 rows) and corn and wheat (324 rows), and averaged them into 22 state and commodity rows, 13 of them with tariffs across 11 origin states. The source has no shipment volume, so the averages are unweighted, and missing tariffs stay NULL rather than zero.</p>
+<figure>
+<ol class="funnel" aria-label="Rail tariff rows at each step">
+  <li style="--w:100%"><strong>6,802</strong> raw tariff rows</li>
+  <li style="--w:78%"><strong>456</strong> rows from 2022</li>
+  <li style="--w:58%"><strong>324</strong> corn and wheat rows</li>
+  <li style="--w:40%"><strong>22</strong> state and commodity rows</li>
+</ol>
+</figure>
+<p>BigQuery deployment. I loaded the warehouse into BigQuery, checked that every row count matched, and showed that selecting only the 7 needed columns instead of SELECT * cut bytes processed by 33%.</p>
+<p>Validation. I designed a source coverage check that confirms each source reaches the warehouse with the expected number of states.</p>
+<h2>A check that failed</h2>
+<p>A peer review found 104 fact rows where we expected 100. Puerto Rico and DC had been counted as states. The build now sets them aside and lists them, bringing the warehouse to 50 states and 100 rows.</p>
+<h2>Limitations</h2>
+<p>The analysis covers a single year, and coverage is uneven: freight covers all 50 states, while water covers 28, exports 27 and rail tariffs 11. Rail tariffs are unweighted averages, and some come from a single route. Exports are reported in dollars for all cereals, so they cannot be compared ton for ton with port shipments. Each source defines state differently, from shipment origin to customs district.</p>
+<details class="panel">
+<summary>Data sources</summary>
+<table class="sources">
+<thead><tr><th scope="col">Source</th><th scope="col">Owner</th><th scope="col">What we kept</th></tr></thead>
+<tbody>
+<tr><td data-label="Source"><a href="https://data.census.gov/table/CFSAREA2022.CF2200A05?q=cf2200">U.S. Census Bureau, 2022 Commodity Flow Survey, CF2200A05</a></td><td data-label="Owner">Yufan Xi</td><td data-label="What we kept">All-mode, rail and water tons and shares by state</td></tr>
+<tr><td data-label="Source"><a href="https://agtransport.usda.gov">USDA AgTransport, Historical U.S. Rail Tariff Rates for Grain and Soybeans</a></td><td data-label="Owner">Pin-Chia Cheng</td><td data-label="What we kept">Corn and wheat in 2022; unweighted average tariff per metric ton and mileage by origin state</td></tr>
+<tr><td data-label="Source"><a href="https://www.iwr.usace.army.mil/About/Technical-Centers/WCSC-Waterborne-Commerce-Statistics-Center/WCSC-Waterborne-Commerce/">U.S. Army Corps of Engineers, Waterborne Commerce, 2022 cargo, all regions</a></td><td data-label="Owner">Waleed Almahamood</td><td data-label="What we kept">Outbound corn and wheat at ports</td></tr>
+<tr><td data-label="Source"><a href="https://dataweb.usitc.gov/">USITC DataWeb exports by HTS chapter and customs district</a></td><td data-label="Owner">Hsuan-Yu Shih</td><td data-label="What we kept">HTS 10 (cereals) export value by state</td></tr>
+</tbody>
+</table>
+</details>
+<h2>Team and credits</h2>
+<p>Waleed Almahamood, Pin-Chia Cheng, Yufan Xi and Hsuan-Yu Shih (AN1 Team 02). Built with Python (pandas, pyarrow), DuckDB, SQL and BigQuery. Claude and GitHub Copilot helped with integration, reconciliation and BigQuery cost analysis, and the team checked every suggestion.</p>
+</main>
+</body>
+</html>
