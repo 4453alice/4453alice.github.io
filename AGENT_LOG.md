@@ -19,5 +19,5 @@ Build the first version of a personal portfolio website: plain HTML, CSS and Jav
 
 ### Notes
 
-- The repository was not accessible from the session, so the work was done in a new local repository and handed over as a zip.
+- The repository was not accessible while building, so the work was done in a local repository first. After GitHub access was granted, the commits were replayed onto `main` and pushed.
 - The rotatable 3D staircase and the interactive body figure are left for later sessions.
