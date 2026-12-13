@@ -56,3 +56,19 @@ Restyle the site after comparing four colour studies (the olive version was chos
 - Labels and leader lines fade out while rotating and return 0.5 s after the staircase settles.
 - Footer replaced with a Contact button that opens email and LinkedIn links; "Champaign, Illinois" added in the top right.
 - Checked at 1440 × 900 and 390 × 844, plus the BigCurry and About pages.
+
+## 2026-12-12 (fourth session)
+
+- **Agent:** Claude (claude.ai chat with GitHub access)
+- **Model:** Opus 5.5
+
+### What was asked
+
+Rebuild the staircase as a real Penrose staircase (reference: an impossible staircase built from bricks), keep the staircase wherever the visitor stops rotating, bring the labels back 0.1 s after release, keep a gradient on a highlighted pillar, make the hover bounce slower, and turn the description text light grey on hover.
+
+### What was changed
+
+- The staircase is now one ring of 22 stone columns that climbs a step at every column and still seems to close. It is a spiral whose end sits exactly in front of its start along the camera's line of sight, so the illusion holds only at the starting angle; rotating it reveals the gap.
+- No snap-back: the staircase stays where it is released, and labels return 0.1 s later.
+- Hover brightens the corner column's own colour instead of flooding it with light, so the top-to-bottom gradient stays; the bounce is slower; the description turns light grey.
+- Phone layout: the staircase is smaller and fades out above the lower labels.
