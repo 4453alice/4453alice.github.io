@@ -158,3 +158,43 @@ summary { cursor: pointer; font-size: 1.3rem; font-weight: 500; }
   * { transition: none !important; }
   .pillar-link .pillar { animation: none !important; }
 }
+
+/* ---------- home: 3D staircase (falls back to the SVG above) ---------- */
+.stage { position: relative; }
+.stage3d { position: absolute; inset: 0; }
+.stage3d[hidden] { display: none; }
+.has-3d .stage > svg { display: none !important; }
+.stage3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.stage3d .leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.stage3d .leaders .dot { fill: var(--cream); }
+.stage3d .fitbox { position: absolute; left: 25%; right: 25%; top: 6%; bottom: 9%; pointer-events: none; }
+.label { position: absolute; display: block; max-width: 19rem; text-decoration: none; color: var(--cream); -webkit-tap-highlight-color: transparent; }
+.label .t { display: block; font-size: clamp(1.4rem, min(2.4vw, 4.4vh), 2.2rem); font-weight: 500; line-height: 1.15; transition: color 0.2s; }
+.label .d { display: block; margin-top: 0.45rem; color: var(--muted); font-size: clamp(0.9rem, min(1.25vw, 2.3vh), 1.15rem); line-height: 1.4; }
+.label:is(:hover, :focus-visible, .is-active) .t { color: var(--amber); }
+.label:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; border-radius: 4px; }
+.label-about { left: 63%; top: 1%; }
+.label-work { left: 80%; top: 33%; max-width: 15rem; }
+.label-projects { left: 2.5%; top: 31%; max-width: 15rem; }
+.label-more { left: 63%; top: 82%; }
+.hint { position: absolute; left: 50%; bottom: 0.25rem; transform: translateX(-50%); margin: 0; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.02em; pointer-events: none; transition: opacity 0.3s; }
+.dragging .hint { opacity: 0; }
+@media (max-aspect-ratio: 4/5) {
+  .stage3d .fitbox { left: 7%; right: 7%; top: 23%; bottom: 31%; }
+  .label { text-align: center; max-width: none; }
+  .label .t { font-size: 1.3rem; }
+  .label .d { font-size: 0.95rem; margin-top: 0.2rem; }
+  .label-about { left: 8%; right: 8%; top: 0.75rem; }
+  .label-projects { left: 3%; right: auto; top: auto; bottom: 13%; width: 42%; text-align: left; }
+  .label-work { left: auto; right: 3%; top: auto; bottom: 13%; width: 42%; text-align: right; }
+  .label-more { left: 8%; right: 8%; top: auto; bottom: 0; }
+  .hint { display: none; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 4/5) {
+  .stage3d .fitbox { left: 27%; right: 27%; top: 2%; bottom: 4%; }
+  .label .t { font-size: 1.15rem; }
+  .label .d { font-size: 0.85rem; margin-top: 0.15rem; }
+  .label-about { top: 0; }
+  .label-more { top: auto; bottom: 0; }
+  .hint { display: none; }
+}
