@@ -38,7 +38,7 @@ const SIDES = [8, 7, 4, 3];          // columns along +x, +z, -x, -z
 const STEPS = SIDES.reduce((a, b) => a + b, 0);
 const R = SIDES[0] - SIDES[2];       // = SIDES[1] - SIDES[3], the hidden offset
 const RISE = R / STEPS;              // height of one step
-const DEPTH = 7;                     // how far each column reaches down
+const DEPTH = 14;                    // how far each column reaches down (past the screen edge)
 
 const cells = [];
 {
@@ -57,7 +57,7 @@ function shade(geo, top) {
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
   for (let i = 0; i < pos.count; i++) {
-    const t = THREE.MathUtils.clamp(1 - (top - pos.getY(i)) / DEPTH, 0, 1);
+    const t = THREE.MathUtils.clamp(1 - (top - pos.getY(i)) / 7, 0, 1);
     const v = 0.35 + 0.65 * Math.pow(t, 1.4);
     colors[i * 3] = v; colors[i * 3 + 1] = v; colors[i * 3 + 2] = v;
   }
@@ -125,7 +125,7 @@ const extent = viewExtent();
 
 let width = 1, height = 1;
 function resize() {
-  const r = stage.getBoundingClientRect();
+  const r = canvas.getBoundingClientRect();   // the canvas fills the whole window
   width = Math.max(1, r.width); height = Math.max(1, r.height);
   renderer.setSize(width, height, false);
   const f = fitbox.getBoundingClientRect();
@@ -143,6 +143,7 @@ function resize() {
 }
 let needsLayout = true;
 new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize', resize);
 
 // ---------- leader lines ----------
 const NS = 'http://www.w3.org/2000/svg';
@@ -169,7 +170,7 @@ function project(key) {
 
 let labelBoxes = {};
 function measureLabels() {
-  const r = stage.getBoundingClientRect();
+  const r = canvas.getBoundingClientRect();
   for (const el of labels) {
     const b = el.getBoundingClientRect();
     const t = el.querySelector('.t').getBoundingClientRect();
@@ -219,11 +220,11 @@ function pick(clientX, clientY) {
   return hit ? hit.object.userData.key : null;
 }
 
-let yaw = 0, vel = 0, dragging = false, moved = 0, lastX = 0, downKey = null;
+let yaw = 0, spinSpeed = 0, dragging = false, moved = 0, lastX = 0, lastT = 0, downKey = null, coasting = false;
 const touch = window.matchMedia('(hover: none)');
 
 canvas.addEventListener('pointerdown', (e) => {
-  dragging = true; moved = 0; lastX = e.clientX;
+  dragging = true; moved = 0; lastX = e.clientX; lastT = e.timeStamp; spinSpeed = 0; coasting = false;
   downKey = pick(e.clientX, e.clientY);
   canvas.setPointerCapture(e.pointerId);
   canvas.style.cursor = 'grabbing';
@@ -237,7 +238,9 @@ canvas.addEventListener('pointermove', (e) => {
     if (moved > 4) startRotating();
     const delta = dx * 0.008;
     yaw += delta;
-    vel = delta;
+    const dtMove = Math.max(1, e.timeStamp - lastT) / 1000;
+    lastT = e.timeStamp;
+    spinSpeed = 0.7 * spinSpeed + 0.3 * (delta / dtMove);   // radians per second
   } else if (!touch.matches) {
     setActive(pick(e.clientX, e.clientY));
   }
@@ -251,9 +254,10 @@ function endDrag(e) {
   if (!dragging) return;
   dragging = false;
   if (moved > 4) {
-    vel = 0;
-    clearTimeout(rotateTimer);
-    rotateTimer = setTimeout(() => document.body.classList.remove('rotating'), 100);
+    // keep turning a little with the drag's momentum, then come to rest
+    if (e && e.timeStamp - lastT > 160) spinSpeed = 0;
+    spinSpeed = THREE.MathUtils.clamp(spinSpeed, -5, 5);
+    coasting = true;
   }
   stage.classList.remove('dragging');
   if (!touch.matches && e && e.type === 'pointerup') setActive(pick(e.clientX, e.clientY));
@@ -285,6 +289,15 @@ window.addEventListener('pageshow', () => setActive(null));
 const clock = new THREE.Clock();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (!dragging && coasting) {
+    yaw += spinSpeed * dt;
+    spinSpeed *= Math.pow(0.03, dt);
+    if (Math.abs(spinSpeed) < 0.05) {
+      coasting = false; spinSpeed = 0;
+      clearTimeout(rotateTimer);
+      rotateTimer = setTimeout(() => document.body.classList.remove('rotating'), 100);
+    }
+  }
   spin.rotation.y = yaw;
 
   for (const [key, p] of Object.entries(pillars)) {

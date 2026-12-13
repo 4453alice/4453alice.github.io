@@ -132,7 +132,7 @@ summary { cursor: pointer; font-size: 1.3rem; font-weight: 500; }
 @media (max-aspect-ratio: 4/5) { .stage .wide { display: none; } .stage .phone { display: block; } }
 @media (max-height: 520px) and (min-aspect-ratio: 4/5) {
   .stage .wide { display: none; } .stage .short { display: block; }
-  .home header { display: flex; align-items: baseline; gap: 1.25rem; padding-top: 0.5rem; }
+  .home header { position: relative; z-index: 3; pointer-events: none; display: flex; align-items: baseline; gap: 1.25rem; padding-top: 0.5rem; }
   .home h1 { font-size: 1.6rem; }
   .tagline { font-size: 0.9rem; }
   .home footer { padding-block: 0.25rem; }
@@ -165,11 +165,11 @@ summary { cursor: pointer; font-size: 1.3rem; font-weight: 500; }
 .stage3d { position: absolute; inset: 0; }
 .stage3d[hidden] { display: none; }
 .has-3d .stage > svg { display: none !important; }
-.stage3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
-.stage3d .leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.stage3d canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; cursor: grab; z-index: 0; }
+.stage3d .leaders { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; pointer-events: none; overflow: visible; z-index: 1; }
 .stage3d .leaders .dot { fill: var(--cream); }
 .stage3d .fitbox { position: absolute; left: 25%; right: 25%; top: 6%; bottom: 9%; pointer-events: none; }
-.label { position: absolute; display: block; max-width: 19rem; text-decoration: none; color: var(--cream); -webkit-tap-highlight-color: transparent; }
+.label { position: absolute; z-index: 2; display: block; max-width: 19rem; text-decoration: none; color: var(--cream); -webkit-tap-highlight-color: transparent; }
 .label .t { display: block; font-size: clamp(1.5rem, min(2.5vw, 4.6vh), 2.3rem); font-weight: 400; line-height: 1.15; transition: color 0.2s; }
 .label .d { display: block; margin-top: 0.45rem; color: var(--muted); font-size: clamp(0.9rem, min(1.25vw, 2.3vh), 1.15rem); line-height: 1.4; }
 .label:is(:hover, :focus-visible, .is-active) .t { color: var(--amber); }
@@ -180,7 +180,7 @@ summary { cursor: pointer; font-size: 1.3rem; font-weight: 500; }
 .label-work { left: 80%; top: 33%; max-width: 15rem; }
 .label-projects { left: 2.5%; top: 31%; max-width: 15rem; }
 .label-more { left: 63%; top: 82%; }
-.hint { position: absolute; left: 50%; bottom: 0.25rem; transform: translateX(-50%); margin: 0; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.02em; pointer-events: none; transition: opacity 0.3s; }
+.hint { position: absolute; z-index: 2; left: 50%; bottom: 0.25rem; transform: translateX(-50%); margin: 0; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.02em; pointer-events: none; transition: opacity 0.3s; }
 .dragging .hint { opacity: 0; }
 @media (max-aspect-ratio: 4/5) {
   .stage3d .fitbox { left: 12%; right: 12%; top: 24%; bottom: 40%; }
@@ -214,10 +214,10 @@ body::after {
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .home.rotating::before { transform: scale(1.18); }
-.stage3d canvas { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%); mask-image: linear-gradient(to bottom, #000 72%, transparent 97%); }
+.stage3d canvas { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 94%); mask-image: linear-gradient(to bottom, #000 70%, transparent 94%); }
 .stage3d .label, .stage3d .leaders { transition: opacity 0.35s; }
 .rotating .stage3d .label, .rotating .stage3d .leaders { opacity: 0; pointer-events: none; }
-.home header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.home header { position: relative; z-index: 3; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .location { display: flex; align-items: center; gap: 0.4rem; margin: 0.6rem 0 0; color: var(--muted); font-size: clamp(0.95rem, 1.3vw, 1.1rem); white-space: nowrap; }
 .location svg { width: 1em; height: 1em; flex: none; }
 
@@ -232,5 +232,5 @@ body::after {
 .contact-panel a { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 8px; text-decoration: none; }
 .contact-panel a:hover, .contact-panel a:focus-visible { background: var(--panel); color: var(--olive); }
 @media (max-aspect-ratio: 4/5) {
-  .stage3d canvas { -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 66%); mask-image: linear-gradient(to bottom, #000 50%, transparent 66%); }
+  .stage3d canvas { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 72%); mask-image: linear-gradient(to bottom, #000 58%, transparent 72%); }
 }
