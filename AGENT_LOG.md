@@ -21,3 +21,19 @@ Build the first version of a personal portfolio website: plain HTML, CSS and Jav
 
 - The repository was not accessible while building, so the work was done in a local repository first. After GitHub access was granted, the commits were replayed onto `main` and pushed.
 - The rotatable 3D staircase and the interactive body figure are left for later sessions.
+
+## 2026-12-12 (second session)
+
+- **Agent:** Claude (claude.ai chat with GitHub access)
+- **Model:** Opus 5.5
+
+### What was asked
+
+Replace the static staircase on the home page with a 3D version that visitors can drag to rotate, keeping the four pillars as links that bounce and glow when hovered, in the style of the reference image.
+
+### What was changed
+
+- Added Three.js 0.170.0 (MIT licence) as a local file in `js/vendor/`, so the site does not depend on a CDN.
+- Added `js/stairs3d.js`: a 3D staircase loop with an orthographic camera. Dragging rotates it; on release it eases back to the resting angle. Hovering a pillar or its label lifts the pillar and adds an amber glow; on touch screens a tap highlights the pillar before opening the page. Dotted leader lines follow the pillars as they move.
+- The static SVG staircase stays in the page as the fallback when WebGL or JavaScript is unavailable.
+- Checked the layout at 1440 × 900, 390 × 844 and 844 × 390 with screenshots.
