@@ -23,8 +23,8 @@ camera.position.set(40, 40, 40);
 camera.lookAt(0, 0, 0);
 camera.updateMatrixWorld();
 
-scene.add(new THREE.HemisphereLight(0xfff1e0, 0x2a1d14, 0.75));
-const sun = new THREE.DirectionalLight(0xffe7cc, 2.1);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6c43, 0.95));
+const sun = new THREE.DirectionalLight(0xfffbf0, 1.6);
 sun.position.set(0.25, 1, 0.85);
 scene.add(sun);
 
@@ -50,7 +50,7 @@ function shade(geo) {
   for (let i = 0; i < pos.count; i++) {
     const y = pos.getY(i);
     const t = THREE.MathUtils.smoothstep(y, FLOOR + 0.2, 3.2);
-    const v = 0.02 + 0.98 * Math.pow(t, 1.6);
+    const v = 0.5 + 0.5 * t;
     colors[i * 3] = v; colors[i * 3 + 1] = v; colors[i * 3 + 2] = v;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
@@ -63,7 +63,9 @@ function box(w, h, d, x, y, z) {
   return shade(g);
 }
 
-const stone = new THREE.MeshLambertMaterial({ color: 0xd4bb9f, vertexColors: true });
+const stone = new THREE.MeshLambertMaterial({ color: 0xe6e2d8, vertexColors: true });
+const lineMat = new THREE.LineBasicMaterial({ color: 0x344945, transparent: true, opacity: 0.45 });
+const edgesOf = (w, h, d, x, y, z) => new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d).translate(x, y, z)), lineMat);
 const root = new THREE.Group();
 root.position.set(-L / 2, -1, -L / 2);
 const spin = new THREE.Group();
@@ -84,6 +86,7 @@ function flight(from, to) {
     const w = dx ? tread + 0.002 : W;
     const d = dz ? tread + 0.002 : W;
     root.add(new THREE.Mesh(box(w, top - bottom, d, cx, (top + bottom) / 2, cz), stone));
+    root.add(edgesOf(w, top - bottom, d, cx, (top + bottom) / 2, cz));
   }
 }
 flight('more', 'work');
@@ -91,43 +94,23 @@ flight('more', 'projects');
 flight('work', 'about');
 flight('projects', 'about');
 
-// Pillars, each with its own top material so it can glow.
-const glowTexture = (() => {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(255,196,120,0.9)');
-  grad.addColorStop(0.4, 'rgba(255,170,80,0.35)');
-  grad.addColorStop(1, 'rgba(255,170,80,0)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
-})();
-
+// Pillars: on hover the whole block lights up, as if lit from inside.
 const pillars = {};
 for (const [key, c] of Object.entries(corners)) {
   const group = new THREE.Group();
   group.position.set(c.x, 0, c.z);
   const h = c.top - FLOOR;
   const geo = box(P, h, P, 0, FLOOR + h / 2, 0);
-  const top = new THREE.MeshLambertMaterial({ color: 0xd4bb9f, vertexColors: true, emissive: 0xffa24a, emissiveIntensity: 0 });
-  const mesh = new THREE.Mesh(geo, [stone, stone, top, stone, stone, stone]);
+  const mat = new THREE.MeshLambertMaterial({ color: 0xe6e2d8, vertexColors: true, emissive: 0xf1edc4, emissiveIntensity: 0 });
+  const mesh = new THREE.Mesh(geo, mat);
   mesh.userData.key = key;
   group.add(mesh);
-
-  const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(P, h, P).translate(0, FLOOR + h / 2, 0));
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0xffd9a3, transparent: true, opacity: 0 });
-  group.add(new THREE.LineSegments(edgeGeo, edgeMat));
-
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo.position.set(0, c.top, 0);
-  halo.scale.set(4, 4, 1);
-  group.add(halo);
-
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x344945, transparent: true, opacity: 0.45 });
+  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(P, h, P).translate(0, FLOOR + h / 2, 0)), edgeMat));
   root.add(group);
-  pillars[key] = { group, mesh, top, edgeMat, halo, anchor: new THREE.Vector3(0, c.top + 0.02, 0), lift: 0, glow: 0, kick: 0 };
+  pillars[key] = { group, mesh, mat, edgeMat, anchor: new THREE.Vector3(0, c.top + 0.02, 0), lift: 0, glow: 0, kick: 0 };
 }
+const INK = new THREE.Color(0x344945), LIT = new THREE.Color(0xfff8d8);
 const pickables = Object.values(pillars).map((p) => p.mesh);
 
 // ---------- sizing ----------
@@ -259,6 +242,7 @@ canvas.addEventListener('pointermove', (e) => {
     const dx = e.clientX - lastX;
     lastX = e.clientX;
     moved += Math.abs(dx);
+    if (moved > 4) startRotating();
     const delta = dx * 0.008;
     yaw += delta;
     vel = delta;
@@ -266,9 +250,16 @@ canvas.addEventListener('pointermove', (e) => {
     setActive(pick(e.clientX, e.clientY));
   }
 });
+let rotateTimer = 0, waitingToSettle = false;
+function startRotating() {
+  clearTimeout(rotateTimer);
+  waitingToSettle = false;
+  document.body.classList.add('rotating');
+}
 function endDrag(e) {
   if (!dragging) return;
   dragging = false;
+  if (moved > 4) waitingToSettle = true;
   stage.classList.remove('dragging');
   if (!touch.matches && e && e.type === 'pointerup') setActive(pick(e.clientX, e.clientY));
   canvas.style.cursor = active ? 'pointer' : 'grab';
@@ -304,7 +295,13 @@ function frame() {
     yaw += vel;
     vel *= Math.pow(0.02, dt);
     yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
-    if (Math.abs(vel) < 0.002) yaw += (0 - yaw) * (1 - Math.pow(0.04, dt));
+    if (Math.abs(vel) < 0.002) yaw += (0 - yaw) * (1 - Math.pow(0.003, dt));
+    // labels come back half a second after the staircase has settled
+    if (waitingToSettle && Math.abs(yaw) < 0.004 && Math.abs(vel) < 0.002) {
+      waitingToSettle = false;
+      yaw = 0;
+      rotateTimer = setTimeout(() => document.body.classList.remove('rotating'), 500);
+    }
   }
   spin.rotation.y = yaw;
 
@@ -313,13 +310,13 @@ function frame() {
     p.glow += (on - p.glow) * (1 - Math.pow(0.0005, dt));
     // small bounce: a quick hop that settles slightly raised
     p.kick = Math.max(0, p.kick - dt * 2.2);
-    const hop = reduceMotion ? 0 : Math.sin((1 - p.kick) * Math.PI) * p.kick * 0.55;
-    const restLift = reduceMotion ? 0 : 0.18 * p.glow;
+    const hop = reduceMotion ? 0 : Math.sin((1 - p.kick) * Math.PI) * p.kick * 0.22;
+    const restLift = reduceMotion ? 0 : 0.1 * p.glow;
     p.lift = restLift + hop;
     p.group.position.y = p.lift;
-    p.top.emissiveIntensity = 0.32 * p.glow;
-    p.edgeMat.opacity = 0.9 * p.glow;
-    p.halo.material.opacity = 0.55 * p.glow;
+    p.mat.emissiveIntensity = 0.55 * p.glow;
+    p.edgeMat.color.lerpColors(INK, LIT, p.glow);
+    p.edgeMat.opacity = 0.45 + 0.4 * p.glow;
   }
 
   renderer.render(scene, camera);
