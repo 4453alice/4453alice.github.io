@@ -1,59 +1,78 @@
-/* Work page: the About layout, with a slate-blue line and each employer's colour. */
+/* Work page: the About layout turned around. Text on the left, numerals and
+   images on the right, a slate-blue line, each employer's colour in the details. */
 .work { --accent: #435d73; }
 .work .end-dot .ball { box-shadow: inset -1px -2px 3px rgba(10, 25, 40, 0.22); }
 
-/* opening index */
-.work .intro .cell-right { padding-top: clamp(3rem, 16vw, 15rem); }
-.index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.index li { border-bottom: 1px solid var(--rule); }
-.index a { display: grid; grid-template-columns: 1.6rem 1fr auto; grid-template-areas: "dot org when" ". role role"; align-items: baseline; gap: 0.1rem 0.6rem; padding: 1.05rem 0; text-decoration: none; }
-.index .dot { grid-area: dot; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); align-self: center; }
-.index .org { grid-area: org; font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
-.index .role { grid-area: role; color: var(--ink-soft); font-style: italic; font-size: 0.98rem; }
-.index .when { grid-area: when; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.03em; }
-.index a:hover .org { color: var(--c); }
+/* mirror the grid: content column left, side column right */
+.work .block { grid-template-columns: 7fr 5fr; }
+.work .block > .cell-right { grid-column: 1; grid-row: 1; }
+.work .block > .cell-left { grid-column: 2; grid-row: 1; }
+.work .intro .cell-left { text-align: right; }
+.work .intro .tagline { margin-left: auto; }
+.work .intro .cell-right .spacer { display: block; height: 1px; margin-top: clamp(14rem, 26vw, 22rem); }
+.work .intro { padding-bottom: 1rem; }
 
-/* each employer */
-.job .numeral span { color: var(--c); }
+/* numerals: slate blue, cut from the other side */
+.work .numeral { justify-content: flex-start; }
+.work .numeral::after { left: 0; right: auto; background: var(--ink); }
+.work .numeral span { color: #435d73; display: flex; justify-content: flex-end; }
+
+/* employer details */
 .job .sep { color: var(--c); }
-.job .spaced { margin-bottom: 0.9rem; }
+.job .spaced { position: relative; margin-bottom: 1.1rem; padding-bottom: 0.9rem; }
+.job .spaced::after { content: ""; position: absolute; left: 0; bottom: 0; width: 2.6rem; height: 2px; background: var(--c); }
 .job .meta { margin-bottom: 2.2rem; }
 .job p { font-size: clamp(1.05rem, 1.2vw, 1.15rem); line-height: 1.75; margin: 0 0 1.3rem; }
 .job .lede { font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.55; margin-bottom: 2.6rem; }
 .job a { text-decoration-color: var(--c); }
-
 .product { margin: 0 0 3.5rem; }
 .product h3 { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(1.35rem, 2vw, 1.7rem); margin: 0 0 0.9rem; }
 .product .mark { width: 0.7rem; height: 0.7rem; background: var(--c); flex: none; }
-
-/* sketches sit a little wider than the text, to the right */
-.sketch { margin: 2rem -6% 0 0; }
-.sketch img { display: block; width: 100%; height: auto; }
-.sketch .enlarge { display: block; cursor: zoom-in; }
-.sketch .tap { display: none; }
-.sketch figcaption, .gallery-note { margin-top: 0.7rem; color: var(--ink-soft); font-style: italic; font-size: 0.9rem; }
-
-/* photo frames, waiting for images */
-.gallery { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 1.1rem; margin: 2.4rem 0 2.6rem; }
-.gallery.flip { grid-template-columns: 1fr 1.25fr; }
-.gallery.flip .tall { grid-column: 2; grid-row: 1 / span 2; }
-.gallery.flip .frame:not(.tall) { grid-column: 1; }
-.frame { position: relative; margin: 0; background: #e6e5e1; aspect-ratio: 4 / 3; display: grid; place-items: center; }
-.frame.tall { grid-row: span 2; aspect-ratio: auto; min-height: 100%; }
-.frame::before { content: ""; position: absolute; inset: 0; transform: translate(10px, 10px); border: 1px solid var(--c); opacity: 0.55; z-index: -1; }
-.frame span { font-style: italic; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.08em; opacity: 0.7; }
-.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* the lesson each role left behind */
-.reflection { position: relative; margin: 0; padding: 0.3rem 0 0.3rem 1.6rem; border-left: 2px solid var(--c); }
+.reflection { margin: 2.2rem 0 0; padding: 0.3rem 0 0.3rem 1.6rem; border-left: 2px solid var(--c); }
 .reflection p { font-style: italic; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.65; color: var(--ink); margin: 0; }
 
+/* side column: images placed beside the paragraph they belong to */
+.side { position: relative; }
+.media { margin: 0; }
+.js .side .media { position: absolute; left: 0; right: 0; }
+.sketch { width: min(100%, 30rem); margin-left: auto; }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch .enlarge { display: block; cursor: zoom-in; }
+.sketch figcaption { margin-top: 0.5rem; color: var(--ink-soft); font-style: italic; font-size: 0.85rem; }
+.sketch .tap { display: none; }
+
+/* layered photo stack */
+.stack { width: min(100%, 26rem); margin-left: auto; aspect-ratio: 1 / 1.08; position: relative; }
+.js .side .stack { left: auto; }
+.stack .frame { position: absolute; margin: 0; background: #e6e5e1; display: grid; place-items: center; box-shadow: 0 22px 40px -28px rgba(50, 45, 35, 0.55); }
+.stack .frame:nth-child(1) { left: 0; top: 0; width: 70%; aspect-ratio: 4 / 3; z-index: 1; }
+.stack .frame:nth-child(2) { right: 0; top: 27%; width: 52%; aspect-ratio: 3 / 4; z-index: 2; }
+.stack .frame:nth-child(3) { left: 9%; top: 66%; width: 50%; aspect-ratio: 4 / 3; z-index: 3; }
+.stack .frame::before { content: ""; position: absolute; inset: 0; transform: translate(9px, 9px); border: 1px solid var(--c); opacity: 0.75; z-index: -1; }
+.stack .frame span { font-style: italic; color: var(--ink-soft); font-size: 0.85rem; letter-spacing: 0.08em; opacity: 0.7; }
+.stack .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* images glide out sideways from behind the text */
+@media (prefers-reduced-motion: no-preference) {
+  .js .work .slide { opacity: 0; transform: translateX(-56px); transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js .work .slide.in { opacity: 1; transform: none; }
+  .js .work .stack .frame { opacity: 0; transform: translateX(-70px); transition: opacity 0.8s ease, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js .work .stack.in .frame { opacity: 1; transform: none; }
+  .js .work .stack.in .frame:nth-child(2) { transition-delay: 0.15s; }
+  .js .work .stack.in .frame:nth-child(3) { transition-delay: 0.3s; }
+}
+
 @media (max-width: 760px) {
-  .work .intro .cell-right { padding-top: 2rem; }
-  .index a { grid-template-columns: 1.4rem 1fr; grid-template-areas: "dot org" ". role" ". when"; }
-  .sketch { margin-right: 0; }
+  .work .block { grid-template-columns: 1fr; }
+  .work .block > .cell-right, .work .block > .cell-left { grid-column: 1; grid-row: auto; }
+  .work .intro .cell-left { text-align: left; }
+  .work .intro .tagline { margin-left: 0; }
+  .work .intro .cell-right .spacer { margin-top: 0; }
+  .work .job .side { display: contents; }
+  .work .job .numeral { order: -1; }
+  .work .job .media { order: 2; position: relative !important; margin: 0.5rem 0 1rem; }
+  .work .numeral::after { left: 0; }
+  .sketch { width: 100%; }
   .sketch .tap { display: inline; }
-  .gallery, .gallery.flip { grid-template-columns: 1fr 1fr; }
-  .gallery .tall, .gallery.flip .tall { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
-  .gallery.flip .frame:not(.tall) { grid-column: auto; }
+  .stack { width: 100%; margin: 1rem 0 2.5rem; }
 }

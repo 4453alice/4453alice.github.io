@@ -22,9 +22,11 @@
       if (narrow) return parseFloat(getComputedStyle(main).paddingLeft) * 0.45;
       const l = b.querySelector('.cell-left').getBoundingClientRect();
       const r = b.querySelector('.cell-right').getBoundingClientRect();
-      return (l.right + r.left) / 2 - box.left;
+      const [a, c] = l.left < r.left ? [l, r] : [r, l];   // whichever column is on the left
+      return (a.right + c.left) / 2 - box.left;
     };
-    pts.push([W * (narrow ? 0.7 : 0.78), 0]);
+    const mirrored = !!main.closest('.work');   // Work runs the layout the other way round
+    pts.push([W * (narrow ? 0.7 : mirrored ? 0.22 : 0.78), 0]);
     blocks.forEach((b, i) => {
       const r = b.getBoundingClientRect();
       const top = r.top - box.top, bottom = r.bottom - box.top;
@@ -32,13 +34,15 @@
       const g = gutterOf(b);
       if (i === 0) {
         // enter over the empty top of the right column, then settle into the gutter
-        const story = b.querySelector('.cell-right > *').getBoundingClientRect().top - box.top;
-        pts.push([W * (narrow ? 0.82 : 0.72), top + (story - top) * 0.35]);
+        const first = b.querySelector('.cell-right > *:not(.spacer)');
+        const story = first ? first.getBoundingClientRect().top - box.top : top + 200;
+        pts.push([W * (narrow ? 0.82 : mirrored ? 0.3 : 0.72), top + (story - top) * 0.35]);
         pts.push([g + (narrow ? 0 : 6), story - 30]);
       } else {
         pts.push([g, top - 40]);
       }
-      const from = i === 0 ? b.querySelector('.cell-right > *').getBoundingClientRect().top - box.top : top;
+      const firstEl = b.querySelector('.cell-right > *:not(.spacer)');
+      const from = i === 0 ? (firstEl ? firstEl.getBoundingClientRect().top - box.top : top + 200) : top;
       const span = bottom - from;
       const n = Math.max(2, Math.round(span / 170));
       for (let k = 1; k <= n; k++) pts.push([g + rand() * (narrow ? 5 : 12), from + (span * k) / (n + 1)]);
@@ -84,7 +88,7 @@
   }
 
   // sections ease in as they arrive
-  const parts = main.querySelectorAll('.intro .cell-left > *, .intro .cell-right > *, .chapter .cell-right > *, .numeral, .outro > *');
+  const parts = main.querySelectorAll('.intro .cell-left > *, .intro .cell-right > *:not(.spacer), .chapter .cell-right > *, .numeral, .outro > *');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
