@@ -171,20 +171,18 @@ function project(key) {
   return { x, y };
 }
 
-// Each line is one smooth curve: it leaves the dot heading towards the label
-// and arrives along the label's edge, so it bends gently with no corners.
+// Each line is straight. Where a straight line would not reach the label
+// well, it takes one slight bend (no sharper than 160 degrees inside) and
+// runs its last short stretch level into the title.
 let place = {};
 function drawLeaders() {
   leaderSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  const f = (n) => n.toFixed(1);
   for (const key of Object.keys(lines)) {
     const d = project(key), p = place[key];
     if (!p) continue;
-    const dx = p.ax - d.x, dy = p.ay - d.y, len = Math.hypot(dx, dy);
-    const k = Math.min(len * 0.45, 110);
-    const c1x = d.x + dx * 0.3, c1y = d.y + dy * 0.3;
-    const c2x = p.ax - p.nx * k, c2y = p.ay - p.ny * k;
-    const f = (n) => n.toFixed(1);
-    lines[key].setAttribute('d', `M${f(d.x)},${f(d.y)} C${f(c1x)},${f(c1y)} ${f(c2x)},${f(c2y)} ${f(p.ax)},${f(p.ay)}`);
+    const mid = p.ex == null ? '' : ` L${f(p.ex)},${f(p.ey)}`;
+    lines[key].setAttribute('d', `M${f(d.x)},${f(d.y)}${mid} L${f(p.ax)},${f(p.ay)}`);
     dots[key].setAttribute('cx', f(d.x));
     dots[key].setAttribute('cy', f(d.y));
   }
@@ -194,7 +192,8 @@ function drawLeaders() {
 // When the staircase comes to rest, map where it covers the screen, find the
 // open spaces around it, and choose the four label spots that keep the labels
 // off the stairs, near their pillars, spread evenly, with no lines crossing.
-const CELL = 10, GAP = 14, MAX_BEND = 1.05;   // MAX_BEND: sharpest allowed turn, in radians (about 60 degrees)
+const CELL = 10, GAP = 14, TAIL = 34;
+const MAX_TURN = THREE.MathUtils.degToRad(20);   // a bend may turn at most 20 degrees (160 degrees inside)
 
 function hull(pts) {
   pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -273,22 +272,35 @@ function measure(el) {
   return { w: el.offsetWidth, h: el.offsetHeight, tm: t.offsetTop + t.offsetHeight / 2 };
 }
 
-// best way to join the dot to a label box at (x, y)
+// best way to join the dot to a label box at (x, y): a straight line if it
+// meets the label from a sensible direction, otherwise one slight bend with
+// a short level stretch into the title
 function attach(d, x, y, m) {
-  const opts = [
-    { ax: x - GAP, ay: y + m.tm, nx: 1, ny: 0, align: '' },
-    { ax: x + m.w + GAP, ay: y + m.tm, nx: -1, ny: 0, align: 'align-r' },
-    { ax: x + m.w / 2, ay: y - GAP, nx: 0, ny: 1, align: 'align-c', vertical: true },
-    { ax: x + m.w / 2, ay: y + m.h + GAP, nx: 0, ny: -1, align: 'align-c', vertical: true },
+  const sides = [
+    { ax: x - GAP, ay: y + m.tm, nx: 1, ny: 0, align: '', limit: 68 },
+    { ax: x + m.w + GAP, ay: y + m.tm, nx: -1, ny: 0, align: 'align-r', limit: 68 },
+    { ax: x + m.w / 2, ay: y - GAP, nx: 0, ny: 1, align: 'align-c', limit: 50, vertical: true },
+    { ax: x + m.w / 2, ay: y + m.h + GAP, nx: 0, ny: -1, align: 'align-c', limit: 50, vertical: true },
   ];
+  const turn = (vx, vy, nx, ny) => Math.acos(THREE.MathUtils.clamp((vx * nx + vy * ny) / Math.hypot(vx, vy), -1, 1));
   let best = null;
-  for (const o of opts) {
+  const offer = (o) => { if (!best || o.cost < best.cost) best = o; };
+  for (const o of sides) {
     const dx = o.ax - d.x, dy = o.ay - d.y, len = Math.hypot(dx, dy);
     if (len < 40) continue;
-    const bend = Math.acos(THREE.MathUtils.clamp((dx * o.nx + dy * o.ny) / len, -1, 1));
-    if (bend > MAX_BEND) continue;
-    const cost = bend * 90 + Math.max(0, len - 230) * 0.5 + (o.vertical ? 25 : 0);
-    if (!best || cost < best.cost) best = { ...o, len, cost };
+    const lenCost = Math.max(0, len - 230) * 0.5 + (o.vertical ? 25 : 0);
+    // straight
+    if (turn(dx, dy, o.nx, o.ny) <= THREE.MathUtils.degToRad(o.limit)) {
+      offer({ ...o, ex: null, ey: null, segs: [[o.ax, o.ay]], cost: lenCost });
+    }
+    // one slight bend, then level into the title (sides only)
+    if (!o.vertical) {
+      const ex = o.ax - o.nx * TAIL, ey = o.ay;
+      const vx = ex - d.x, vy = ey - d.y;
+      if (Math.hypot(vx, vy) >= 30 && turn(vx, vy, o.nx, 0) <= MAX_TURN) {
+        offer({ ...o, ex, ey, segs: [[ex, ey], [o.ax, o.ay]], cost: lenCost + 35 });
+      }
+    }
   }
   return best;
 }
@@ -301,6 +313,18 @@ function segHitsBox(a, b, r) {
   const c = [[r.l, r.t], [r.r, r.t], [r.r, r.b], [r.l, r.b]];
   for (let i = 0; i < 4; i++) if (segHits(a, b, c[i], c[(i + 1) % 4])) return true;
   return false;
+}
+
+function segments(c) {
+  const pts = [c.dot, ...c.segs];
+  return pts.slice(1).map((p, i) => [pts[i], p]);
+}
+function pathsCross(a, b) {
+  for (const [p, q] of segments(a)) for (const [r, t] of segments(b)) if (segHits(p, q, r, t)) return true;
+  return false;
+}
+function pathHitsBox(c, r) {
+  return segments(c).some(([p, q]) => segHitsBox(p, q, r));
 }
 
 function layoutLabels() {
@@ -384,8 +408,8 @@ function choose(pools) {
       for (let i = 0; i < n; i++) {
         const o = pick[i];
         if (overlap(bc, box(o, 14))) { ok = false; break; }
-        if (segHits(c.dot, [c.ax, c.ay], o.dot, [o.ax, o.ay])) extra += 4000;
-        if (segHitsBox(c.dot, [c.ax, c.ay], box(o, 4)) || segHitsBox(o.dot, [o.ax, o.ay], bc)) extra += 2500;
+        if (pathsCross(c, o)) extra += 4000;
+        if (pathHitsBox(c, box(o, 4)) || pathHitsBox(o, bc)) extra += 2500;
       }
       if (!ok) continue;
       pick.push(c);
