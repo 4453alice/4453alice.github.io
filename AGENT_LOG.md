@@ -86,3 +86,18 @@ At some angles the staircase was cut off behind the name area; let it appear acr
 
 - The 3D canvas now fills the whole window (behind the name, tagline and labels), so the staircase is no longer clipped at the top of the stage area. Columns reach past the bottom of the screen and fade out.
 - After release, the staircase keeps the drag's speed and slows to a stop over about a second; labels return 0.1 s after it stops.
+
+## 2026-12-16
+
+- **Agent:** Claude (claude.ai chat with GitHub access)
+- **Model:** Opus 5.5
+
+### What was asked
+
+Leader lines tangled after rotating because the four labels stayed in fixed places; let labels follow their pillars. Remove the outline around Contact, and have the email and LinkedIn links rise into view over a soft lit gradient.
+
+### What was changed
+
+- Labels now move between four slots around the staircase. When the staircase stops, each label takes the slot that suits where its pillar ended up, choosing the pairing with no crossing leader lines and the shortest lines. At the starting angle the original layout is kept.
+- Contact is plain text with its icons; clicking it slides up a frosted panel with an olive-to-cream gradient and a soft highlight, and the two links rise in one after the other. Escape or a click elsewhere closes it.
+- Checked at four angles on 1440 × 900 and 390 × 844.
