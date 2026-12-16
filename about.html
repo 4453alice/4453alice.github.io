@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About · Alice Cheng</title>
-<meta name="description" content="My background in business, communication, and analytics.">
-<meta name="theme-color" content="#f7f5f1">
+<meta name="description" content="Making sense of data to make better business decisions.">
+<meta name="theme-color" content="#f1f1f0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612161314">
+<link rel="stylesheet" href="css/style.css?v=202612161427">
+<link rel="stylesheet" href="css/about.css?v=202612161427">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=202612161314" defer></script>
+<script src="js/main.js?v=202612161427" defer></script>
+<script src="js/about.js?v=202612161427" defer></script>
 </head>
-<body>
+<body class="about">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Alice Cheng</a>
@@ -23,52 +25,123 @@
     <li><a href="more.html">More About Me</a></li>
   </ul>
 </nav>
-<main id="main">
-<h1>About</h1>
-<p>Hi, I'm Alice.</p>
-<p>I'm a graduate student in Business Analytics at the University of Illinois Urbana-Champaign, with an undergraduate background in Business Administration and Advertising. I work where data meets the big picture. I turn numbers into insights, then shape those insights into stories and strategies people can act on.</p>
-<p>I'm most excited by the space where marketing meets data, using analytics to understand how products reach the right customers. That interest has taken me from standardizing sales data at Otsuka Pharmaceutical to building market outlooks for senior executives at Deloitte. Today I'm growing into product management as an AI Product Manager at the Gies AI Hub, where I help shape generative AI learning tools from user research to MVP.</p>
-<p>Outside of work, I'm usually chasing something new. I compete in judo, train in the gym, and hit the trails whenever I can. Trying new things keeps me curious and gives me a wider lens on the world. I speak English, Mandarin, and Japanese, and I'm always happy to connect with people across industries.</p>
-<h2>Education</h2>
-<ul class="list">
-  <li>University of Illinois Urbana-Champaign, Gies College of Business. Master of Science in Business Analytics (STEM). Expected December 2027.</li>
-  <li>National Chengchi University, Taipei, Taiwan. B.B.A. in Business Administration and B.A. in Advertising (Strategic Communication Track). June 2026. GPA 3.87/4.0.</li>
-</ul>
-<h2>Coursework timeline</h2>
-<ol class="timeline">
-<li>
-<h3>Spring 2027, Illinois MSBA (registered)</h3>
-<p>Big Data Analytics in Finance; Topics in Business Intelligence; Data Analytics for Marketing Applications; New Product Development; Revenue Management; Business Practicum</p>
-</li>
-<li>
-<h3>Fall 2026, Illinois MSBA</h3>
-<ul>
-  <li><a href="projects/bigcurry.html">BADM 554 Enterprise Database Management</a></li>
-  <li>BDI 475 (ACCY 593) Introduction to Data Analytics Applications in Business</li>
-  <li>BDI 513 Data Storytelling</li>
-  <li>BADM 550 Business Practicum</li>
-</ul>
-</li>
-<li>
-<h3>2025 to 2026, National Chengchi University</h3>
-<p>Marketing Management; Digital Marketing and Creative Technology; Management Science; Information Management; Strategic Management; Operations and Supply Chain Management</p>
-</li>
-<li>
-<h3>2024 to 2025, National Chengchi University</h3>
-<p>Statistics I and II; Fundamental Accounting I and II; Computational Thinking and Introduction to AI; Artificial Intelligence: Methods and Tools; Advertising Strategy and Planning; Brand Strategy and Practice</p>
-</li>
-<li>
-<h3>2023 to 2024, National Chengchi University</h3>
-<p>Information Analysis; Web Analytics; Management</p>
-</li>
-</ol>
-<h2>Languages</h2>
-<p>English (fluent), Mandarin Chinese (native), Japanese (intermediate, JLPT N3)</p>
-<h2>Contact</h2>
-<ul class="links">
-  <li>Email: <a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a></li>
-  <li><a href="https://linkedin.com/in/alice-chengg">LinkedIn</a></li>
-</ul>
+
+<main id="main" class="paper-flow">
+  <svg class="flow-line" aria-hidden="true"><path pathLength="1"/></svg>
+
+  <section class="intro block" aria-labelledby="about-title">
+    <div class="cell-left">
+      <h1 id="about-title" class="giant">About</h1>
+      <p class="tagline">Making sense of data to make better business decisions.</p>
+      <!-- Portrait: replace this placeholder with <img src="assets/alice.jpg" alt="Alice Cheng"> -->
+      <figure class="portrait" aria-label="Portrait coming soon">
+        <span>Portrait</span>
+      </figure>
+    </div>
+    <div class="cell-right story">
+      <p class="lead">Hi, I&rsquo;m Alice.</p>
+      <p>I&rsquo;m studying business analytics at the University of Illinois Urbana-Champaign, with a background in business administration and advertising. I&rsquo;m especially interested in how companies use data to understand their customers, decide what to build, and figure out how to bring it to market.</p>
+      <p>I&rsquo;ve explored those questions through pricing analytics, market research, and product management. I&rsquo;m drawn to roles where I can dig into a business question, explain what I find, and help a team decide what to do next.</p>
+      <p>I speak English, Mandarin, and Japanese, and I&rsquo;m always happy to connect with people across industries.</p>
+    </div>
+  </section>
+
+  <section class="block chapter" aria-labelledby="edu-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>1</span></div>
+    <div class="cell-right">
+      <h2 id="edu-title" class="spaced">Education</h2>
+
+      <article class="school">
+        <h3>University of Illinois Urbana-Champaign</h3>
+        <p class="meta">M.S. in Business Analytics <span class="sep">·</span> Expected December 2027</p>
+        <ul class="courses">
+          <li>Enterprise Database Management</li>
+          <li>Introduction to Data Analytics Applications in Business</li>
+          <li>Data Storytelling</li>
+          <li>Business Practicum</li>
+          <li>Big Data Analytics in Finance</li>
+          <li>Topics in Business Intelligence</li>
+          <li>Data Analytics for Marketing Applications</li>
+          <li>New Product Development</li>
+          <li>Revenue Management</li>
+        </ul>
+      </article>
+
+      <article class="school">
+        <h3>National Chengchi University <span class="abbr">(NCCU)</span></h3>
+        <p class="meta">B.B.A. in Business Administration and B.A. in Advertising <span class="sep">·</span> June 2026</p>
+        <div class="groups">
+          <div>
+            <h4>Analytics &amp; Technology</h4>
+            <ul class="courses stack">
+              <li>Statistics I and II</li>
+              <li>Information Analysis</li>
+              <li>Web Analytics</li>
+              <li>Information Management</li>
+              <li>Computational Thinking and Introduction to AI</li>
+              <li>Artificial Intelligence: Methods and Tools</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Marketing &amp; Advertising</h4>
+            <ul class="courses stack">
+              <li>Marketing Management</li>
+              <li>Digital Marketing and Creative Technology</li>
+              <li>Advertising Strategy and Planning</li>
+              <li>Brand Strategy and Practice</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Strategy &amp; Operations</h4>
+            <ul class="courses stack">
+              <li>Strategic Management</li>
+              <li>Management Science</li>
+              <li>Operations and Supply Chain Management</li>
+              <li>Fundamental Accounting I and II</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block chapter" aria-labelledby="work-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>2</span></div>
+    <div class="cell-right">
+      <h2 id="work-title" class="spaced">Work Experience</h2>
+      <ol class="numbered">
+        <li><span class="n">1</span><div><h3>Gies AI Hub</h3><p>AI Product Manager (Part-time)</p><p class="when">Oct 2026&ndash;Present</p></div></li>
+        <li><span class="n">2</span><div><h3>Deloitte</h3><p>Finance Transformation Consulting Intern</p><p class="when">Jun&ndash;Jul 2026</p></div></li>
+        <li><span class="n">3</span><div><h3>Otsuka Pharmaceutical Co., Ltd.</h3><p>Sales &amp; Marketing Intern</p><p class="when">Jul&ndash;Aug 2025</p></div></li>
+        <li><span class="n">4</span><div><h3>National Center of Photography and Images</h3><p>Marketing Intern</p><p class="when">Jun&ndash;Dec 2024</p></div></li>
+      </ol>
+      <p class="more"><a href="work.html">See the work in detail</a></p>
+    </div>
+  </section>
+
+  <section class="block chapter" aria-labelledby="proj-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>3</span></div>
+    <div class="cell-right">
+      <h2 id="proj-title" class="spaced">Projects &amp; Competitions</h2>
+      <ul class="scatter">
+        <li><h3>AWG Pricing AI Agent</h3><p class="role">Team Lead <span class="sep">·</span> Client Practicum</p><p class="when">Aug 2026&ndash;Present</p></li>
+        <li><h3>Carle Illinois Patient-Centered Health Make-A-Thon</h3><p class="role">Business Lead <span class="sep">·</span> <span class="award">2nd Place</span></p><p class="when">Dec 5&ndash;6, 2026</p></li>
+        <li><h3>Big Ten Social Media Engagement Analysis</h3><p class="role">Team Analytics Project</p><p class="when">Fall 2026</p></li>
+        <li><h3>Prudential Innovation Lab</h3><p class="role">Team Lead <span class="sep">·</span> <span class="award">2nd Place out of 200 Proposals</span></p><p class="when">Mar&ndash;Jul 2025</p></li>
+        <li><h3>Red Cross Integrated Marketing Collaboration</h3><p class="role">University&ndash;NGO Partnership Project <span class="sep">·</span> <span class="award">2nd Place</span></p><p class="when">Oct&ndash;Dec 2025</p></li>
+        <li><h3>Factors Influencing Academic Performance</h3><p class="role">Selected for the AI Innofest Exhibition</p><p class="when">Oct&ndash;Dec 2024</p></li>
+      </ul>
+      <p class="more"><a href="projects.html">See the projects in detail</a></p>
+    </div>
+  </section>
+
+  <footer class="block outro">
+    <div class="cell-left"><span class="end-dot" aria-hidden="true"></span></div>
+    <div class="cell-right">
+      <p class="spaced small">Say hello</p>
+      <p class="reach"><a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a> <span class="sep">·</span> <a href="https://linkedin.com/in/alice-chengg">LinkedIn</a></p>
+    </div>
+  </footer>
 </main>
 </body>
 </html>
