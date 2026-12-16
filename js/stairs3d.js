@@ -139,7 +139,7 @@ function resize() {
   camera.top = cy + fcy / s;
   camera.bottom = camera.top - height / s;
   camera.updateProjectionMatrix();
-  needsLayout = true;
+  layoutLabels();
 }
 let needsLayout = true;
 new ResizeObserver(resize).observe(stage);
@@ -198,6 +198,54 @@ function drawLeaders() {
     dots[key].setAttribute('cx', d.x.toFixed(1));
     dots[key].setAttribute('cy', d.y.toFixed(1));
   }
+}
+
+
+// ---------- label placement ----------
+// Four fixed slots around the staircase. When the staircase stops turning,
+// each label moves to the slot that suits its pillar, choosing the pairing
+// with no crossing leader lines and the shortest lines overall.
+const DEFAULT_SLOT = { about: 0, work: 1, projects: 2, more: 3 };
+function slotAnchors() {
+  const r = stage.getBoundingClientRect();
+  const X = (f) => r.left + f * r.width, Y = (f) => r.top + f * r.height;
+  if (window.innerWidth / window.innerHeight < 0.8) {
+    return [[X(0.5), Y(0) + 40], [X(0.8), Y(0.87) - 30], [X(0.2), Y(0.87) - 30], [X(0.5), Y(1) - 30]];
+  }
+  return [[X(0.63), Y(0.01) + 20], [X(0.8), Y(0.33) + 20], [X(0.025) + 200, Y(0.31) + 20], [X(0.63), Y(0.82) + 20]];
+}
+function crosses(p1, p2, p3, p4) {
+  const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  return d(p3, p4, p1) * d(p3, p4, p2) < 0 && d(p1, p2, p3) * d(p1, p2, p4) < 0;
+}
+function permutations(list) {
+  if (list.length <= 1) return [list];
+  return list.flatMap((x, i) => permutations([...list.slice(0, i), ...list.slice(i + 1)]).map((rest) => [x, ...rest]));
+}
+function layoutLabels() {
+  scene.updateMatrixWorld(true);
+  const keys = labels.map((el) => el.dataset.key);
+  let assignment = DEFAULT_SLOT;
+  const atRest = Math.abs(Math.atan2(Math.sin(yaw), Math.cos(yaw))) < 0.02;
+  if (!atRest) {
+    const c = canvas.getBoundingClientRect();
+    const dots = keys.map((k) => { const d = project(k); return [d.x + c.left, d.y + c.top]; });
+    const anchors = slotAnchors();
+    let best = null, bestCost = Infinity;
+    for (const perm of permutations([0, 1, 2, 3])) {
+      let cost = 0;
+      for (let i = 0; i < 4; i++) cost += Math.hypot(dots[i][0] - anchors[perm[i]][0], dots[i][1] - anchors[perm[i]][1]);
+      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+        if (crosses(dots[i], anchors[perm[i]], dots[j], anchors[perm[j]])) cost += 100000;
+      }
+      if (cost < bestCost) { bestCost = cost; best = perm; }
+    }
+    assignment = Object.fromEntries(keys.map((k, i) => [k, best[i]]));
+  }
+  labels.forEach((el) => {
+    for (let n = 0; n < 4; n++) el.classList.toggle('slot-' + n, assignment[el.dataset.key] === n);
+  });
+  needsLayout = true;
 }
 
 // ---------- interaction ----------
@@ -294,6 +342,8 @@ function frame() {
     spinSpeed *= Math.pow(0.03, dt);
     if (Math.abs(spinSpeed) < 0.05) {
       coasting = false; spinSpeed = 0;
+      spin.rotation.y = yaw;
+      layoutLabels();
       clearTimeout(rotateTimer);
       rotateTimer = setTimeout(() => document.body.classList.remove('rotating'), 100);
     }

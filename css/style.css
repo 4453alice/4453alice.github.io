@@ -176,10 +176,10 @@ summary { cursor: pointer; font-size: 1.3rem; font-weight: 500; }
 .label .d { transition: color 0.2s; }
 .label:is(:hover, :focus-visible, .is-active) .d { color: #9ba39f; }
 .label:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; border-radius: 4px; }
-.label-about { left: 63%; top: 1%; }
-.label-work { left: 80%; top: 33%; max-width: 15rem; }
-.label-projects { left: 2.5%; top: 31%; max-width: 15rem; }
-.label-more { left: 63%; top: 82%; }
+.slot-0 { left: 63%; top: 1%; }
+.slot-1 { left: 80%; top: 33%; max-width: 15rem; }
+.slot-2 { left: 2.5%; top: 31%; max-width: 15rem; }
+.slot-3 { left: 63%; top: 82%; }
 .hint { position: absolute; z-index: 2; left: 50%; bottom: 0.25rem; transform: translateX(-50%); margin: 0; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.02em; pointer-events: none; transition: opacity 0.3s; }
 .dragging .hint { opacity: 0; }
 @media (max-aspect-ratio: 4/5) {
@@ -187,18 +187,18 @@ summary { cursor: pointer; font-size: 1.3rem; font-weight: 500; }
   .label { text-align: center; max-width: none; }
   .label .t { font-size: 1.3rem; }
   .label .d { font-size: 0.95rem; margin-top: 0.2rem; }
-  .label-about { left: 8%; right: 8%; top: 0.75rem; }
-  .label-projects { left: 3%; right: auto; top: auto; bottom: 13%; width: 36%; text-align: left; }
-  .label-work { left: auto; right: 3%; top: auto; bottom: 13%; width: 42%; text-align: right; }
-  .label-more { left: 8%; right: 8%; top: auto; bottom: 0; }
+  .slot-0 { left: 8%; right: 8%; top: 0.75rem; }
+  .slot-2 { left: 3%; right: auto; top: auto; bottom: 13%; width: 36%; text-align: left; }
+  .slot-1 { left: auto; right: 3%; top: auto; bottom: 13%; width: 42%; text-align: right; }
+  .slot-3 { left: 8%; right: 8%; top: auto; bottom: 0; }
   .hint { display: none; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 4/5) {
   .stage3d .fitbox { left: 27%; right: 27%; top: 2%; bottom: 4%; }
   .label .t { font-size: 1.15rem; }
   .label .d { font-size: 0.85rem; margin-top: 0.15rem; }
-  .label-about { top: 0; }
-  .label-more { top: auto; bottom: 0; }
+  .slot-0 { top: 0; }
+  .slot-3 { top: auto; bottom: 0; }
   .hint { display: none; }
 }
 
@@ -224,13 +224,28 @@ body::after {
 /* contact popover on the home page */
 .home footer { position: relative; z-index: 60; }
 .contact { position: relative; }
-.contact-button { display: inline-flex; align-items: center; gap: 0.55rem; font: inherit; font-size: 1.05rem; color: var(--cream); background: rgba(247, 245, 241, 0.7); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 1rem; cursor: pointer; }
-.contact-button:hover, .contact-button[aria-expanded="true"] { border-color: var(--olive); color: var(--olive); }
+.contact-button { display: inline-flex; align-items: center; gap: 0.55rem; font: inherit; font-size: 1.1rem; color: var(--cream); background: none; border: 0; padding: 0.4rem 0.2rem; cursor: pointer; }
+.contact-button:hover, .contact-button[aria-expanded="true"] { color: var(--olive); }
+.contact-button:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; border-radius: 4px; }
 .contact-button svg, .contact-panel svg { width: 1.05em; height: 1.05em; flex: none; }
-.contact-panel { position: absolute; right: 0; bottom: calc(100% + 0.6rem); min-width: 15rem; list-style: none; margin: 0; padding: 0.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(52, 73, 69, 0.15); }
-.contact-panel[hidden] { display: none; }
-.contact-panel a { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 8px; text-decoration: none; }
-.contact-panel a:hover, .contact-panel a:focus-visible { background: var(--panel); color: var(--olive); }
+.contact-panel {
+  position: absolute; right: -0.6rem; bottom: calc(100% + 0.4rem); min-width: 16rem; list-style: none; margin: 0; padding: 0.7rem 0.6rem;
+  border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 90% at 85% 110%, rgba(111, 108, 67, 0.32) 0%, rgba(228, 227, 188, 0.55) 40%, rgba(247, 245, 241, 0.6) 75%);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -18px rgba(52, 73, 69, 0.45);
+  visibility: hidden; opacity: 0; transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.55s;
+}
+.contact-panel::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 120%; background: radial-gradient(circle, rgba(255, 252, 230, 0.8), transparent 65%); pointer-events: none; }
+.contact.open .contact-panel { visibility: visible; opacity: 1; transform: translateY(0); transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+.contact-panel li { position: relative; opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.contact.open .contact-panel li { opacity: 1; transform: translateY(0); }
+.contact.open .contact-panel li:nth-child(1) { transition-delay: 0.12s; }
+.contact.open .contact-panel li:nth-child(2) { transition-delay: 0.22s; }
+.contact-panel a { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 10px; text-decoration: none; color: var(--cream); }
+.contact-panel a:hover, .contact-panel a:focus-visible { background: rgba(247, 245, 241, 0.6); color: var(--olive); }
+@media (prefers-reduced-motion: reduce) { .contact-panel, .contact-panel li { transition: none; transform: none; } }
 @media (max-aspect-ratio: 4/5) {
   .stage3d canvas { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 72%); mask-image: linear-gradient(to bottom, #000 58%, transparent 72%); }
 }
