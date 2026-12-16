@@ -7,11 +7,11 @@
 <meta name="description" content="Making sense of data to make better business decisions.">
 <meta name="theme-color" content="#f1f1f0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612161427">
-<link rel="stylesheet" href="css/about.css?v=202612161427">
+<link rel="stylesheet" href="css/style.css?v=202612161443">
+<link rel="stylesheet" href="css/about.css?v=202612161443">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=202612161427" defer></script>
-<script src="js/about.js?v=202612161427" defer></script>
+<script src="js/main.js?v=202612161443" defer></script>
+<script src="js/about.js?v=202612161443" defer></script>
 </head>
 <body class="about">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,6 +54,8 @@
       <article class="school">
         <h3>University of Illinois Urbana-Champaign</h3>
         <p class="meta">M.S. in Business Analytics <span class="sep">·</span> Expected December 2027</p>
+        <button type="button" class="toggle" aria-expanded="false" aria-controls="courses-uiuc">Relevant courses<span class="plus" aria-hidden="true"></span></button>
+        <div class="collapse" id="courses-uiuc"><div class="collapse-inner">
         <ul class="courses">
           <li>Enterprise Database Management</li>
           <li>Introduction to Data Analytics Applications in Business</li>
@@ -65,11 +67,19 @@
           <li>New Product Development</li>
           <li>Revenue Management</li>
         </ul>
+        </div></div>
       </article>
 
       <article class="school">
         <h3>National Chengchi University <span class="abbr">(NCCU)</span></h3>
         <p class="meta">B.B.A. in Business Administration and B.A. in Advertising <span class="sep">·</span> June 2026</p>
+        <p class="gpa">GPA 3.87/4.0</p>
+        <ul class="honors">
+          <li>Academic Excellence Award <span class="note">Ranked 1st of 84, Feb 2025</span></li>
+          <li>Accounting Intercollegiate Exam <span class="note">12th of 1,100 university-wide</span></li>
+        </ul>
+        <button type="button" class="toggle" aria-expanded="false" aria-controls="courses-nccu">Relevant courses<span class="plus" aria-hidden="true"></span></button>
+        <div class="collapse" id="courses-nccu"><div class="collapse-inner">
         <div class="groups">
           <div>
             <h4>Analytics &amp; Technology</h4>
@@ -101,6 +111,7 @@
             </ul>
           </div>
         </div>
+        </div></div>
       </article>
     </div>
   </section>
@@ -125,9 +136,9 @@
       <h2 id="proj-title" class="spaced">Projects &amp; Competitions</h2>
       <ul class="scatter">
         <li><h3>AWG Pricing AI Agent</h3><p class="role">Team Lead <span class="sep">·</span> Client Practicum</p><p class="when">Aug 2026&ndash;Present</p></li>
-        <li><h3>Carle Illinois Patient-Centered Health Make-A-Thon</h3><p class="role">Business Lead <span class="sep">·</span> <span class="award">2nd Place</span></p><p class="when">Dec 5&ndash;6, 2026</p></li>
+        <li><h3>Carle Illinois Patient-Centered Health Make-A-Thon</h3><p class="role">Team Member <span class="sep">·</span> <span class="award">2nd Place</span></p><p class="when">Dec 5&ndash;6, 2026</p></li>
         <li><h3>Big Ten Social Media Engagement Analysis</h3><p class="role">Team Analytics Project</p><p class="when">Fall 2026</p></li>
-        <li><h3>Prudential Innovation Lab</h3><p class="role">Team Lead <span class="sep">·</span> <span class="award">2nd Place out of 200 Proposals</span></p><p class="when">Mar&ndash;Jul 2025</p></li>
+        <li><h3>Prudential Innovation Lab (Hackathon)</h3><p class="role">Team Lead <span class="sep">·</span> <span class="award">2nd Place out of 200 Proposals</span></p><p class="when">Mar&ndash;Jul 2025</p></li>
         <li><h3>Red Cross Integrated Marketing Collaboration</h3><p class="role">University&ndash;NGO Partnership Project <span class="sep">·</span> <span class="award">2nd Place</span></p><p class="when">Oct&ndash;Dec 2025</p></li>
         <li><h3>Factors Influencing Academic Performance</h3><p class="role">Selected for the AI Innofest Exhibition</p><p class="when">Oct&ndash;Dec 2024</p></li>
       </ul>
@@ -136,8 +147,8 @@
   </section>
 
   <footer class="block outro">
-    <div class="cell-left"><span class="end-dot" aria-hidden="true"></span></div>
-    <div class="cell-right">
+    <div class="hello">
+      <span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span>
       <p class="spaced small">Say hello</p>
       <p class="reach"><a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a> <span class="sep">·</span> <a href="https://linkedin.com/in/alice-chengg">LinkedIn</a></p>
     </div>

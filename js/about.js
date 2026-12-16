@@ -28,6 +28,7 @@
     blocks.forEach((b, i) => {
       const r = b.getBoundingClientRect();
       const top = r.top - box.top, bottom = r.bottom - box.top;
+      if (b.classList.contains('outro')) return;     // the last stretch heads for the dot
       const g = gutterOf(b);
       if (i === 0) {
         // enter over the empty top of the right column, then settle into the gutter
@@ -37,7 +38,6 @@
       } else {
         pts.push([g, top - 40]);
       }
-      if (b.classList.contains('outro')) return;     // the last stretch heads for the dot
       const from = i === 0 ? b.querySelector('.story p').getBoundingClientRect().top - box.top : top;
       const span = bottom - from;
       const n = Math.max(2, Math.round(span / 170));
@@ -92,8 +92,25 @@
     parts.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
 
+  // course lists open and close; the line follows as the page grows
+  main.querySelectorAll('.toggle').forEach((btn) => {
+    const box = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      box.classList.toggle('open', open);
+    });
+    box.addEventListener('transitionend', build);
+  });
+
+  // a hairline under the navigation once the page scrolls beneath it
+  const nav = document.querySelector('.about .site-nav');
+  const stick = () => nav && nav.classList.toggle('stuck', window.scrollY > 8);
+
   build();
+  stick();
   let raf = 0;
+  window.addEventListener('scroll', stick, { passive: true });
   window.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }, { passive: true });
   new ResizeObserver(() => build()).observe(main);
   if (document.fonts) document.fonts.ready.then(build);
