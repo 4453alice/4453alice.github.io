@@ -107,3 +107,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** labels should not sit on the stairs when there is empty space nearby; spread the four labels evenly for the most balanced layout; leader lines should never turn at 90 degrees, only gentle bends.
 - **Changed:** the fixed slots are gone. When the staircase comes to rest, the page maps the area the staircase covers (including the courtyard inside it), searches the open space for label spots, and picks the combination that keeps every label clear of the stairs, close to its pillar, spread across the screen, and free of crossing lines. Each leader is now one smooth curve that leaves the pillar towards the label and arrives along the label's edge, with no turn sharper than about 60 degrees. Labels placed to the left of their pillar are right-aligned, and labels above or below are centred.
 - **Checked:** four angles each at 1440 × 900, 1280 × 720 and 390 × 844; layout takes 10 to 60 ms.
+
+### Follow-up: straight leader lines
+
+- **Asked:** mostly straight lines; where needed, one slight bend of at least 160 degrees inside, with the last short stretch running level into the title.
+- **Changed:** curves replaced. Each leader is a straight line from the pillar to the side of the title (or the top or bottom edge for labels above or below). When a straight line would meet the label at an awkward angle, the line takes one bend of at most 20 degrees and finishes with a short level run into the title. Placement prefers straight lines and checks the full path for crossings.
+- **Checked:** four angles each at 1440 × 900, 1280 × 720 and 390 × 844.
