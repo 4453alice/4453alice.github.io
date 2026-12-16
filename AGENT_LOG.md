@@ -125,3 +125,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** smaller "About" (still larger than the tagline); add NCCU GPA 3.87/4.0, Academic Excellence Award (ranked 1st of 84, Feb 2025) and Accounting Intercollegiate Exam (12th of 1,100 university-wide); relevant courses behind an expand button; "Prudential Innovation Lab (Hackathon)"; Make-A-Thon role changed to Team Member; contact line at the size of "Say hello", centred, with the vermilion dot bouncing softly when the pointer is near; navigation pinned to the top.
 - **Changed:** all of the above. Course lists open and close with a small plus that turns into a minus, and the vermilion line redraws as the page grows. The closing dot has a soft squash-and-stretch hop with a shadow, only on devices with a pointer and when motion is allowed. The navigation stays at the top over a translucent paper band, with a hairline once the page scrolls. Fixed the paper texture, which had been hidden behind the page background, and tuned it so the page averages close to #F1F1F0.
 - **Checked:** 1440 × 900 and 390 × 844, course toggle open state, no script errors.
+
+### About page, round 3
+
+- **Asked:** bring back the earlier paper texture; make the vermilion dot matte, smaller, and place it to the left of the contact line; fold GPA and honours into an expandable section styled like Relevant courses.
+- **Changed:** restored the flat grey-white with the stronger fine grain; the dot is now a small matte ball (flat colour, faint grain, soft inner shade) beside the email, still where the line ends and still hopping gently on hover; added a "GPA & honors" toggle above "Relevant courses".
+- **Checked:** 1440 × 900 and 390 × 844, no script errors.
