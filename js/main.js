@@ -30,17 +30,20 @@ pillars.forEach((link) => {
 // Clear the highlight when returning with the back button.
 window.addEventListener('pageshow', () => pillars.forEach((p) => p.classList.remove('active')));
 
-// Home page: Contact button opens a small panel with email and LinkedIn.
+// Home page: Contact button slides up a small panel with email and LinkedIn.
 const contactButton = document.querySelector('.contact-button');
 if (contactButton) {
+  const box = contactButton.closest('.contact');
   const panel = document.getElementById(contactButton.getAttribute('aria-controls'));
+  panel.hidden = false;
+  const isOpen = () => box.classList.contains('open');
   const setContact = (open) => {
-    panel.hidden = !open;
+    box.classList.toggle('open', open);
     contactButton.setAttribute('aria-expanded', String(open));
   };
-  contactButton.addEventListener('click', (e) => { e.stopPropagation(); setContact(panel.hidden); });
-  document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target)) setContact(false); });
+  contactButton.addEventListener('click', (e) => { e.stopPropagation(); setContact(!isOpen()); });
+  document.addEventListener('click', (e) => { if (isOpen() && !box.contains(e.target)) setContact(false); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !panel.hidden) { setContact(false); contactButton.focus(); }
+    if (e.key === 'Escape' && isOpen()) { setContact(false); contactButton.focus(); }
   });
 }
