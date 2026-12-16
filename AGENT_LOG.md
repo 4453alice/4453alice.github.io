@@ -156,3 +156,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** start the photos' slide-in two seconds after the company name scrolls into view.
 - **Changed:** js/work.js now watches each role's title and reveals that role's photo stack two seconds later (frames still follow one another). Rewrote the script cleanly while doing so.
 - **Checked:** at 1440 and 390 wide, the stack is still hidden at 1.5 s and shown by 2.3 s; product sketches still open on demand.
+
+### Work page: Deloitte photos
+
+- **Asked:** add three Deloitte photos, with the team lunch photo largest.
+- **Changed:** resized the photos to at most 1400 px and re-saved them without EXIF metadata (location data removed) as assets/work/deloitte-1 to -3.jpg; a "wide-lead" stack layout puts the group photo across the top, with the portrait and the two-person photo tucked below it so the overlap falls on the table rather than faces; alt text written for each.
+- **Checked:** 1440 × 900 and 390 × 844.
