@@ -162,3 +162,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** add three Deloitte photos, with the team lunch photo largest.
 - **Changed:** resized the photos to at most 1400 px and re-saved them without EXIF metadata (location data removed) as assets/work/deloitte-1 to -3.jpg; a "wide-lead" stack layout puts the group photo across the top, with the portrait and the two-person photo tucked below it so the overlap falls on the table rather than faces; alt text written for each.
 - **Checked:** 1440 × 900 and 390 × 844.
+
+### Work page: Deloitte photo carousel (trial)
+
+- **Asked:** smaller photos (each about a quarter of the group photo's size), styled as upright panels at a slight axonometric angle, in a looping 3D carousel: centre photo front-facing and sharp, side photos angled, set back and blurred; hovering a side photo brings it to the centre; tap or swipe on touchscreens; gentler on mobile. Try on Deloitte first. (The axonometric reference image mentioned in the brief was not attached.)
+- **Changed:** the Deloitte stack is now a carousel. Panels keep their original files; the angle is pure CSS (a gentle skewY so verticals stay upright and the top and bottom edges rise to the right), sides are placed with translateZ and rotateY under perspective and blurred, and all three swap slots together with an 0.85 s ease. Mouse hover, click, tap, horizontal swipe and arrow keys all move it; a short lock stops panels that slide under a still pointer from triggering again. On phones the skew and turn are smaller and the sides pulled in so all three stay on screen. Renamed the panel class to avoid a clash with an existing .panel style. Photos still appear two seconds after the company name, or shortly after the photos themselves come into view if the name was scrolled past.
+- **Checked:** hover swap at 1440 × 900; 390 × 844 layout; reveal timing; no script errors.
