@@ -7,11 +7,11 @@
 <meta name="description" content="Making sense of data to make better business decisions.">
 <meta name="theme-color" content="#f1f1f0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612161443">
-<link rel="stylesheet" href="css/about.css?v=202612161443">
+<link rel="stylesheet" href="css/style.css?v=202612161450">
+<link rel="stylesheet" href="css/about.css?v=202612161450">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=202612161443" defer></script>
-<script src="js/about.js?v=202612161443" defer></script>
+<script src="js/main.js?v=202612161450" defer></script>
+<script src="js/about.js?v=202612161450" defer></script>
 </head>
 <body class="about">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,11 +73,16 @@
       <article class="school">
         <h3>National Chengchi University <span class="abbr">(NCCU)</span></h3>
         <p class="meta">B.B.A. in Business Administration and B.A. in Advertising <span class="sep">·</span> June 2026</p>
+        <button type="button" class="toggle" aria-expanded="false" aria-controls="honors-nccu">GPA &amp; honors<span class="plus" aria-hidden="true"></span></button>
+        <div class="collapse" id="honors-nccu"><div class="collapse-inner">
+        <div>
         <p class="gpa">GPA 3.87/4.0</p>
         <ul class="honors">
           <li>Academic Excellence Award <span class="note">Ranked 1st of 84, Feb 2025</span></li>
           <li>Accounting Intercollegiate Exam <span class="note">12th of 1,100 university-wide</span></li>
         </ul>
+        </div>
+        </div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-controls="courses-nccu">Relevant courses<span class="plus" aria-hidden="true"></span></button>
         <div class="collapse" id="courses-nccu"><div class="collapse-inner">
         <div class="groups">
@@ -148,9 +153,8 @@
 
   <footer class="block outro">
     <div class="hello">
-      <span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span>
       <p class="spaced small">Say hello</p>
-      <p class="reach"><a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a> <span class="sep">·</span> <a href="https://linkedin.com/in/alice-chengg">LinkedIn</a></p>
+      <p class="reach"><span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span><a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a> <span class="sep">·</span> <a href="https://linkedin.com/in/alice-chengg">LinkedIn</a></p>
     </div>
   </footer>
 </main>
