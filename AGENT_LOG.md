@@ -101,3 +101,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - Labels now move between four slots around the staircase. When the staircase stops, each label takes the slot that suits where its pillar ended up, choosing the pairing with no crossing leader lines and the shortest lines. At the starting angle the original layout is kept.
 - Contact is plain text with its icons; clicking it slides up a frosted panel with an olive-to-cream gradient and a soft highlight, and the two links rise in one after the other. Escape or a click elsewhere closes it.
 - Checked at four angles on 1440 × 900 and 390 × 844.
+
+### Follow-up: balanced label layout and smooth leader lines
+
+- **Asked:** labels should not sit on the stairs when there is empty space nearby; spread the four labels evenly for the most balanced layout; leader lines should never turn at 90 degrees, only gentle bends.
+- **Changed:** the fixed slots are gone. When the staircase comes to rest, the page maps the area the staircase covers (including the courtyard inside it), searches the open space for label spots, and picks the combination that keeps every label clear of the stairs, close to its pillar, spread across the screen, and free of crossing lines. Each leader is now one smooth curve that leaves the pillar towards the label and arrives along the label's edge, with no turn sharper than about 60 degrees. Labels placed to the left of their pillar are right-aligned, and labels above or below are centred.
+- **Checked:** four angles each at 1440 × 900, 1280 × 720 and 390 × 844; layout takes 10 to 60 ms.
