@@ -1,8 +1,8 @@
-// About page: one fine vermilion line that wanders down the page through the
+// About and Work pages: one fine coloured line that wanders down the page through the
 // gutters between columns, swinging out in the open space between sections,
 // and draws itself as the reader scrolls.
 (() => {
-  const main = document.querySelector('.about main.paper-flow');
+  const main = document.querySelector('main.paper-flow');
   if (!main) return;
   const svg = main.querySelector('.flow-line');
   const path = svg.querySelector('path');
@@ -32,13 +32,13 @@
       const g = gutterOf(b);
       if (i === 0) {
         // enter over the empty top of the right column, then settle into the gutter
-        const story = b.querySelector('.story p').getBoundingClientRect().top - box.top;
+        const story = b.querySelector('.cell-right > *').getBoundingClientRect().top - box.top;
         pts.push([W * (narrow ? 0.82 : 0.72), top + (story - top) * 0.35]);
         pts.push([g + (narrow ? 0 : 6), story - 30]);
       } else {
         pts.push([g, top - 40]);
       }
-      const from = i === 0 ? b.querySelector('.story p').getBoundingClientRect().top - box.top : top;
+      const from = i === 0 ? b.querySelector('.cell-right > *').getBoundingClientRect().top - box.top : top;
       const span = bottom - from;
       const n = Math.max(2, Math.round(span / 170));
       for (let k = 1; k <= n; k++) pts.push([g + rand() * (narrow ? 5 : 12), from + (span * k) / (n + 1)]);
@@ -84,7 +84,7 @@
   }
 
   // sections ease in as they arrive
-  const parts = main.querySelectorAll('.intro .cell-left > *, .story p, .chapter .cell-right > *, .numeral, .outro > *');
+  const parts = main.querySelectorAll('.intro .cell-left > *, .intro .cell-right > *, .chapter .cell-right > *, .numeral, .outro > *');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -104,7 +104,7 @@
   });
 
   // a hairline under the navigation once the page scrolls beneath it
-  const nav = document.querySelector('.about .site-nav');
+  const nav = document.querySelector('.paper .site-nav');
   const stick = () => nav && nav.classList.toggle('stuck', window.scrollY > 8);
 
   build();
