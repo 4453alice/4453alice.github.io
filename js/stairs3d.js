@@ -141,7 +141,6 @@ function resize() {
   camera.updateProjectionMatrix();
   layoutLabels();
 }
-let needsLayout = true;
 new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize', resize);
 
@@ -150,7 +149,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const lines = {}, dots = {};
 for (const el of labels) {
   const key = el.dataset.key;
-  lines[key] = document.createElementNS(NS, 'polyline');
+  lines[key] = document.createElementNS(NS, 'path');
   lines[key].setAttribute('class', 'leader');
   dots[key] = document.createElementNS(NS, 'circle');
   dots[key].setAttribute('r', '5');
@@ -159,93 +158,242 @@ for (const el of labels) {
 }
 
 const tmp = new THREE.Vector3();
+function toScreen(v) {
+  v.project(camera);
+  return [(v.x + 1) / 2 * width, (1 - v.y) / 2 * height];
+}
 function project(key) {
   const p = pillars[key];
   tmp.copy(p.anchor);
   tmp.y += p.lift;
   p.group.localToWorld(tmp);
-  tmp.project(camera);
-  return { x: (tmp.x + 1) / 2 * width, y: (1 - tmp.y) / 2 * height };
+  const [x, y] = toScreen(tmp);
+  return { x, y };
 }
 
-let labelBoxes = {};
-function measureLabels() {
-  const r = canvas.getBoundingClientRect();
-  for (const el of labels) {
-    const b = el.getBoundingClientRect();
-    const t = el.querySelector('.t').getBoundingClientRect();
-    labelBoxes[el.dataset.key] = { left: b.left - r.left, right: b.right - r.left, top: b.top - r.top, bottom: b.bottom - r.top, midY: t.top - r.top + t.height / 2 };
-  }
-  leaderSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-}
-
+// Each line is one smooth curve: it leaves the dot heading towards the label
+// and arrives along the label's edge, so it bends gently with no corners.
+let place = {};
 function drawLeaders() {
-  if (needsLayout) { measureLabels(); needsLayout = false; }
+  leaderSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   for (const key of Object.keys(lines)) {
-    const d = project(key), b = labelBoxes[key];
-    let pts;
-    if (d.x > b.left - 12 && d.x < b.right + 12) {
-      // label sits above or below the pillar
-      const y = b.bottom < d.y ? b.bottom + 10 : b.top - 10;
-      pts = [[d.x, d.y], [d.x, y]];
-    } else {
-      const right = b.left > d.x;
-      const ax = right ? b.left - 14 : b.right + 14;
-      const ex = right ? ax - 36 : ax + 36;
-      pts = [[d.x, d.y], [ex, b.midY], [ax, b.midY]];
-    }
-    lines[key].setAttribute('points', pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' '));
-    dots[key].setAttribute('cx', d.x.toFixed(1));
-    dots[key].setAttribute('cy', d.y.toFixed(1));
+    const d = project(key), p = place[key];
+    if (!p) continue;
+    const dx = p.ax - d.x, dy = p.ay - d.y, len = Math.hypot(dx, dy);
+    const k = Math.min(len * 0.45, 110);
+    const c1x = d.x + dx * 0.3, c1y = d.y + dy * 0.3;
+    const c2x = p.ax - p.nx * k, c2y = p.ay - p.ny * k;
+    const f = (n) => n.toFixed(1);
+    lines[key].setAttribute('d', `M${f(d.x)},${f(d.y)} C${f(c1x)},${f(c1y)} ${f(c2x)},${f(c2y)} ${f(p.ax)},${f(p.ay)}`);
+    dots[key].setAttribute('cx', f(d.x));
+    dots[key].setAttribute('cy', f(d.y));
   }
 }
-
 
 // ---------- label placement ----------
-// Four fixed slots around the staircase. When the staircase stops turning,
-// each label moves to the slot that suits its pillar, choosing the pairing
-// with no crossing leader lines and the shortest lines overall.
-const DEFAULT_SLOT = { about: 0, work: 1, projects: 2, more: 3 };
-function slotAnchors() {
-  const r = stage.getBoundingClientRect();
-  const X = (f) => r.left + f * r.width, Y = (f) => r.top + f * r.height;
-  if (window.innerWidth / window.innerHeight < 0.8) {
-    return [[X(0.5), Y(0) + 40], [X(0.8), Y(0.87) - 30], [X(0.2), Y(0.87) - 30], [X(0.5), Y(1) - 30]];
+// When the staircase comes to rest, map where it covers the screen, find the
+// open spaces around it, and choose the four label spots that keep the labels
+// off the stairs, near their pillars, spread evenly, with no lines crossing.
+const CELL = 10, GAP = 14, MAX_BEND = 1.05;   // MAX_BEND: sharpest allowed turn, in radians (about 60 degrees)
+
+function hull(pts) {
+  pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [], upper = [];
+  for (const p of pts) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); }
+  for (const p of pts.reverse()) { while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+}
+function inside(poly, x, y) {
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < 0) return false;
   }
-  return [[X(0.63), Y(0.01) + 20], [X(0.8), Y(0.33) + 20], [X(0.025) + 200, Y(0.31) + 20], [X(0.63), Y(0.82) + 20]];
+  return true;
 }
-function crosses(p1, p2, p3, p4) {
-  const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-  return d(p3, p4, p1) * d(p3, p4, p2) < 0 && d(p1, p2, p3) * d(p1, p2, p4) < 0;
-}
-function permutations(list) {
-  if (list.length <= 1) return [list];
-  return list.flatMap((x, i) => permutations([...list.slice(0, i), ...list.slice(i + 1)]).map((rest) => [x, ...rest]));
-}
-function layoutLabels() {
+
+// Coverage grid: 1 where stairs show, fading where the canvas mask fades them,
+// and a high value over the header, Contact and the edges of the window.
+function coverage() {
+  const cols = Math.ceil(width / CELL), rows = Math.ceil(height / CELL);
+  const occ = new Float32Array(cols * rows);
+  const phone = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+  const m1 = phone ? 0.75 : 0.92;
   scene.updateMatrixWorld(true);
-  const keys = labels.map((el) => el.dataset.key);
-  let assignment = DEFAULT_SLOT;
-  const atRest = Math.abs(Math.atan2(Math.sin(yaw), Math.cos(yaw))) < 0.02;
-  if (!atRest) {
-    const c = canvas.getBoundingClientRect();
-    const dots = keys.map((k) => { const d = project(k); return [d.x + c.left, d.y + c.top]; });
-    const anchors = slotAnchors();
-    let best = null, bestCost = Infinity;
-    for (const perm of permutations([0, 1, 2, 3])) {
-      let cost = 0;
-      for (let i = 0; i < 4; i++) cost += Math.hypot(dots[i][0] - anchors[perm[i]][0], dots[i][1] - anchors[perm[i]][1]);
-      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
-        if (crosses(dots[i], anchors[perm[i]], dots[j], anchors[perm[j]])) cost += 100000;
-      }
-      if (cost < bestCost) { bestCost = cost; best = perm; }
+  // the whole outline of the staircase, courtyard included, counts as covered
+  const pts = [];
+  for (const c of cells) {
+    for (const y of [c.top, c.top - DEPTH]) for (const sx of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
+      tmp.set(c.x + sx, y, c.z + sz);
+      root.localToWorld(tmp);
+      pts.push(toScreen(tmp));
     }
-    assignment = Object.fromEntries(keys.map((k, i) => [k, best[i]]));
   }
-  labels.forEach((el) => {
-    for (let n = 0; n < 4; n++) el.classList.toggle('slot-' + n, assignment[el.dataset.key] === n);
+  const poly = hull(pts);
+  for (let j = 0; j < rows; j++) {
+    const cy = (j + 0.5) * CELL;
+    if (cy / height >= m1) break;          // the stairs have faded out below here
+    for (let i = 0; i < cols; i++) if (inside(poly, (i + 0.5) * CELL, cy)) occ[j * cols + i] = 1;
+  }
+  const block = (l, t, r, b) => {
+    for (let j = Math.max(0, Math.floor(t / CELL)); j <= Math.min(rows - 1, Math.floor(b / CELL)); j++)
+      for (let i = Math.max(0, Math.floor(l / CELL)); i <= Math.min(cols - 1, Math.floor(r / CELL)); i++) occ[j * cols + i] = 50;
+  };
+  const edge = phone ? 8 : 18;
+  block(0, 0, edge, height); block(width - edge, 0, width, height);
+  block(0, 0, width, edge); block(0, height - edge, width, height);
+  for (const sel of ['header > div', '.location', '.contact-button', '.stage3d .hint']) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width) block(r.left - 16, r.top - 12, r.right + 16, r.bottom + 12);
+  }
+  // summed-area table for quick rectangle totals
+  const S = new Float32Array((cols + 1) * (rows + 1));
+  for (let j = 0; j < rows; j++) {
+    let run = 0;
+    for (let i = 0; i < cols; i++) {
+      run += occ[j * cols + i];
+      S[(j + 1) * (cols + 1) + i + 1] = S[j * (cols + 1) + i + 1] + run;
+    }
+  }
+  return (l, t, r, b) => {
+    const i0 = THREE.MathUtils.clamp(Math.floor(l / CELL), 0, cols), i1 = THREE.MathUtils.clamp(Math.ceil(r / CELL), 0, cols);
+    const j0 = THREE.MathUtils.clamp(Math.floor(t / CELL), 0, rows), j1 = THREE.MathUtils.clamp(Math.ceil(b / CELL), 0, rows);
+    const n = Math.max(1, (i1 - i0) * (j1 - j0));
+    const w = cols + 1;
+    return (S[j1 * w + i1] - S[j0 * w + i1] - S[j1 * w + i0] + S[j0 * w + i0]) / n;
+  };
+}
+
+function measure(el) {
+  el.style.left = '0px'; el.style.top = '0px';
+  el.classList.remove('align-r', 'align-c');
+  const t = el.querySelector('.t');
+  return { w: el.offsetWidth, h: el.offsetHeight, tm: t.offsetTop + t.offsetHeight / 2 };
+}
+
+// best way to join the dot to a label box at (x, y)
+function attach(d, x, y, m) {
+  const opts = [
+    { ax: x - GAP, ay: y + m.tm, nx: 1, ny: 0, align: '' },
+    { ax: x + m.w + GAP, ay: y + m.tm, nx: -1, ny: 0, align: 'align-r' },
+    { ax: x + m.w / 2, ay: y - GAP, nx: 0, ny: 1, align: 'align-c', vertical: true },
+    { ax: x + m.w / 2, ay: y + m.h + GAP, nx: 0, ny: -1, align: 'align-c', vertical: true },
+  ];
+  let best = null;
+  for (const o of opts) {
+    const dx = o.ax - d.x, dy = o.ay - d.y, len = Math.hypot(dx, dy);
+    if (len < 40) continue;
+    const bend = Math.acos(THREE.MathUtils.clamp((dx * o.nx + dy * o.ny) / len, -1, 1));
+    if (bend > MAX_BEND) continue;
+    const cost = bend * 90 + Math.max(0, len - 230) * 0.5 + (o.vertical ? 25 : 0);
+    if (!best || cost < best.cost) best = { ...o, len, cost };
+  }
+  return best;
+}
+
+function segHits(a, b, c, e) {
+  const d = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return d(c, e, a) * d(c, e, b) < 0 && d(a, b, c) * d(a, b, e) < 0;
+}
+function segHitsBox(a, b, r) {
+  const c = [[r.l, r.t], [r.r, r.t], [r.r, r.b], [r.l, r.b]];
+  for (let i = 0; i < 4; i++) if (segHits(a, b, c[i], c[(i + 1) % 4])) return true;
+  return false;
+}
+
+function layoutLabels() {
+  const cover = coverage();
+  const keys = labels.map((el) => el.dataset.key);
+  const sizes = labels.map(measure);
+  const phone = width < 600;
+  const step = phone ? 6 : 12;
+  const dotsNow = keys.map((key) => project(key));
+  function pools(px, py, maxCover) {
+    return keys.map((key, n) => {
+      const d = dotsNow[n], m = sizes[n];
+      const cands = [];
+      for (let y = 0; y + m.h <= height; y += step) {
+        for (let x = 0; x + m.w <= width; x += step) {
+          const c = cover(x - px, y - py, x + m.w + px, y + m.h + py);
+          if (c > maxCover) continue;
+          const a = attach(d, x, y, m);
+          if (!a) continue;
+          cands.push({ x, y, w: m.w, h: m.h, ...a, dot: [d.x, d.y], score: c * 20000 + a.cost });
+        }
+      }
+      cands.sort((p, q) => p.score - q.score);
+      const keep = [];
+      for (const c of cands) {
+        if (keep.every((k) => Math.hypot(k.x - c.x, k.y - c.y) > (phone ? 40 : 60))) keep.push(c);
+        if (keep.length >= 20) break;
+      }
+      return keep;
+    });
+  }
+  // strict first: clear of the stairs with breathing room; relax only if nothing fits
+  const tries = phone ? [[10, 8, 0.0005], [4, 4, 0.0005], [4, 4, 0.12], [0, 0, 2]] : [[22, 14, 0.0005], [10, 8, 0.0005], [6, 6, 0.12], [0, 0, 2]];
+  let best = null;
+  for (const [px, py, mc] of tries) {
+    best = choose(pools(px, py, mc));
+    if (best) break;
+  }
+  if (!best) return;
+
+  place = {};
+  labels.forEach((el, n) => {
+    const c = best[n];
+    el.style.left = c.x + 'px';
+    el.style.top = c.y + 'px';
+    el.classList.toggle('align-r', c.align === 'align-r');
+    el.classList.toggle('align-c', c.align === 'align-c');
+    place[keys[n]] = c;
   });
-  needsLayout = true;
+}
+
+function choose(pools) {
+  if (pools.some((p) => !p.length)) return null;
+  const cxs = width / 2, cys = height / 2, diag = Math.hypot(width, height);
+  const box = (c, pad) => ({ l: c.x - pad, t: c.y - pad, r: c.x + c.w + pad, b: c.y + c.h + pad });
+  const overlap = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  let best = null, bestCost = Infinity;
+  const pick = [];
+  (function search(n, cost) {
+    if (cost >= bestCost) return;
+    if (n === pools.length) {
+      // balance: labels spread round the screen, not bunched to one side
+      const mx = pick.reduce((s, c) => s + c.x + c.w / 2, 0) / n, my = pick.reduce((s, c) => s + c.y + c.h / 2, 0) / n;
+      let minD = Infinity;
+      const quads = new Set();
+      for (let i = 0; i < n; i++) {
+        const ci = pick[i];
+        quads.add((ci.x + ci.w / 2 < cxs ? 0 : 1) + (ci.y + ci.h / 2 < cys ? 0 : 2));
+        for (let j = i + 1; j < n; j++) {
+          const cj = pick[j];
+          minD = Math.min(minD, Math.hypot(ci.x + ci.w / 2 - cj.x - cj.w / 2, ci.y + ci.h / 2 - cj.y - cj.h / 2));
+        }
+      }
+      const total = cost + Math.hypot(mx - cxs, my - cys) / diag * 2500 + Math.max(0, 0.5 - minD / diag) * 4000 + (4 - quads.size) * 450;
+      if (total < bestCost) { bestCost = total; best = pick.slice(); }
+      return;
+    }
+    for (const c of pools[n]) {
+      let extra = 0, ok = true;
+      const bc = box(c, 14);
+      for (let i = 0; i < n; i++) {
+        const o = pick[i];
+        if (overlap(bc, box(o, 14))) { ok = false; break; }
+        if (segHits(c.dot, [c.ax, c.ay], o.dot, [o.ax, o.ay])) extra += 4000;
+        if (segHitsBox(c.dot, [c.ax, c.ay], box(o, 4)) || segHitsBox(o.dot, [o.ax, o.ay], bc)) extra += 2500;
+      }
+      if (!ok) continue;
+      pick.push(c);
+      search(n + 1, cost + c.score + extra);
+      pick.pop();
+    }
+  })(0, 0);
+  return best;
 }
 
 // ---------- interaction ----------
