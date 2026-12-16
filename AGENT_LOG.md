@@ -131,3 +131,10 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** bring back the earlier paper texture; make the vermilion dot matte, smaller, and place it to the left of the contact line; fold GPA and honours into an expandable section styled like Relevant courses.
 - **Changed:** restored the flat grey-white with the stronger fine grain; the dot is now a small matte ball (flat colour, faint grain, soft inner shade) beside the email, still where the line ends and still hopping gently on hover; added a "GPA & honors" toggle above "Relevant courses".
 - **Checked:** 1440 × 900 and 390 × 844, no script errors.
+
+### Work page redesign
+
+- **Asked:** carry the About page's style into Work with small variations: a #435D73 blue line, and each employer in its own colour (Gies AI Hub #F04B12, Deloitte #86BC26, Otsuka #0172BE, National Center of Photography and Images #AFA593). New copy for all four roles. Editorial sketch illustrations for the two Gies AI Hub products, Atrium and Sondeo, since there are no images to show; room for two or three photos for the other three roles.
+- **Changed:** new work.html sharing the About stylesheet, plus css/work.css. The line script moved to js/paper.js so both pages use it. Opening index of the four roles with coloured dots linking to each section; chapters 1 to 4 with numerals in each employer's colour; Gies AI Hub split into Atrium and Sondeo with hand-drawn SVG illustrations (assets/work/atrium.svg, sondeo.svg) in an architectural sketch style: wobbly ink lines, hatched offset shadows, handwritten arrows and notes, fictional example content. Photo frames wait for images; each role's reflection is set as an italic quote with a rule in its colour. On phones the illustrations open full size when tapped.
+- **Note:** the screenshots and architectural sketch references mentioned in the brief were not attached, so the illustrations follow the written description.
+- **Checked:** 1440 × 900 and 390 × 844, no script errors.
