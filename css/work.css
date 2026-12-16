@@ -15,7 +15,7 @@
 /* numerals: slate blue, cut from the other side */
 .work .numeral { justify-content: flex-start; }
 .work .numeral::after { left: 0; right: auto; background: var(--ink); }
-.work .numeral span { color: #435d73; display: flex; justify-content: flex-end; }
+.work .numeral span { color: #435d73; display: flex; justify-content: flex-end; width: 0.44em; }
 
 /* employer details */
 .job .sep { color: var(--c); }
@@ -25,11 +25,16 @@
 .job p { font-size: clamp(1.05rem, 1.2vw, 1.15rem); line-height: 1.75; margin: 0 0 1.3rem; }
 .job .lede { font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.55; margin-bottom: 2.6rem; }
 .job a { text-decoration-color: var(--c); }
-.product { margin: 0 0 3.5rem; }
+.product { margin: 0 0 2.6rem; }
+.product h3 { margin-bottom: 0.5rem !important; }
+.product .collapse-inner > p { margin-top: 0.8rem; }
+/* a product's sketch only appears once its text is opened */
+.js .side .sketch[data-for] { visibility: hidden; opacity: 0; transform: translateX(-56px); transition: opacity 0.7s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.7s; }
+.js .side .sketch[data-for].shown { visibility: visible; opacity: 1; transform: none; transition: opacity 0.8s ease 0.15s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s, visibility 0s; }
 .product h3 { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(1.35rem, 2vw, 1.7rem); margin: 0 0 0.9rem; }
 .product .mark { width: 0.7rem; height: 0.7rem; background: var(--c); flex: none; }
 .reflection { margin: 2.2rem 0 0; padding: 0.3rem 0 0.3rem 1.6rem; border-left: 2px solid var(--c); }
-.reflection p { font-style: italic; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.65; color: var(--ink); margin: 0; }
+.reflection p { font-style: italic; font-size: clamp(0.98rem, 1.1vw, 1.06rem); line-height: 1.7; color: var(--ink-soft); margin: 0; }
 
 /* side column: images placed beside the paragraph they belong to */
 .side { position: relative; }
@@ -73,6 +78,7 @@
   .work .job .media { order: 2; position: relative !important; margin: 0.5rem 0 1rem; }
   .work .numeral::after { left: 0; }
   .sketch { width: 100%; }
+  .js .side .sketch[data-for]:not(.shown) { display: none; }
   .sketch .tap { display: inline; }
   .stack { width: 100%; margin: 1rem 0 2.5rem; }
 }

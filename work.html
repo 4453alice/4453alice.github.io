@@ -7,13 +7,13 @@
 <meta name="description" content="Experience across product, consulting, and marketing.">
 <meta name="theme-color" content="#f1f1f0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612161637">
-<link rel="stylesheet" href="css/about.css?v=202612161637">
-<link rel="stylesheet" href="css/work.css?v=202612161637">
+<link rel="stylesheet" href="css/style.css?v=202612161647">
+<link rel="stylesheet" href="css/about.css?v=202612161647">
+<link rel="stylesheet" href="css/work.css?v=202612161647">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=202612161637" defer></script>
-<script src="js/work.js?v=202612161637" defer></script>
-<script src="js/paper.js?v=202612161637" defer></script>
+<script src="js/main.js?v=202612161647" defer></script>
+<script src="js/work.js?v=202612161647" defer></script>
+<script src="js/paper.js?v=202612161647" defer></script>
 </head>
 <body class="about work paper">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,11 +43,11 @@
   <section class="block chapter job" id="gies" style="--c: #ffe600" aria-labelledby="gies-title">
     <div class="cell-left side">
       <div class="numeral" aria-hidden="true"><span>1</span></div>
-      <figure class="sketch media" data-align="atrium">
+      <figure class="sketch media" data-align="atrium" data-for="atrium-body">
           <a class="enlarge" href="assets/work/atrium.svg" aria-label="Open the Atrium illustration full size"><img src="assets/work/atrium.svg" width="560" height="400" loading="lazy" alt="Sketch of the Atrium flow. A learner picks Beginner, Graduate student, Marketing and Step-by-step. Arrows show how each choice changes the lesson preview: simpler words in the explanation, a marketing campaign brief as the example, and a guided three-step activity. A course outline then highlights the first lesson, with a progress bar at 1 of 8."></a>
           <figcaption>How a learner&rsquo;s choices reshape a lesson. Illustration with fictional examples. <span class="tap">Tap to enlarge.</span></figcaption>
         </figure>
-      <figure class="sketch media" data-align="sondeo">
+      <figure class="sketch media" data-align="sondeo" data-for="sondeo-body">
           <a class="enlarge" href="assets/work/sondeo.svg" aria-label="Open the Sondeo illustration full size"><img src="assets/work/sondeo.svg" width="560" height="400" loading="lazy" alt="Sketch of Sondeo. On the left, a practice interview in Voice mode with a skeptical simulated customer; the learner asks: Would you use an app that helps you prepare for meetings? On the right, the feedback card scores the interview 72, marks that question as leading, and suggests: Try next time, How did you prepare for your last meeting? Below, a small instructor view shows assigned practice interviews and each student's progress."></a>
           <figcaption>Practice, then feedback tied to the exact moment. Illustration with a fictional example. <span class="tap">Tap to enlarge.</span></figcaption>
         </figure>
@@ -59,13 +59,21 @@
 
       <article class="product" id="atrium">
         <h3><span class="mark"></span>Atrium</h3>
+        <button type="button" class="toggle" aria-expanded="false" aria-controls="atrium-body">Read more<span class="plus" aria-hidden="true"></span></button>
+        <div class="collapse" id="atrium-body"><div class="collapse-inner">
         <p>Atrium is a personalized learning platform. I translate leadership&rsquo;s vision into a clear product scope, timeline, and set of team responsibilities, and coordinate with developers as we prepare for the January demo. I use student surveys to understand where learners get stuck, review the prototype and personalization flow, and track feature and interface issues as developers address them. I also work with a fellow product manager, researchers, and leadership to align on requirements and testing plans, and keep the team informed about progress, risks, and open decisions.</p>
+        </div></div>
+      
         
       </article>
 
       <article class="product" id="sondeo">
         <h3><span class="mark"></span>Sondeo</h3>
+        <button type="button" class="toggle" aria-expanded="false" aria-controls="sondeo-body">Read more<span class="plus" aria-hidden="true"></span></button>
+        <div class="collapse" id="sondeo-body"><div class="collapse-inner">
         <p>Sondeo is an AI tool that helps students and entrepreneurs practice customer interviews and receive scores and feedback on how to improve. I work with Professor Douglas Hannah, our faculty partner, to shape the tool for use in MBA courses. As the main point of contact between Professor Hannah and the developers, I translate his teaching goals into specific product requirements, prioritize changes, and track progress. I test the simulated interviews, scoring, and interface, and set up a process for collecting student feedback. I also work with developers to improve in-app guidance and coordinate accessibility checks as we prepare for broader testing.</p>
+        </div></div>
+      
         
       </article>
     </div>
@@ -137,7 +145,7 @@
   <footer class="block outro">
     <div class="hello">
       <p class="spaced small">Next</p>
-      <p class="reach"><span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span><a href="projects.html">Projects &amp; Competitions</a> <span class="sep">·</span> <a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a></p>
+      <p class="reach"><span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span><a href="projects.html">Projects &amp; Competitions</a></p>
     </div>
   </footer>
 </main>
