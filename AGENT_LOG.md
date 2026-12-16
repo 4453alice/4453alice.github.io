@@ -113,3 +113,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** mostly straight lines; where needed, one slight bend of at least 160 degrees inside, with the last short stretch running level into the title.
 - **Changed:** curves replaced. Each leader is a straight line from the pillar to the side of the title (or the top or bottom edge for labels above or below). When a straight line would meet the label at an awkward angle, the line takes one bend of at most 20 degrees and finishes with a short level run into the title. Placement prefers straight lines and checks the full path for crossings.
 - **Checked:** four angles each at 1440 × 900, 1280 × 720 and 390 × 844.
+
+### About page redesign
+
+- **Asked:** a minimalist About page with Alice's new copy (tagline, introduction, education, work experience, projects and competitions), a paper-like slightly rough background, a space for a portrait, and a quiet editorial style. References: oversized serif type with a hand-drawn line, dots joined by fine lines, a large numeral cut by a vertical rule, and a numbered list. Palette #F1F1F0, #322D23, #625B52, accent #F04B12.
+- **Changed:** new about.html with its own css/about.css and js/about.js. Asymmetric two-column layout; oversized "About" with the tagline and a portrait placeholder; chapters 1 to 3 marked by half-hidden numerals behind a hairline; experience as a numbered list; projects staggered with small vermilion dots. One vermilion line is drawn through the page from the measured gutters, swinging out between sections and ending at a vermilion dot; it draws itself while scrolling. Paper texture from layered SVG noise. Sections fade in gently; reduced-motion users see everything at once.
+- **Checked:** 1440 × 900 and 390 × 844 full-page screenshots, no script errors.
