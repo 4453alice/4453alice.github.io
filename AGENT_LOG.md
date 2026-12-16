@@ -150,3 +150,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** Atrium and Sondeo text behind an expand button, with each illustration appearing as its text opens; smaller, slightly lighter reflections for roles 2 to 4; numerals showing a little more but still partly behind the rule; remove the email at the bottom.
 - **Changed:** "Read more" toggles (same style as the About page's course toggles) on both products; each sketch stays hidden until its product is opened, then glides in beside it, and the column re-flows so open sketches never overlap. Reflections now about 1rem in the soft grey. Numerals widened from 0.31em to 0.44em of visible glyph. The closing line keeps only the link to Projects & Competitions.
 - **Checked:** 1440 × 900 and 390 × 844 with products closed, one open and both open; no script errors.
+
+### Work page: photo timing
+
+- **Asked:** start the photos' slide-in two seconds after the company name scrolls into view.
+- **Changed:** js/work.js now watches each role's title and reveals that role's photo stack two seconds later (frames still follow one another). Rewrote the script cleanly while doing so.
+- **Checked:** at 1440 and 390 wide, the stack is still hidden at 1.5 s and shown by 2.3 s; product sketches still open on demand.

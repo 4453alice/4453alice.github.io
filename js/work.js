@@ -1,5 +1,6 @@
 // Work page: set each image beside the paragraph it belongs to, below the
-// numeral, and let it glide in sideways when it comes into view.
+// numeral; photos glide in two seconds after the company name appears, and a
+// product's sketch comes out when its text is opened.
 (() => {
   const media = [...document.querySelectorAll('.work .side .media')];
   if (!media.length) return;
@@ -10,7 +11,7 @@
     for (const el of media) {
       const side = el.closest('.side');
       if (el.dataset.for && !el.classList.contains('shown')) continue;   // closed product: its sketch waits
-      if (narrow.matches) { el.style.top = ''; side.style.minHeight = ''; continue; }
+      if (narrow.matches) { el.style.top = ''; continue; }
       const anchor = document.getElementById(el.dataset.align);
       const sideTop = side.getBoundingClientRect().top;
       const numeral = side.querySelector('.numeral');
@@ -21,10 +22,10 @@
       bySide.set(side, top + el.getBoundingClientRect().height);
     }
     // let each side column grow to hold its images, so nothing spills into the next section
-    document.querySelectorAll('.work .side').forEach((side) => { side.style.minHeight = bySide.has(side) ? bySide.get(side) + 'px' : ''; });
+    document.querySelectorAll('.work .side').forEach((side) => {
+      side.style.minHeight = !narrow.matches && bySide.has(side) ? bySide.get(side) + 'px' : '';
+    });
   }
-
-  media.forEach((el) => { if (!el.classList.contains('stack') && !el.dataset.for) el.classList.add('slide'); });
 
   // opening a product's text brings its sketch out beside it
   document.querySelectorAll('.work .product .toggle').forEach((btn) => {
@@ -38,12 +39,21 @@
     });
     document.getElementById(btn.getAttribute('aria-controls')).addEventListener('transitionend', place);
   });
+
+  // the photos glide out two seconds after the company name comes into view
+  const DELAY = 2000;
+  const reveal = (section) => section.querySelectorAll('.side .media:not([data-for])').forEach((el) => el.classList.add('in'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    media.filter((el) => !el.dataset.for).forEach((el) => io.observe(el));
-  } else media.forEach((el) => el.classList.add('in'));
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        const section = e.target.closest('.job');
+        setTimeout(() => reveal(section), DELAY);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.work .job .spaced').forEach((h) => io.observe(h));
+  } else document.querySelectorAll('.work .job').forEach(reveal);
 
   place();
   new ResizeObserver(place).observe(document.querySelector('main'));
