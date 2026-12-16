@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work · Alice Cheng</title>
 <meta name="description" content="Experience across product, consulting, and marketing.">
-<meta name="theme-color" content="#f7f5f1">
+<meta name="theme-color" content="#f1f1f0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612161450">
+<link rel="stylesheet" href="css/style.css?v=202612161615">
+<link rel="stylesheet" href="css/about.css?v=202612161615">
+<link rel="stylesheet" href="css/work.css?v=202612161615">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=202612161450" defer></script>
+<script src="js/main.js?v=202612161615" defer></script>
+<script src="js/paper.js?v=202612161615" defer></script>
 </head>
-<body>
+<body class="about work paper">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Alice Cheng</a>
@@ -23,44 +26,113 @@
     <li><a href="more.html">More About Me</a></li>
   </ul>
 </nav>
-<main id="main">
-<h1>Work</h1>
-<ol class="timeline">
-<li>
-<h2 class="job">Gies AI Hub, Champaign, IL</h2>
-<p class="meta">AI Product Manager, Part-time. October 2026 to present.</p>
-<ul>
-  <li>Drive product roadmapping and MVP scoping for Atrium, a multi-agent generative AI learning platform, working with developers to streamline an 18-agent system into a focused MVP informed by user research.</li>
-  <li>Translate stakeholder requirements into a prioritized development backlog for Venture Voice, an AI voice-interaction learning tool, and run usability and conversational AI testing to guide product iteration.</li>
-</ul>
-</li>
-<li>
-<h2 class="job">Deloitte, Taipei, Taiwan</h2>
-<p class="meta">Consulting Intern, Finance Transformation (Enterprise Technology &amp; Performance). June 2026 to July 2026.</p>
-<ul>
-  <li>Built a 20-slide outside-in briefing deck projecting a 10-year outlook for Taiwan's property and casualty insurance market, which anchored a strategic planning workshop with 35 senior executives.</li>
-  <li>Synthesized underwriting and distribution trends from domestic and international research into recommendations for the client's leadership.</li>
-  <li>Authored 3 of 12 sections in a quarterly geopolitical and macroeconomic report for a Japanese financial institution.</li>
-</ul>
-</li>
-<li>
-<h2 class="job">Otsuka Pharmaceutical, Taipei, Taiwan</h2>
-<p class="meta">Sales &amp; Marketing Intern. July 2025 to August 2025.</p>
-<ul>
-  <li>Built an internal inventory-tracking tool for pharmaceutical brochures with AI-assisted development (Claude), cutting manual stocktaking time by 30%.</li>
-  <li>Standardized sales data from 3 business units into one structure in Excel, making previously incompatible reports comparable in a single view.</li>
-  <li>Led a 3-intern team to produce a corporate branding video, setting the creative direction and clearing 3 rounds of compliance review before its premiere at a 50-person physician roundtable.</li>
-  <li>Conducted field research across 5 hospitals, interviewing 15+ physicians and sales reps about sales incentive priorities.</li>
-</ul>
-</li>
-<li>
-<h2 class="job">National Center of Photography and Images, Taipei, Taiwan</h2>
-<p class="meta">Marketing Intern. June 2024 to December 2024.</p>
-<ul>
-  <li>Owned end-to-end marketing for the center's booth at Kuso Fair, Taiwan's largest creative-arts market with 15,000 to 30,000 visitors over three days, driving a 42% increase in social media engagement.</li>
-</ul>
-</li>
-</ol>
+
+<main id="main" class="paper-flow">
+  <svg class="flow-line" aria-hidden="true"><path pathLength="1"/></svg>
+
+  <section class="intro block" aria-labelledby="work-title">
+    <div class="cell-left">
+      <h1 id="work-title" class="giant">Work</h1>
+      <p class="tagline">Experience across product, consulting, and marketing.</p>
+    </div>
+    <div class="cell-right">
+      <ol class="index">
+        <li style="--c: #f04b12"><a href="#gies"><span class="dot"></span><span class="org">Gies AI Hub</span><span class="role">AI Product Manager (Part-time)</span><span class="when">Oct 2026&ndash;Present</span></a></li>
+        <li style="--c: #86bc26"><a href="#deloitte"><span class="dot"></span><span class="org">Deloitte</span><span class="role">Finance Transformation Consulting Intern</span><span class="when">Jun&ndash;Jul 2026</span></a></li>
+        <li style="--c: #0172be"><a href="#otsuka"><span class="dot"></span><span class="org">Otsuka Pharmaceutical</span><span class="role">Sales &amp; Marketing Intern</span><span class="when">Jul&ndash;Aug 2025</span></a></li>
+        <li style="--c: #afa593"><a href="#ncpi"><span class="dot"></span><span class="org">National Center of Photography and Images</span><span class="role">Marketing Intern</span><span class="when">Jun&ndash;Dec 2024</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. Gies AI Hub -->
+  <section class="block chapter job" id="gies" style="--c: #f04b12" aria-labelledby="gies-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>1</span></div>
+    <div class="cell-right">
+      <h2 id="gies-title" class="spaced">Gies AI Hub</h2>
+      <p class="meta">AI Product Manager (Part-time) <span class="sep">·</span> Oct 2026&ndash;Present</p>
+      <p class="lede">I manage two AI learning products at the Gies AI Hub, working with stakeholders and developers to clarify what to build, test how it works, and prioritize improvements.</p>
+
+      <article class="product">
+        <h3><span class="mark"></span>Atrium</h3>
+        <p>Atrium is a personalized learning platform. I translate leadership&rsquo;s vision into a clear product scope, timeline, and set of team responsibilities, and coordinate with developers as we prepare for the January demo. I use student surveys to understand where learners get stuck, review the prototype and personalization flow, and track feature and interface issues as developers address them. I also work with a fellow product manager, researchers, and leadership to align on requirements and testing plans, and keep the team informed about progress, risks, and open decisions.</p>
+        <figure class="sketch">
+          <a class="enlarge" href="assets/work/atrium.svg" aria-label="Open the Atrium illustration full size"><img src="assets/work/atrium.svg" width="680" height="430" loading="lazy" alt="Sketch of the Atrium flow. A learner picks Beginner, Graduate student, Marketing and Step-by-step. Arrows show how each choice changes the lesson preview: simpler words in the explanation, a marketing campaign brief as the example, and a guided three-step activity. A course outline then highlights the first lesson, with a progress bar at 1 of 8."></a>
+          <figcaption>How a learner&rsquo;s choices reshape a lesson. Illustration with fictional examples. <span class="tap">Tap to enlarge.</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="product">
+        <h3><span class="mark"></span>Sondeo</h3>
+        <p>Sondeo is an AI tool that helps students and entrepreneurs practice customer interviews and receive scores and feedback on how to improve. I work with Professor Douglas Hannah, our faculty partner, to shape the tool for use in MBA courses. As the main point of contact between Professor Hannah and the developers, I translate his teaching goals into specific product requirements, prioritize changes, and track progress. I test the simulated interviews, scoring, and interface, and set up a process for collecting student feedback. I also work with developers to improve in-app guidance and coordinate accessibility checks as we prepare for broader testing.</p>
+        <figure class="sketch">
+          <a class="enlarge" href="assets/work/sondeo.svg" aria-label="Open the Sondeo illustration full size"><img src="assets/work/sondeo.svg" width="680" height="500" loading="lazy" alt="Sketch of Sondeo. On the left, a practice interview in Voice mode with a skeptical simulated customer; the learner asks: Would you use an app that helps you prepare for meetings? On the right, the feedback card scores the interview 72, marks that question as leading, and suggests: Try next time, How did you prepare for your last meeting? Below, a small instructor view shows assigned practice interviews and each student's progress."></a>
+          <figcaption>Practice, then feedback tied to the exact moment. Illustration with a fictional example. <span class="tap">Tap to enlarge.</span></figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. Deloitte -->
+  <section class="block chapter job" id="deloitte" style="--c: #86bc26" aria-labelledby="deloitte-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>2</span></div>
+    <div class="cell-right">
+      <h2 id="deloitte-title" class="spaced">Deloitte</h2>
+      <p class="meta">Finance Transformation Consulting Intern <span class="sep">·</span> Jun&ndash;Jul 2026</p>
+      <p>At Deloitte, I helped a property and casualty insurer think through how its market could change over the next decade. I drew on research from Taiwan and abroad, along with competitive analysis, to identify shifts in underwriting, distribution, AI adoption, and core insurance systems. I turned those findings into a 20-slide market outlook, explaining what each shift could mean for the client and what leadership might do in response. The briefing anchored a strategic planning workshop with 35 senior executives and helped shape the client&rsquo;s roadmap.</p>
+      <p>I also wrote several sections of a quarterly geopolitical and macroeconomic report for a Japanese financial institution. I examined topics ranging from shipping disruptions in the Strait of Hormuz to Taiwan&rsquo;s energy transition and explained why those developments mattered to the client.</p>
+      <!-- Images: put files at assets/work/deloitte-1.jpg, -2.jpg, -3.jpg and swap each <span> for <img src="..." alt="..."> -->
+      <div class="gallery" aria-label="Images coming soon">
+        <figure class="frame tall"><span>Image</span></figure>
+        <figure class="frame"><span>Image</span></figure>
+        <figure class="frame"><span>Image</span></figure>
+      </div>
+      <blockquote class="reflection"><p>Working with my mentors, Clara and Joe, shaped how I approach open-ended questions. I learned to start by clarifying what the client needs to decide, break the problem into questions I can investigate, and bring the findings back together into an answer the client can use.</p></blockquote>
+    </div>
+  </section>
+
+  <!-- 3. Otsuka -->
+  <section class="block chapter job" id="otsuka" style="--c: #0172be" aria-labelledby="otsuka-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>3</span></div>
+    <div class="cell-right">
+      <h2 id="otsuka-title" class="spaced">Otsuka Pharmaceutical</h2>
+      <p class="meta">Sales &amp; Marketing Intern <span class="sep">·</span> Jul&ndash;Aug 2025</p>
+      <p>As a sales and marketing intern at Otsuka Pharmaceutical, I worked on data, product, and creative projects with the commercial team. When a colleague mentioned wanting to digitize warehouse stocktaking, I interviewed the people who counted inventory to understand their workflow. I then used AI to help build an internal inventory tracker that cut manual stocktaking time by 30%. I also cleaned and standardized sales data from three business units so the team could compare their results side by side during monthly reviews.</p>
+      <p>I led a team of three interns to produce a corporate branding video, setting the creative direction and guiding it through three rounds of compliance review before it premiered at a 50-person physician roundtable. I also visited five hospitals across Taiwan and interviewed physicians and sales representatives to understand how their priorities around sales incentives varied by region.</p>
+      <!-- Images: assets/work/otsuka-1.jpg, -2.jpg, -3.jpg -->
+      <div class="gallery flip" aria-label="Images coming soon">
+        <figure class="frame tall"><span>Image</span></figure>
+        <figure class="frame"><span>Image</span></figure>
+        <figure class="frame"><span>Image</span></figure>
+      </div>
+      <blockquote class="reflection"><p>This internship gave me the confidence to take on unfamiliar work in a new industry. It also taught me that following my curiosity can open up more possibilities than I expect. I realized how much I enjoy working in healthcare and that I want to build my career in the field.</p></blockquote>
+    </div>
+  </section>
+
+  <!-- 4. National Center of Photography and Images -->
+  <section class="block chapter job" id="ncpi" style="--c: #afa593" aria-labelledby="ncpi-title">
+    <div class="cell-left numeral" aria-hidden="true"><span>4</span></div>
+    <div class="cell-right">
+      <h2 id="ncpi-title" class="spaced">National Center of Photography and Images</h2>
+      <p class="meta">Marketing Intern <span class="sep">·</span> Jun&ndash;Dec 2024</p>
+      <p>At the National Center of Photography and Images, a public cultural institution in Taiwan, I worked on exhibition marketing, social media, and visual design. My main project was leading the marketing for the center&rsquo;s booth at Kuso Fair, a three-day creative arts market that drew between 15,000 and 30,000 visitors. I designed the booth visuals and signage, planned how visitors would move through the space, and promoted the booth online. The campaign increased social media engagement by 42%.</p>
+      <p>I also developed social media content ideas to keep audiences engaged after events. I edited event recap videos, wrote recap posts, and designed graphics for social media. For one of the center&rsquo;s exhibitions, I developed the main visual and adapted it across poster formats and on-site signage to give the exhibition a consistent look.</p>
+      <!-- Images: assets/work/ncpi-1.jpg, -2.jpg, -3.jpg -->
+      <div class="gallery" aria-label="Images coming soon">
+        <figure class="frame tall"><span>Image</span></figure>
+        <figure class="frame"><span>Image</span></figure>
+        <figure class="frame"><span>Image</span></figure>
+      </div>
+      <blockquote class="reflection"><p>This internship taught me to think about how one event can connect with audiences in different ways. A post can get someone interested before they arrive, signage can help them explore the space, and a recap video can give them a reason to engage again after the event.</p></blockquote>
+    </div>
+  </section>
+
+  <footer class="block outro">
+    <div class="hello">
+      <p class="spaced small">Next</p>
+      <p class="reach"><span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span><a href="projects.html">Projects &amp; Competitions</a> <span class="sep">·</span> <a href="mailto:4453alice@gmail.com">4453alice@gmail.com</a></p>
+    </div>
+  </footer>
 </main>
 </body>
 </html>

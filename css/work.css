@@ -1,0 +1,59 @@
+/* Work page: the About layout, with a slate-blue line and each employer's colour. */
+.work { --accent: #435d73; }
+.work .end-dot .ball { box-shadow: inset -1px -2px 3px rgba(10, 25, 40, 0.22); }
+
+/* opening index */
+.work .intro .cell-right { padding-top: clamp(3rem, 16vw, 15rem); }
+.index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.index li { border-bottom: 1px solid var(--rule); }
+.index a { display: grid; grid-template-columns: 1.6rem 1fr auto; grid-template-areas: "dot org when" ". role role"; align-items: baseline; gap: 0.1rem 0.6rem; padding: 1.05rem 0; text-decoration: none; }
+.index .dot { grid-area: dot; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); align-self: center; }
+.index .org { grid-area: org; font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
+.index .role { grid-area: role; color: var(--ink-soft); font-style: italic; font-size: 0.98rem; }
+.index .when { grid-area: when; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.03em; }
+.index a:hover .org { color: var(--c); }
+
+/* each employer */
+.job .numeral span { color: var(--c); }
+.job .sep { color: var(--c); }
+.job .spaced { margin-bottom: 0.9rem; }
+.job .meta { margin-bottom: 2.2rem; }
+.job p { font-size: clamp(1.05rem, 1.2vw, 1.15rem); line-height: 1.75; margin: 0 0 1.3rem; }
+.job .lede { font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.55; margin-bottom: 2.6rem; }
+.job a { text-decoration-color: var(--c); }
+
+.product { margin: 0 0 3.5rem; }
+.product h3 { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(1.35rem, 2vw, 1.7rem); margin: 0 0 0.9rem; }
+.product .mark { width: 0.7rem; height: 0.7rem; background: var(--c); flex: none; }
+
+/* sketches sit a little wider than the text, to the right */
+.sketch { margin: 2rem -6% 0 0; }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch .enlarge { display: block; cursor: zoom-in; }
+.sketch .tap { display: none; }
+.sketch figcaption, .gallery-note { margin-top: 0.7rem; color: var(--ink-soft); font-style: italic; font-size: 0.9rem; }
+
+/* photo frames, waiting for images */
+.gallery { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 1.1rem; margin: 2.4rem 0 2.6rem; }
+.gallery.flip { grid-template-columns: 1fr 1.25fr; }
+.gallery.flip .tall { grid-column: 2; grid-row: 1 / span 2; }
+.gallery.flip .frame:not(.tall) { grid-column: 1; }
+.frame { position: relative; margin: 0; background: #e6e5e1; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.frame.tall { grid-row: span 2; aspect-ratio: auto; min-height: 100%; }
+.frame::before { content: ""; position: absolute; inset: 0; transform: translate(10px, 10px); border: 1px solid var(--c); opacity: 0.55; z-index: -1; }
+.frame span { font-style: italic; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.08em; opacity: 0.7; }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* the lesson each role left behind */
+.reflection { position: relative; margin: 0; padding: 0.3rem 0 0.3rem 1.6rem; border-left: 2px solid var(--c); }
+.reflection p { font-style: italic; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.65; color: var(--ink); margin: 0; }
+
+@media (max-width: 760px) {
+  .work .intro .cell-right { padding-top: 2rem; }
+  .index a { grid-template-columns: 1.4rem 1fr; grid-template-areas: "dot org" ". role" ". when"; }
+  .sketch { margin-right: 0; }
+  .sketch .tap { display: inline; }
+  .gallery, .gallery.flip { grid-template-columns: 1fr 1fr; }
+  .gallery .tall, .gallery.flip .tall { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .gallery.flip .frame:not(.tall) { grid-column: auto; }
+}
