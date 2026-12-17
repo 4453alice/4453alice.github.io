@@ -114,11 +114,13 @@ page = f'''<!DOCTYPE html>
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/main.js?v=VER" defer></script>
 <script src="js/projects.js?v=VER" defer></script>
+<script type="module" src="js/ministairs.js?v=VER"></script>
 </head>
 <body class="about paper projects">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Alice Cheng</a>
+  <a class="mini-stairs" href="index.html" aria-label="Back to the homepage"><canvas aria-hidden="true"></canvas></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
   <ul id="menu">
     <li><a href="about.html">About</a></li>

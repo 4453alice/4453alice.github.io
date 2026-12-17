@@ -255,3 +255,7 @@ body.leaving .label, body.leaving .leaders, body.leaving header, body.leaving .c
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* homepage on the same grey-white paper as the inner pages; the olive light stays */
+html:has(body.home), body.home { --bg: #f1f1f0; background: #f1f1f0; }
+body.home::after { opacity: 0.55; mix-blend-mode: multiply; filter: contrast(1.1); }

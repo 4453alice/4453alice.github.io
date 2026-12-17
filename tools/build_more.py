@@ -160,11 +160,13 @@ page = f'''<!DOCTYPE html>
 <script src="js/main.js?v={V}" defer></script>
 <script src="js/more.js?v={V}" defer></script>
 <script type="module" src="js/pointcloud.js?v={V}"></script>
+<script type="module" src="js/ministairs.js?v={V}"></script>
 </head>
 <body class="about paper more">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="index.html">Alice Cheng</a>
+  <a class="mini-stairs" href="index.html" aria-label="Back to the homepage"><canvas aria-hidden="true"></canvas></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
   <ul id="menu">
     <li><a href="about.html">About</a></li>

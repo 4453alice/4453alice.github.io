@@ -281,3 +281,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked (earlier):** option A when leaving the homepage (move in on the chosen pillar), option C between inner pages (a simple fade).
 - **Changed:** choosing a pillar or its label on the homepage now hides the labels, lines and header, zooms the orthographic camera up to eight times onto that pillar while it lights up, and lays a paper-coloured veil over it before going to the page (0.84 s); a back navigation restores the homepage. Pages use cross-document view transitions: the old page fades out and the new one rises in over 0.55 s in browsers that support it, and simply loads elsewhere. Both are skipped for reduced-motion users; modifier-clicks still open new tabs.
 - **Checked:** zoom frames, navigation, back button; every page loads without script errors.
+
+### Homepage paper and a small staircase on the inner pages
+
+- **Asked:** keep the original homepage staircase but give the homepage the inner pages' grey-white paper and grain, keeping the olive glow; add a small version of the staircase in the hatched sketch style (trial look B), 40 px, at the top centre of About, Work, Projects and More, turning slowly and linking home, without construction lines.
+- **Changed:** homepage background now #F1F1F0 with the same multiplied grain as the inner pages, olive glow unchanged. New js/ministairs.js draws the same Penrose ring in three.js with paper tops, hatched sides (two tones) and ink edges, turning once about every 18 s (still for reduced-motion users), inside a link to the homepage centred in the bar (36 px on phones). Fixed a clash where the About page's .more link style also pushed the More page body down 35 px.
+- **Checked:** all four inner pages and phone; no script errors.

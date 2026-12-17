@@ -75,8 +75,8 @@ html:has(body.about) { background: #f1f1f0; }
 .numbered h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); margin: 0 0 0.25rem; }
 .numbered p { margin: 0; color: var(--ink-soft); }
 .when { color: var(--ink-soft); opacity: 0.8; font-size: 0.92rem; letter-spacing: 0.03em; margin-top: 0.2rem; }
-.more { margin: 2.2rem 0 0; font-size: 0.98rem; }
-.more a { text-underline-offset: 0.35em; }
+p.more { margin: 2.2rem 0 0; font-size: 0.98rem; }
+p.more a { text-underline-offset: 0.35em; }
 
 /* projects: staggered, each pinned with a small dot and a fine line */
 .scatter { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2rem 3rem; }
@@ -160,3 +160,9 @@ html:not(.js) .toggle { display: none; }
 }
 .collapse + .toggle { margin-top: 0.5rem; }
 .collapse-inner > *:last-child { margin-bottom: 0.9rem; }
+
+/* a small, slowly turning staircase at the centre of the bar; it leads home */
+.mini-stairs { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); display: block; border-radius: 50%; }
+.mini-stairs canvas { width: 100%; height: 100%; display: block; }
+.mini-stairs:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) { .mini-stairs { width: 36px; height: 36px; } }
