@@ -327,3 +327,8 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** remove the frame; make the email and LinkedIn a little smaller, with less line spacing and a narrower block.
 - **Changed:** no border or background, only a soft paper halo behind the text so it stays legible over page content; links at 0.9rem with tight spacing, right-aligned under the Contact button, smaller icons.
 - **Checked:** homepage, three inner pages and a phone; no script errors.
+
+### More About Me: trails line
+
+- **Asked:** remove "Choose a marker." after "Four favorite hikes."
+- **Changed:** the Trails line now reads "Four favorite hikes."

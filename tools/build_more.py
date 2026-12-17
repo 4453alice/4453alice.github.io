@@ -126,7 +126,7 @@ hcards = ''.join(f'''<article class="hike" data-h="{h[0]}" hidden>
             {media(h)}
           </article>''' for h in hikes)
 grat = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="383"/>' for x in range(0, 1001, 125)) + ''.join(f'<line x1="0" y1="{(80-l)/138*383.33:.1f}" x2="1000" y2="{(80-l)/138*383.33:.1f}"/>' for l in (60, 30, 0, -30))
-S.append(section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes. Choose a marker.', f'''
+S.append(section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes.', f'''
         <svg class="world" viewBox="0 -10 1000 400" role="group" aria-label="World map with four hikes. Choose a marker.">
           <g class="grat">{grat}</g><path class="land" d="{LAND}"/>{route}{markers}
         </svg>
