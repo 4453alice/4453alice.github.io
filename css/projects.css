@@ -106,7 +106,7 @@
 @media (max-width: 760px) { .map-art .dot { r: 15; stroke-width: 2; } .map-art .note { display: none; } }
 
 /* 2. a soft, misted light that drifts along the spiral from the lower left */
-.map-art .mist { pointer-events: none; }
+.map-art .tint { fill: none; stroke: #c3d2d4; stroke-width: 1.8; stroke-linecap: butt; vector-effect: non-scaling-stroke; pointer-events: none; }
 /* 4. a stop flashes pale when the pointer comes near it */
 .map-art .dot.flash { animation: flash 0.75s ease-out; }
 @keyframes flash { 0% { fill: #386c72; } 30% { fill: #c3d2d4; r: 10; } 100% { fill: #386c72; } }

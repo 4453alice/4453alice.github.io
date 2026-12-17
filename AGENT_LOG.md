@@ -199,3 +199,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** add A Day in Sugar to the About page's project list; replace the light's halo with a small gradient point riding on the line (centre #C3D2D4), subtler and slower; Prudential and Red Cross galleries aligned right, Prudential's small photos a little larger; a bigger Academic Performance poster; project photos should no longer open full size.
 - **Changed:** About lists seven projects. The light is now a 5-unit radial gradient (#C3D2D4 fading to the line's teal), no blur, at 85% opacity, taking 30 s per pass. Prudential uses a 1.35 : 1 split at up to 38rem, aligned right; Red Cross column aligned right; poster up to 34rem. Gallery images are plain figures, not links.
 - **Checked:** 1440 × 900; no script errors.
+
+### Projects: the light becomes a colour change in the line
+
+- **Asked:** not a moving point; the line itself should change colour.
+- **Changed:** removed the point. Seven stacked dash overlays of the same spiral path, each a little longer and fainter, form a short stretch (about 9% of the spiral) that shades from the line's teal to #C3D2D4 at its centre and back; the stretch moves along the spiral over 30 s, fades at the ends, rests and repeats.
+- **Checked:** 1440 × 900 at 2× zoom; no script errors.
