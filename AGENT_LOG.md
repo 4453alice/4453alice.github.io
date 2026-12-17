@@ -338,3 +338,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** pixelate the patient's name in the full SpoonSaver deck PDF.
 - **Changed:** the three places her first name appears (slide 5 title, slide 7 title and table header) are removed from the PDF text layer and covered with a pixelated patch; the document metadata is cleared. The PDF is still not linked from the site.
 - **Checked:** the name no longer appears in the extracted text; slides 5 and 7 rendered and inspected.
+
+### Repository history: old SpoonSaver deck removed
+
+- **Asked:** permanently remove the earlier SpoonSaver PDF that showed the patient's name.
+- **Changed:** rewrote the history with git filter-repo so every past commit carries the pixelated version instead; force-pushed main. Commit ids changed; commit count, messages, dates and authors are unchanged.
+- **Checked:** no commit in the rewritten history contains the old file; the site redeployed successfully.
