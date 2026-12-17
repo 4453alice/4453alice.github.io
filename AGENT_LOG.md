@@ -321,3 +321,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** drop the rounded, gradient background of the homepage contact panel for a plain thin frame with square corners; add contact to the bottom-right of Work, Projects & Competitions and More About Me.
 - **Changed:** the panel is now a 1px square-cornered frame on paper, with a hairline between email and LinkedIn and an underline on hover. The same contact sits fixed in the bottom-right corner of the three inner pages (below the Projects reading drawer), and its hover colour follows each page's accent.
 - **Checked:** homepage, the three pages on desktop and Work on a phone; no script errors.
+
+### Contact panel: no frame, smaller and tighter
+
+- **Asked:** remove the frame; make the email and LinkedIn a little smaller, with less line spacing and a narrower block.
+- **Changed:** no border or background, only a soft paper halo behind the text so it stays legible over page content; links at 0.9rem with tight spacing, right-aligned under the Contact button, smaller icons.
+- **Checked:** homepage, three inner pages and a phone; no script errors.
