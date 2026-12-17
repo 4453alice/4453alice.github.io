@@ -332,3 +332,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 
 - **Asked:** remove "Choose a marker." after "Four favorite hikes."
 - **Changed:** the Trails line now reads "Four favorite hikes."
+
+### SpoonSaver deck: patient name pixelated
+
+- **Asked:** pixelate the patient's name in the full SpoonSaver deck PDF.
+- **Changed:** the three places her first name appears (slide 5 title, slide 7 title and table header) are removed from the PDF text layer and covered with a pixelated patch; the document metadata is cleared. The PDF is still not linked from the site.
+- **Checked:** the name no longer appears in the extracted text; slides 5 and 7 rendered and inspected.
