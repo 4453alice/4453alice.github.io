@@ -130,7 +130,7 @@ page = f'''<!DOCTYPE html>
 
 <main id="main" class="proj-main">
   <header class="proj-intro">
-    <h1 class="giant">Projects</h1>
+    <h1 class="giant">Projects &amp; Competitions</h1>
     <div class="intro-side">
       <p class="tagline">How I’ve applied research and analysis to business problems.</p>
       <p class="map-hint">Seven stops along a golden spiral. Choose one to open it.</p>
