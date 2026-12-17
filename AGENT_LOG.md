@@ -287,3 +287,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** keep the original homepage staircase but give the homepage the inner pages' grey-white paper and grain, keeping the olive glow; add a small version of the staircase in the hatched sketch style (trial look B), 40 px, at the top centre of About, Work, Projects and More, turning slowly and linking home, without construction lines.
 - **Changed:** homepage background now #F1F1F0 with the same multiplied grain as the inner pages, olive glow unchanged. New js/ministairs.js draws the same Penrose ring in three.js with paper tops, hatched sides (two tones) and ink edges, turning once about every 18 s (still for reduced-motion users), inside a link to the homepage centred in the bar (36 px on phones). Fixed a clash where the About page's .more link style also pushed the More page body down 35 px.
 - **Checked:** all four inner pages and phone; no script errors.
+
+### Small staircase: no clipping, lighter lines
+
+- **Asked:** the bottom of the small staircase was cut off; lighter lines.
+- **Changed:** columns shortened from 7 to 2.4 units and the camera now frames the staircase from its bounds over a full turn, so nothing is cut at any angle; edges at 40% opacity and hatching at 35%.
+- **Checked:** five angles at 3x zoom; no script errors.

@@ -13,20 +13,20 @@ if (link) {
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
     camera.position.set(40, 40, 40); camera.lookAt(0, 0, 0);
 
-    const SIDES = [8, 7, 4, 3], STEPS = 22, R = 4, RISE = R / STEPS, DEPTH = 7;
+    const SIDES = [8, 7, 4, 3], STEPS = 22, R = 4, RISE = R / STEPS, DEPTH = 2.4;
     const cells = []; { const d = [[1, 0], [0, 1], [-1, 0], [0, -1]]; let x = 0, z = 0, i = 0;
       SIDES.forEach((n, s) => { for (let k = 0; k < n; k++) { cells.push({ x, z, top: i * RISE }); x += d[s][0]; z += d[s][1]; i++; } }); }
 
     const c = document.createElement('canvas'); c.width = c.height = 32;
     const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 32);
-    g.strokeStyle = 'rgba(50,45,35,0.6)'; g.lineWidth = 1.4;
+    g.strokeStyle = 'rgba(50,45,35,0.35)'; g.lineWidth = 1.4;
     for (let k = -32; k < 64; k += 6) { g.beginPath(); g.moveTo(k, 32); g.lineTo(k + 32, 0); g.stroke(); }
     const hatch = new THREE.CanvasTexture(c); hatch.wrapS = hatch.wrapT = THREE.RepeatWrapping; hatch.repeat.set(1, 6);
     const light = new THREE.MeshBasicMaterial({ map: hatch, color: 0xf1f1f0 });
     const dark = new THREE.MeshBasicMaterial({ map: hatch, color: 0xcfccc3 });
     const top = new THREE.MeshBasicMaterial({ color: 0xf6f5f1 });
     const mats = [light, dark, top, top, dark, light];
-    const edge = new THREE.LineBasicMaterial({ color: 0x322d23, transparent: true, opacity: 0.85 });
+    const edge = new THREE.LineBasicMaterial({ color: 0x322d23, transparent: true, opacity: 0.4 });
 
     const spin = new THREE.Group(), root = new THREE.Group(); spin.add(root); scene.add(spin);
     const xs = cells.map((q) => q.x), zs = cells.map((q) => q.z);
@@ -36,9 +36,15 @@ if (link) {
       root.add(new THREE.Mesh(geo, mats));
       root.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edge));
     }
-    // frame the ring and its upper columns; the feet fade into the bar
-    const S = 6.4;
-    camera.left = -S; camera.right = S; camera.top = S * 0.95; camera.bottom = -S * 1.05; camera.updateProjectionMatrix();
+    // frame the whole staircase at every angle: the widest it gets is its turning circle
+    camera.updateMatrixWorld();
+    const pts = [];
+    for (const q of cells) for (const y of [q.top, q.top - DEPTH]) for (const dx of [-0.5, 0.5]) for (const dz of [-0.5, 0.5]) pts.push(new THREE.Vector3(q.x + dx + root.position.x, y + root.position.y, q.z + dz + root.position.z));
+    const rad = Math.max(...pts.map((v) => Math.hypot(v.x, v.z)));
+    const ys = []; for (let a = 0; a < 6.28; a += 0.2) for (const v of pts) {
+      const w = new THREE.Vector3(v.x * Math.cos(a) + v.z * Math.sin(a), v.y, -v.x * Math.sin(a) + v.z * Math.cos(a)).applyMatrix4(camera.matrixWorldInverse); ys.push(w.y); }
+    const yTop = Math.max(...ys), yBot = Math.min(...ys), half = Math.max(rad, (yTop - yBot) / 2) * 1.06, mid = (yTop + yBot) / 2;
+    camera.left = -half; camera.right = half; camera.top = mid + half; camera.bottom = mid - half; camera.updateProjectionMatrix();
 
     const size = () => { const r = link.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); };
     size(); new ResizeObserver(size).observe(link);
