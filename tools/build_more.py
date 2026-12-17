@@ -92,6 +92,7 @@ S.append(f'''
       </div>
     </section>''')
 
+VIDEO = '<figure class="ph vid" data-video="assets/more/trolltunga.mp4"><span>Video: trolltunga.mp4</span><video muted loop playsinline preload="none" aria-label="Short video from the Trolltunga hike" hidden></video></figure>'
 hikes = [
   ('trolltunga', 'Trolltunga, Norway', 'August 2025', 'A 28 km day hike that took nine hours.', 518.7, 55.2),
   ('fuji', 'Mount Fuji, Japan', 'July 2025', 'I climbed Mount Fuji with my family, and we watched the sunrise from the summit.', 885.4, 124.0),
@@ -107,7 +108,7 @@ for a, b in zip(order, order[1:]):
 markers = ''.join(f'<g class="pin" data-h="{h[0]}" transform="translate({h[4]},{h[5]})" tabindex="0" role="button" aria-label="{e(h[1])}, {h[2]}"><circle class="halo" r="14"/><circle class="pt" r="5"/></g>' for h in hikes)
 hcards = ''.join(f'''<article class="hike" data-h="{h[0]}" hidden>
             <div><p class="h-date">{h[2]}</p><h3>{e(h[1])}</h3><p>{e(h[3])}</p></div>
-            <div class="ph-row two">{photo(h[0] + '-1.jpg', h[1] + ' photo 1')}{photo(h[0] + '-2.jpg', h[1] + ' photo 2')}</div>
+            <div class="ph-row two">{(VIDEO if h[0] == 'trolltunga' else photo(h[0] + '-1.jpg', h[1] + ' photo 1'))}{photo(h[0] + '-2.jpg', h[1] + ' photo 2')}</div>
           </article>''' for h in hikes)
 grat = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="383"/>' for x in range(0, 1001, 125)) + ''.join(f'<line x1="0" y1="{(80-l)/138*383.33:.1f}" x2="1000" y2="{(80-l)/138*383.33:.1f}"/>' for l in (60, 30, 0, -30))
 S.append(section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes. Choose a marker.', f'''

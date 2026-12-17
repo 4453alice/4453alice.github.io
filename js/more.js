@@ -19,6 +19,14 @@
     img.src = base + tries[0];
   });
 
+  // a looping, silent video plays while its hike is open and on screen
+  document.querySelectorAll('.ph.vid').forEach((fig) => {
+    const v = fig.querySelector('video');
+    v.addEventListener('loadeddata', () => { v.hidden = false; fig.classList.add('loaded'); });
+    v.src = fig.dataset.video; v.muted = true; v.autoplay = true;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }).observe(fig);
+  });
+
   // ---------- hikes map ----------
   const pins = [...document.querySelectorAll('.pin')];
   const hikes = [...document.querySelectorAll('.hike')];

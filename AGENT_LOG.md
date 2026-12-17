@@ -252,3 +252,8 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 
 - **Asked:** set "In progress" in Times New Roman italic.
 - **Changed:** the label now uses the site serif in italic; the slow left-to-right writing reveal is kept.
+
+### More About Me: Trolltunga video slot
+
+- **Asked:** play a Trolltunga video on a loop.
+- **Changed:** the first Trolltunga slot is now a silent, looping, inline video that loads assets/more/trolltunga.mp4 when present, plays only while on screen, and stays still for reduced-motion users; a placeholder shows until the file exists.
