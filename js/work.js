@@ -11,11 +11,19 @@
     for (const el of media) {
       const side = el.closest('.side');
       if (el.dataset.for && !el.classList.contains('shown')) continue;   // closed product: its sketch waits
-      if (narrow.matches) { el.style.top = ''; continue; }
+      if (narrow.matches) {
+        el.style.top = '';
+        const n = el.querySelector('.stack-note');
+        el.style.marginTop = n ? (n.offsetHeight + 34) + 'px' : '';   // room for the note above the photos
+        continue;
+      }
+      el.style.marginTop = '';
       const anchor = document.getElementById(el.dataset.align);
       const sideTop = side.getBoundingClientRect().top;
       const numeral = side.querySelector('.numeral');
       let floor = numeral.getBoundingClientRect().bottom - sideTop + 48;   // clear of the numeral's rule
+      const note = el.querySelector('.stack-note');
+      if (note) floor += note.offsetHeight + 18;   // leave room for a note above the photos
       if (bySide.has(side)) floor = Math.max(floor, bySide.get(side) + 40);  // clear of the image above
       const top = Math.max(floor, anchor.getBoundingClientRect().top - sideTop);
       el.style.top = top + 'px';

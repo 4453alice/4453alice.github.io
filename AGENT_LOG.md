@@ -217,3 +217,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** the About page's project list did not look updated; retitle the Projects page "Projects & Competitions" a little smaller.
 - **Checked:** the About page in the repo and on the deployed build already lists seven projects (deployment succeeded); the browser was showing a cached copy, so a hard refresh was suggested.
 - **Changed:** the Projects heading now reads "Projects & Competitions", sized down (about 4.4rem at most on desktop, 2.4rem on phones) so it sits on one line beside the tagline.
+
+### Work page: note above the NCPI photos
+
+- **Asked:** add a short note above the National Center of Photography and Images photos about photographing the participants' handmade journals.
+- **Changed:** a small italic note with a fine rule in the employer's colour sits above the NCPI photo stack and fades in with it. The placement script leaves room for the note below the numeral on desktop and above the photos on phones. Frame layering and slide-in delays now count photos only (nth-of-type), so the note does not shift them.
+- **Checked:** 1440 × 900 and 390 × 844; no script errors.
