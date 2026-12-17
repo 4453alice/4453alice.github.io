@@ -304,3 +304,8 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** keep the hover reveal, and play a practice video inside the card when one is chosen (option B).
 - **Changed:** four square clips (tennis, skating, snowboarding, calisthenics) trimmed to 8 s at most, 480 x 480 H.264 without audio or metadata (5 to 28 MB down to 0.1 to 0.6 MB), loaded only when first played. A click or Enter plays the clip inside the card with the name over it, and stops any other; clicking again stops it; leaving the section stops all. On touchscreens the first tap reveals the name and the second plays. A small play mark shows on hover.
 - **Checked:** desktop hover, play and switch; phone two-tap; no script errors.
+
+### More About Me: misted paper over the calisthenics video
+
+- **Asked:** a misted paper effect on the calisthenics video.
+- **Changed:** while it plays, that video is softened (lower saturation and contrast, a little lighter and blurred) under a translucent paper-coloured layer with a fine grain. Applied in CSS, so the video file is unchanged.

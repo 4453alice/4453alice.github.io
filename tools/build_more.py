@@ -76,7 +76,7 @@ GLYPH = {
 }
 SLUG = {'Ice Skating': 'skating', 'Calisthenics': 'calisthenics', 'Snowboarding': 'snowboarding', 'Tennis': 'tennis'}
 cards = ''.join(f'''
-          <figure class="card" tabindex="0" role="button" aria-pressed="false" aria-label="{k:02d}. {n}. Play a short video of me practising.">
+          <figure class="card" data-sport="{SLUG[n]}" tabindex="0" role="button" aria-pressed="false" aria-label="{k:02d}. {n}. Play a short video of me practising.">
             <svg class="fallback" viewBox="0 0 96 96" aria-hidden="true">{GLYPH[n]}</svg>
             <span class="bg" style="background-image:url(assets/more/learn-{SLUG[n]}.jpg)"></span>
             <video muted loop playsinline preload="none" data-src="assets/more/learn-{SLUG[n]}.mp4" aria-hidden="true"></video>

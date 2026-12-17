@@ -176,3 +176,9 @@
 @media (prefers-reduced-motion: reduce) { .card-in { transition: none; } }
 .hike[hidden] { display: none; }
 .card.playing .play { opacity: 0 !important; }
+/* calisthenics: the video seen through misted paper */
+.card[data-sport="calisthenics"] video { filter: saturate(0.6) contrast(0.82) brightness(1.1) blur(0.5px); }
+.card[data-sport="calisthenics"]::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.5s;
+  background: rgba(241, 241, 240, 0.32) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.4  0 0 0 0.9 -0.15'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  background-size: 160px; mix-blend-mode: normal; }
+.card[data-sport="calisthenics"].playing::before { opacity: 1; }
