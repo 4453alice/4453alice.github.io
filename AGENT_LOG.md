@@ -193,3 +193,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** use the uploaded portrait on About; blur the AWG screenshot and show it smaller; a fainter outer mist on the light; Make-A-Thon slides stacked vertically with the photos beside them, aligned right and tidier; the Prudential award-stage photo largest; the "25 grams" ring in a coloured-pencil style, drawn beneath the text; Red Cross photos in one column at a size between the two before; the Academic Performance poster aligned right and a little larger.
 - **Changed:** portrait resized and saved as assets/alice.jpg (no location data), placeholder replaced. AWG demo: the answer, table and assumptions blurred so no client figures are readable, only the question and layout remain; shown at 26rem with a "Client figures blurred" note; the unblurred file removed from the site. Light gradient's outer stops reduced. New gallery layouts: split (slides one column, photos the other, right-aligned), column (single 18rem column). Ring redrawn as two pencil passes through a grain filter, layered under the words.
 - **Checked:** 1440 × 900 for About and each affected project; no script errors.
+
+### About and Projects round 4
+
+- **Asked:** add A Day in Sugar to the About page's project list; replace the light's halo with a small gradient point riding on the line (centre #C3D2D4), subtler and slower; Prudential and Red Cross galleries aligned right, Prudential's small photos a little larger; a bigger Academic Performance poster; project photos should no longer open full size.
+- **Changed:** About lists seven projects. The light is now a 5-unit radial gradient (#C3D2D4 fading to the line's teal), no blur, at 85% opacity, taking 30 s per pass. Prudential uses a 1.35 : 1 split at up to 38rem, aligned right; Red Cross column aligned right; poster up to 34rem. Gallery images are plain figures, not links.
+- **Checked:** 1440 × 900; no script errors.

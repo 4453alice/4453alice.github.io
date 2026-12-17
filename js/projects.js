@@ -85,14 +85,14 @@
   const flash = (i) => { const d = dotEls[i]; d.classList.remove('flash'); void d.getBBox(); d.classList.add('flash'); };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
+    // a small gradient point riding on the line itself: pale #C3D2D4 at its centre,
+    // fading into the line's teal at its edge, with no halo around it
     const defs = el('defs', {});
     const grad = el('radialGradient', { id: 'mist' }, defs);
-    [[0, '#ffffff', 1], [0.22, '#eef6f6', 0.9], [0.5, '#b4cbce', 0.2], [0.78, '#386c72', 0.04], [1, '#386c72', 0]].forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, grad));
-    const blur = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-    el('feGaussianBlur', { stdDeviation: 4 }, blur);
-    const glow = el('circle', { r: 30, fill: 'url(#mist)', filter: 'url(#soft)', class: 'mist', opacity: 0 });
+    [[0, '#c3d2d4', 1], [0.55, '#c3d2d4', 0.85], [1, '#386c72', 0]].forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, grad));
+    const glow = el('circle', { r: 5, fill: 'url(#mist)', class: 'mist', opacity: 0 });
     const total = spiral.getTotalLength();
-    const RUN = 18000, REST = 3500, START = 2600;   // milliseconds
+    const RUN = 30000, REST = 4000, START = 2600;   // milliseconds
     const passed = new Set();
     const ease = (t) => 1 - Math.pow(1 - t, 1.6);   // unhurried, settling into the centre
     let t0 = performance.now() + START;
@@ -101,7 +101,7 @@
       if (t >= 0 && t <= 1) {
         const p = spiral.getPointAtLength(ease(t) * total * 0.995);
         glow.setAttribute('cx', p.x.toFixed(1)); glow.setAttribute('cy', p.y.toFixed(1));
-        glow.setAttribute('opacity', Math.min(1, t / 0.06, (1 - t) / 0.12).toFixed(3));
+        glow.setAttribute('opacity', (0.85 * Math.min(1, t / 0.06, (1 - t) / 0.12)).toFixed(3));
         dots.forEach(([x, y], i) => { if (!passed.has(i) && Math.hypot(x - p.x, y - p.y) < 18) { passed.add(i); flash(i); } });
       } else if (t > 1) {
         glow.setAttribute('opacity', 0);

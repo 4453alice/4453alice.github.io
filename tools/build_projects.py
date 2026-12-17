@@ -31,7 +31,7 @@ proj(slug='prudential', num=4, title='AI-Powered Maternity Protection Insurance'
   sections=[('The Challenge', ['Women face real gaps in insurance coverage across the fertility and pregnancy journey, from egg-freezing to postpartum, yet most products stay static and only pay out after something goes wrong. Our team set out to design a product that supports women earlier and more actively, competing against 200 proposals.']),
             ('My Role', ['As team lead of a three-person cross-disciplinary team, I set the product direction, integrated each member’s work into one coherent pitch, and kept the team aligned through to the final presentation. I focused on framing the concept and building a product that started from a genuine, underserved need.']),
             ('How We Designed It', ['We built a participatory insurance product powered by AI-driven risk assessment, scoring pregnancy-related risks to recommend tiered coverage and offering risk warnings and health guidance along the way rather than only paying out after the fact. To keep it trustworthy, we grounded the risk scoring in cited clinical sources and built in explainable AI so a user could understand why her score changed. The work placed 2nd among 200 proposals and secured a USD 3,000 development grant.'])],
-  gal='lead3 small', media=[('award-stage.jpg',1400,936,'Winning teams on stage at the Prudential Innovation Lab awards.'),
+  gal='lead3 small right', media=[('award-stage.jpg',1400,936,'Winning teams on stage at the Prudential Innovation Lab awards.'),
          ('team.jpg',1400,1049,'The team celebrating with the second-place award.'),
          ('pitch-2.jpg',1400,644,'The team presenting together during the final pitch.'),
          ('pitch-1.jpg',1400,644,'Alice delivering the final pitch on stage.')],
@@ -49,7 +49,7 @@ proj(slug='red-cross', num=6, title='Red Cross Integrated Marketing Collaboratio
   sections=[('The Challenge', ['The Red Cross wanted to raise both donations and volunteer numbers. Our audience research surfaced the real bottleneck, that even people willing to give often did not know what the organization actually did, so the deeper problem was low familiarity and affinity long before the moment of donation, not persuasion at it.']),
             ('How We Designed It', ['We reframed the brief around volunteer growth to steadily build awareness and affinity, which would strengthen donations over time. For the campaign, we partnered with Uber as the channel and turned disaster preparedness into something people would actually want to try. Users play a lighthearted “disaster prep supermarket” game, racing against a timer to pick the right emergency supplies, then move straight from the game into Uber Eats to add a Red Cross recommended emergency kit to their cart in one click.',
                                     'By pairing a familiar, convenient channel with a playful experience, we closed the gap between knowing preparedness matters and actually doing it. Our proposal placed 2nd, and the Red Cross team valued the creativity and the reasoning behind it.'])],
-  gal='column', media=[('prep-game.jpg',1400,793,'Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer.'),
+  gal='column right', media=[('prep-game.jpg',1400,793,'Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer.'),
          ('uber-kit.jpg',1400,790,'Campaign concept: adding a Red Cross recommended emergency kit in Uber Eats in one click.')],
   links=[])
 proj(slug='academic-performance', num=7, title='Factors Influencing Academic Performance', short='What Shapes Academic Performance', meta='Selected for the AI Innofest Exhibition · Oct–Dec 2024',
@@ -84,7 +84,7 @@ def article(p):
         figs = []
         for f, w, h, alt in p['media']:
             src = A + p['slug'] + '/' + f
-            figs.append(f'    <a class="p-shot" href="{src}" target="_blank" rel="noopener"><img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{e(alt)}"></a>')
+            figs.append(f'    <figure class="p-shot"><img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{e(alt)}"></figure>')
         cap = f'\n    <p class="p-cap">{e(p["caption"])}</p>' if p.get('caption') else ''
         g = f'  <div class="p-gallery n{len(p["media"])} {p.get("gal", "")}">\n' + '\n'.join(figs) + '\n  </div>' + cap
         if 'fold' in p.get('gal', ''):   # the reader chooses whether to open it
