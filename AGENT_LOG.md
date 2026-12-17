@@ -247,3 +247,8 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** the flip showed the front numeral through the back in some browsers; choose a simpler interaction (option B: reveal in place); rename Skiing to Snowboarding.
 - **Changed:** the cards no longer turn. Each shows its numeral over a misted greyscale photo; on hover, focus or tap the photo sharpens and takes back some colour, the numeral sinks away and the sport's name rises in. No 3D, so behaviour matches across browsers. Skiing renamed to Snowboarding (photo file learn-snowboarding.jpg).
 - **Checked:** 1440 × 900 hover states; no script errors.
+
+### More About Me: In progress label
+
+- **Asked:** set "In progress" in Times New Roman italic.
+- **Changed:** the label now uses the site serif in italic; the slow left-to-right writing reveal is kept.

@@ -90,7 +90,7 @@
 
 /* learning: four small cards in a row; a numbered, misted photo turns to the sport */
 @font-face { font-family: "Architects Daughter"; src: url("../assets/fonts/architects-daughter-latin-400-normal.woff2") format("woff2"); font-display: swap; }
-.wip { display: inline-block; vertical-align: middle; margin-left: 0.6rem; font-family: "Architects Daughter", cursive; font-size: 1.3rem; color: var(--accent); letter-spacing: 0.02em; }
+.wip { display: inline-block; vertical-align: middle; margin-left: 0.6rem; font-family: var(--font); font-style: italic; font-size: 1.15rem; color: var(--accent); letter-spacing: 0.02em; }
 .wip span { display: inline-block; clip-path: inset(0 100% 0 0); }
 .learn:not([hidden]) .wip span { animation: write 1.8s steps(22, end) 0.5s forwards; }
 @keyframes write { to { clip-path: inset(0 0 0 0); } }
