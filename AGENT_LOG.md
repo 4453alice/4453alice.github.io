@@ -205,3 +205,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** not a moving point; the line itself should change colour.
 - **Changed:** removed the point. Seven stacked dash overlays of the same spiral path, each a little longer and fainter, form a short stretch (about 9% of the spiral) that shades from the line's teal to #C3D2D4 at its centre and back; the stretch moves along the spiral over 30 s, fades at the ends, rests and repeats.
 - **Checked:** 1440 × 900 at 2× zoom; no script errors.
+
+### Projects: lighter centre for the line's colour change
+
+- **Asked:** the palest point of the colour change should reach #EDF1F2.
+- **Changed:** the overlay colour is now #EDF1F2, with 16 layers at 18% each so the centre stacks to nearly solid #EDF1F2 and the shading from teal is smooth rather than stepped.
+- **Checked:** 1440 × 900 at 2× zoom; no script errors.

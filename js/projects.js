@@ -85,9 +85,9 @@
   const flash = (i) => { const d = dotEls[i]; d.classList.remove('flash'); void d.getBBox(); d.classList.add('flash'); };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
-    // the line itself changes colour: a short stretch shifts from teal to #C3D2D4 at its
+    // the line itself changes colour: a short stretch shifts from teal to #EDF1F2 at its
     // centre and back, built from stacked dashes of the same path so the change is gradual
-    const LAYERS = 7, SPAN = 0.09;   // fraction of the spiral the colour change covers
+    const LAYERS = 16, SPAN = 0.09;   // fraction of the spiral the colour change covers
     const tints = [];
     for (let k = 1; k <= LAYERS; k++) {
       tints.push(el('path', { d: spiral.getAttribute('d'), pathLength: 1, class: 'tint',
@@ -106,7 +106,7 @@
         tints.forEach((n, k) => {
           const len = SPAN * (k + 1) / LAYERS;
           n.setAttribute('stroke-dashoffset', (-(f - len / 2)).toFixed(4));
-          n.setAttribute('opacity', ((0.9 / LAYERS) * 1.6 * fade).toFixed(3));
+          n.setAttribute('opacity', (0.18 * fade).toFixed(3));   // sixteen layers stack to nearly solid #EDF1F2 at the centre
         });
         dots.forEach(([x, y], i) => { if (!passed.has(i) && Math.hypot(x - p.x, y - p.y) < 18) { passed.add(i); flash(i); } });
       } else if (t > 1) {
