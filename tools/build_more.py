@@ -39,7 +39,7 @@ S.append(section(2, 'judo', 'Judo', 'Me on the Mat', 'Women’s 52 kg, and three
             <li><b>5th Place</b><span>2025 National Intercollegiate Athletic Games</span><i>Women’s 52 kg, Open Division</i></li>
           </ol>
         </div>
-        <div class="ph-row four">''' + ''.join(photo(f'judo-{n}.jpg', f'Judo photo {n}') for n in range(1, 5)) + '</div>'))
+        <div class="ph-row four">''' + ''.join(photo(f, a) for f, a in (('judo-1.jpg', 'Alice with her silver medal and a teammate at the 2025 National Judo Championships'), ('judo-2.jpg', 'A throw during a judo match'), ('judo-3.jpg', 'Alice competing in a judo match'), ('judo-4.jpg', 'The university judo team together on the mat'))) + '</div>'))
 S.append(section(3, 'gym', 'Weight Training', 'Me in the Gym', 'Four InBody check-ins on a figure you can turn.', '''
         <div class="me-text wide"><p>I started lifting regularly in 2025. It has made me stronger and given me time to clear my head. I love hitting a new personal record, and I’ve come to enjoy the training itself. While I’m in graduate school in the U.S., I’d like to earn a personal training certification through ISSA or NASM.</p></div>
         <div class="cloud-wrap">
@@ -93,6 +93,17 @@ S.append(f'''
     </section>''')
 
 VIDEO = '<figure class="ph vid" data-video="assets/more/trolltunga.mp4"><span>Video: trolltunga.mp4</span><video muted loop playsinline preload="none" aria-label="Short video from the Trolltunga hike" hidden></video></figure>'
+MEDIA = {
+  'trolltunga': [VIDEO, ('trolltunga-1.jpg', 'Alice standing on the Trolltunga rock ledge above the lake')],
+  'fuji': [('fuji-1.jpg', 'Alice and her family on the Mount Fuji trail'), ('fuji-2.jpg', 'Sunrise from the summit of Mount Fuji above the clouds'), ('fuji-3.jpg', 'Hikers on the upper slopes of Mount Fuji above a sea of clouds')],
+  'smokies': [('smokies-1.jpg', 'Alice and a classmate at the Great Smoky Mountains National Park sign'), ('smokies-2.jpg', 'Hikers under the overhang at Alum Cave Bluffs')],
+  'hehuanshan': [],
+}
+def media(h):
+    items = MEDIA[h[0]]
+    if not items: return ''
+    cls = {1: 'one', 2: 'two', 3: 'three'}[len(items)]
+    return f'<div class="ph-row {cls}">' + ''.join(m if isinstance(m, str) else photo(*m) for m in items) + '</div>'
 hikes = [
   ('trolltunga', 'Trolltunga, Norway', 'August 2025', 'A 28 km day hike that took nine hours.', 518.7, 55.2),
   ('fuji', 'Mount Fuji, Japan', 'July 2025', 'I climbed Mount Fuji with my family, and we watched the sunrise from the summit.', 885.4, 124.0),
@@ -108,7 +119,7 @@ for a, b in zip(order, order[1:]):
 markers = ''.join(f'<g class="pin" data-h="{h[0]}" transform="translate({h[4]},{h[5]})" tabindex="0" role="button" aria-label="{e(h[1])}, {h[2]}"><circle class="halo" r="14"/><circle class="pt" r="5"/></g>' for h in hikes)
 hcards = ''.join(f'''<article class="hike" data-h="{h[0]}" hidden>
             <div><p class="h-date">{h[2]}</p><h3>{e(h[1])}</h3><p>{e(h[3])}</p></div>
-            <div class="ph-row two">{(VIDEO if h[0] == 'trolltunga' else photo(h[0] + '-1.jpg', h[1] + ' photo 1'))}{photo(h[0] + '-2.jpg', h[1] + ' photo 2')}</div>
+            {media(h)}
           </article>''' for h in hikes)
 grat = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="383"/>' for x in range(0, 1001, 125)) + ''.join(f'<line x1="0" y1="{(80-l)/138*383.33:.1f}" x2="1000" y2="{(80-l)/138*383.33:.1f}"/>' for l in (60, 30, 0, -30))
 S.append(section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes. Choose a marker.', f'''
@@ -119,7 +130,7 @@ S.append(section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes.
         <p class="credit">Map data: Natural Earth via world-atlas.</p>'''))
 S.append(section(6, 'volunteer', 'Volunteering', 'Me as a Volunteer', 'Two weeks in Saint-Jean-Bonnefonds, France.', '''
         <div class="postcard">
-          <div class="pc-photos">''' + photo('volunteer-1.jpg', 'Volunteering in Saint-Jean-Bonnefonds, photo 1') + photo('volunteer-2.jpg', 'Volunteering in Saint-Jean-Bonnefonds, photo 2') + '''</div>
+          <div class="pc-photos">''' + photo('volunteer-1.jpg', 'The volunteer team in high-visibility vests after a day of work in Saint-Jean-Bonnefonds') + photo('volunteer-2.jpg', 'Alice making cards with local children; the children’s faces are blurred') + '''</div>
           <div class="pc-text">
             <span class="stamp" aria-hidden="true"><span>Saint-Jean-<br>Bonnefonds</span><b>2023</b></span>
             <p>In the summer of 2023, I wanted to spend time somewhere unfamiliar and take on a role I’d never tried before. I spent two weeks volunteering in Saint-Jean-Bonnefonds, France, where I worked with other volunteers to plan walking routes and make signs so local children could walk to school together more safely.</p>

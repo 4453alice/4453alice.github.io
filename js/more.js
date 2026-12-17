@@ -15,7 +15,7 @@
     let k = 0;
     img.addEventListener('load', () => { img.hidden = false; fig.classList.add('loaded'); });
     img.addEventListener('error', () => { if (++k < tries.length) img.src = base + tries[k]; });
-    img.loading = 'lazy';
+    img.decoding = 'async';   // not lazy: a hidden image would never be loaded
     img.src = base + tries[0];
   });
 

@@ -263,3 +263,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** compress and loop the Trolltunga video; make the training figure turn slowly on its own with the readings following it.
 - **Changed:** the 6.8 s 1080p HEVC clip re-encoded as 960 px H.264 at 24 fps without audio or metadata (7.6 MB to 0.9 MB), saved as assets/more/trolltunga.mp4. The point-cloud figure now turns at 0.2 rad/s, so the side facing the viewer, and the readings, move to the next check-in about every eight seconds; dragging, arrow keys or a date button take over and the turning resumes 4.5 s later; it stays still for reduced-motion users.
 - **Checked:** readings advance in order over 24 s; video loads and plays; no script errors.
+
+### More About Me: photos
+
+- **Asked:** use the uploaded photos and adjust the layout where the counts differ.
+- **Changed:** 12 uploads (up to 13.8 MB each) resized to at most 1400 px, saved as lowercase .jpg without metadata; originals removed from the current tree, including copies uploaded to the repo root. Hikes now show their own number of items: Fuji three in a row, Trolltunga the video and one photo, the Smokies two, Hehuanshan text only. The two children in the second volunteer photo have their faces blurred. Alt text written for each photo. Fixed a loader bug where hidden lazy images never loaded.
+- **Checked:** all 13 photo slots load; no script errors.
