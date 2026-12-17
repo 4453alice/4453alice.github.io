@@ -293,3 +293,8 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** the bottom of the small staircase was cut off; lighter lines.
 - **Changed:** columns shortened from 7 to 2.4 units and the camera now frames the staircase from its bounds over a full turn, so nothing is cut at any angle; edges at 40% opacity and hatching at 35%.
 - **Checked:** five angles at 3x zoom; no script errors.
+
+### More About Me: tagline removed
+
+- **Asked:** remove the line under the title.
+- **Changed:** the visible tagline is gone (kept only as the page description for search engines); the network lays out from the title alone.

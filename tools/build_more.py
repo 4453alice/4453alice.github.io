@@ -179,7 +179,6 @@ page = f'''<!DOCTYPE html>
 <main id="main" class="more-main">
   <header class="more-intro">
     <h1 class="giant"><a href="more.html" class="home-link">More About Me</a></h1>
-    <p class="tagline">Outside of work and school, I’m usually moving, learning something new, or somewhere I haven’t been before.</p>
   </header>
 
   <nav class="net" aria-label="Six glimpses">
