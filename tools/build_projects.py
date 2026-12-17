@@ -159,6 +159,13 @@ page = f'''<!DOCTYPE html>
 {chr(10).join(article(p) for p in P)}
   </div>
 </aside>
+  <div class="contact contact-float">
+    <button class="contact-button" type="button" aria-expanded="false" aria-controls="contact-panel">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V17M8 7.3v.2M11.5 17v-6.5M11.5 13.5c0-1.8 1.1-3 2.6-3s2.4 1 2.4 2.8V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <ul class="contact-panel" id="contact-panel" hidden>
+      <li><a href="mailto:4453alice@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>4453alice@gmail.com</span></a></li>
+      <li><a href="https://linkedin.com/in/alice-chengg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V17M8 7.3v.2M11.5 17v-6.5M11.5 13.5c0-1.8 1.1-3 2.6-3s2.4 1 2.4 2.8V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>LinkedIn</span></a></li>
+    </ul>
+  </div>
 </body>
 </html>
 '''

@@ -315,3 +315,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** show skeletal muscle mass in the page colour and ring 25.1 kg in coloured pencil.
 - **Changed:** the skeletal muscle row is set in #9F5F58; when the figure reaches the check-in with the highest reading (May 1, 2026, 25.1 kg) a two-pass pencil ring draws itself around the number, beneath it.
 - **Checked:** first and last check-ins; no script errors.
+
+### Contact panel: square frame, and on every inner page
+
+- **Asked:** drop the rounded, gradient background of the homepage contact panel for a plain thin frame with square corners; add contact to the bottom-right of Work, Projects & Competitions and More About Me.
+- **Changed:** the panel is now a 1px square-cornered frame on paper, with a hairline between email and LinkedIn and an underline on hover. The same contact sits fixed in the bottom-right corner of the three inner pages (below the Projects reading drawer), and its hover colour follows each page's accent.
+- **Checked:** homepage, the three pages on desktop and Work on a phone; no script errors.
