@@ -7,12 +7,12 @@
 <meta name="description" content="How I’ve applied research and analysis to business problems.">
 <meta name="theme-color" content="#f1f1f0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=202612162341">
-<link rel="stylesheet" href="css/about.css?v=202612162341">
-<link rel="stylesheet" href="css/projects.css?v=202612162341">
+<link rel="stylesheet" href="css/style.css?v=202612170016">
+<link rel="stylesheet" href="css/about.css?v=202612170016">
+<link rel="stylesheet" href="css/projects.css?v=202612170016">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=202612162341" defer></script>
-<script src="js/projects.js?v=202612162341" defer></script>
+<script src="js/main.js?v=202612170016" defer></script>
+<script src="js/projects.js?v=202612170016" defer></script>
 </head>
 <body class="about paper projects">
 <a class="skip" href="#main">Skip to content</a>
@@ -69,8 +69,7 @@
   </div></section>
   <section class="p-sec"><h3>Example</h3><div class="p-body">
       <p class="p-sub">When the Data Can Show What Changed</p>
-      <!-- Demo image: upload as assets/projects/awg/demo.png and replace this placeholder with <img src="assets/projects/awg/demo.png" alt="..."> -->
-      <figure class="p-shot placeholder"><span>Demo image coming soon</span></figure>
+      <a class="p-shot p-demo" href="assets/projects/awg/demo.png" target="_blank" rel="noopener"><img src="assets/projects/awg/demo.png" width="1400" height="1083" loading="lazy" alt="Demo of the pricing assistant. Asked how the Cola tier mix moved over six quarters, it answers that the mix stayed essentially flat, shows a table of share of sales, dollar sales and cases shipped by quarter and brand tier, lists its assumptions, and offers an Inspector panel showing each step it took."></a>
   </div></section>
   <section class="p-sec"><h3>How We Test It</h3><div class="p-body">
       <p>In the demo, the model interprets the question and writes the response. Separate checks validate the proposed query, attach required caveats, and verify that the numbers in the response appear in the query results. We use those checks and our own test questions to evaluate whether a rule change improves the behavior across similar questions.</p>
@@ -87,7 +86,7 @@
   <section class="p-sec"><h3>Pitch Deck</h3><div class="p-body">
       <p>SpoonSaver is a wearable prototype designed to provide adjustable support for the lower back, pelvis, and hips of people with hypermobile Ehlers-Danlos syndrome (hEDS). It uses sensors to detect movement and muscle activity, then adjusts the firmness of its inflatable supports during everyday tasks such as standing up, lifting, and climbing stairs.</p>
   </div></section>
-  <div class="p-gallery n5">
+  <div class="p-gallery n5 six small">
     <a class="p-shot" href="assets/projects/spoonsaver/slide-10.jpg" target="_blank" rel="noopener"><img src="assets/projects/spoonsaver/slide-10.jpg" width="1500" height="844" loading="lazy" alt="Pitch slide: two sensors, muscle activity and movement, decide when the garment firms up."></a>
     <a class="p-shot" href="assets/projects/spoonsaver/slide-18.jpg" target="_blank" rel="noopener"><img src="assets/projects/spoonsaver/slide-18.jpg" width="1500" height="844" loading="lazy" alt="Pitch slide: the U.S. market opportunity across three customer segments."></a>
     <a class="p-shot" href="assets/projects/spoonsaver/slide-14.jpg" target="_blank" rel="noopener"><img src="assets/projects/spoonsaver/slide-14.jpg" width="1500" height="844" loading="lazy" alt="Pitch slide: the companion app shows the effort her body hides."></a>
@@ -106,10 +105,10 @@
   <section class="p-sec"><h3>How We Analyzed It</h3><div class="p-body">
       <p>We measured engagement as likes plus comments divided by followers, so schools of different sizes can be compared fairly. We cleaned and coded the posts in Python (pandas) and estimated log-linear regression models with school fixed effects and robust confidence intervals in Python (statsmodels). We then verified the results independently in Wolfram Mathematica. I built a Tableau dashboard with a platform toggle, so readers can compare LinkedIn and Instagram side by side. The final report was produced in PowerPoint.</p>
   </div></section>
-  <div class="p-gallery n3">
-    <a class="p-shot" href="assets/projects/big-ten/slide-01.jpg" target="_blank" rel="noopener"><img src="assets/projects/big-ten/slide-01.jpg" width="1600" height="900" loading="lazy" alt="Report cover: Big Ten Social Media Engagement."></a>
+  <div class="p-gallery n3 lead-wide">
     <a class="p-shot" href="assets/projects/big-ten/slide-08.jpg" target="_blank" rel="noopener"><img src="assets/projects/big-ten/slide-08.jpg" width="1600" height="900" loading="lazy" alt="Report page: topic effects on engagement, LinkedIn compared with Instagram."></a>
     <a class="p-shot" href="assets/projects/big-ten/slide-15.jpg" target="_blank" rel="noopener"><img src="assets/projects/big-ten/slide-15.jpg" width="1600" height="900" loading="lazy" alt="Report page: the interactive Tableau dashboard."></a>
+    <a class="p-shot" href="assets/projects/big-ten/slide-01.jpg" target="_blank" rel="noopener"><img src="assets/projects/big-ten/slide-01.jpg" width="1600" height="900" loading="lazy" alt="Report cover: Big Ten Social Media Engagement."></a>
   </div>
   <ul class="p-links"><li><a href="assets/projects/big-ten/big-ten-report.pdf">View the final report (PDF)</a></li><li><a href="https://public.tableau.com/app/profile/alice.cheng7306/viz/BigTenLinkedInvsInstagramEngagement/finaldashboard" target="_blank" rel="noopener">Explore the Tableau dashboard</a></li></ul>
 </article>
@@ -124,18 +123,18 @@
   <section class="p-sec"><h3>How We Designed It</h3><div class="p-body">
       <p>We built a participatory insurance product powered by AI-driven risk assessment, scoring pregnancy-related risks to recommend tiered coverage and offering risk warnings and health guidance along the way rather than only paying out after the fact. To keep it trustworthy, we grounded the risk scoring in cited clinical sources and built in explainable AI so a user could understand why her score changed. The work placed 2nd among 200 proposals and secured a USD 3,000 development grant.</p>
   </div></section>
-  <div class="p-gallery n4">
-    <a class="p-shot" href="assets/projects/prudential/pitch-1.jpg" target="_blank" rel="noopener"><img src="assets/projects/prudential/pitch-1.jpg" width="1400" height="644" loading="lazy" alt="Alice delivering the final pitch on stage."></a>
+  <div class="p-gallery n4 lead3 small">
+    <a class="p-shot" href="assets/projects/prudential/team.jpg" target="_blank" rel="noopener"><img src="assets/projects/prudential/team.jpg" width="1400" height="1049" loading="lazy" alt="The team celebrating with the second-place award."></a>
     <a class="p-shot" href="assets/projects/prudential/award-stage.jpg" target="_blank" rel="noopener"><img src="assets/projects/prudential/award-stage.jpg" width="1400" height="936" loading="lazy" alt="Winning teams on stage at the Prudential Innovation Lab awards."></a>
     <a class="p-shot" href="assets/projects/prudential/pitch-2.jpg" target="_blank" rel="noopener"><img src="assets/projects/prudential/pitch-2.jpg" width="1400" height="644" loading="lazy" alt="The team presenting together during the final pitch."></a>
-    <a class="p-shot" href="assets/projects/prudential/team.jpg" target="_blank" rel="noopener"><img src="assets/projects/prudential/team.jpg" width="1400" height="1049" loading="lazy" alt="The team celebrating with the second-place award."></a>
+    <a class="p-shot" href="assets/projects/prudential/pitch-1.jpg" target="_blank" rel="noopener"><img src="assets/projects/prudential/pitch-1.jpg" width="1400" height="644" loading="lazy" alt="Alice delivering the final pitch on stage."></a>
   </div>
     <p class="p-cap">Delivering our final pitch at the Prudential Innovation Lab Competition, where we placed 2nd among 200 teams.</p>
 </article>
 <article class="project" id="a-day-in-sugar" data-num="5" hidden aria-labelledby="a-day-in-sugar-title">
   <header class="p-head"><span class="p-num">5</span><div><h2 id="a-day-in-sugar-title">A Day in Sugar: An Interactive Guide to What You’re Really Eating</h2><p class="p-meta">Course Project · Interactive Health Education Website</p></div></header>
   <section class="p-sec"><h3>The Challenge</h3><div class="p-body">
-      <p>In Taiwan, sugar is everywhere. Bubble tea is practically a daily habit, and even without it, we take in far more refined sugar across three meals than we realize. A single 700ml cup of full-sugar bubble tea holds nearly 62 grams of sugar, already past the WHO’s recommended daily limit of 25 grams. Yet most people have no concrete sense of how much sugar they actually consume in a day, and few resources explain it in a way that is simple and easy to grasp.</p>
+      <p>In Taiwan, sugar is everywhere. Bubble tea is practically a daily habit, and even without it, we take in far more refined sugar across three meals than we realize. A single 700ml cup of full-sugar bubble tea holds nearly 62 grams of sugar, already past the WHO’s recommended daily limit of <span class="ring">25 grams<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M9,23 C6,9 38,3 61,4 C86,5 98,13 96,23 C94,34 67,38 45,37 C21,36 4,31 6,21 C7,14 17,9 30,7"/></svg></span>. Yet most people have no concrete sense of how much sugar they actually consume in a day, and few resources explain it in a way that is simple and easy to grasp.</p>
   </div></section>
   <section class="p-sec"><h3>My Motivation</h3><div class="p-body">
       <p>I only understood how serious refined sugar can be after I started training and paying attention to my diet over the past couple of years. Its effects are slow and invisible, from the way sugar creates cravings to the chronic inflammation it quietly drives, and by the time the body shows signs, it is often late. I wanted to build something that helps people see these choices clearly while they are still young and have the room to choose.</p>
@@ -143,7 +142,7 @@
   <section class="p-sec"><h3>What I Designed</h3><div class="p-body">
       <p>I created a clean, data-driven interactive website that walks users through a single day on a timeline, from breakfast to lunch to dinner, revealing the surprising amount of hidden sugar in everyday meals along the way. Each point compares intake against WHO and Taiwan health authority guidelines and offers healthier alternatives. The goal is not to ask anyone to cut sugar completely, but to help people see their own choices, and what those choices add up to.</p>
   </div></section>
-  <div class="p-gallery n3">
+  <div class="p-gallery n3 ">
     <a class="p-shot" href="assets/projects/a-day-in-sugar/slide-01.jpg" target="_blank" rel="noopener"><img src="assets/projects/a-day-in-sugar/slide-01.jpg" width="1600" height="900" loading="lazy" alt="Project cover: Sweet Trap, the sugar you don’t see."></a>
     <a class="p-shot" href="assets/projects/a-day-in-sugar/slide-02.jpg" target="_blank" rel="noopener"><img src="assets/projects/a-day-in-sugar/slide-02.jpg" width="1600" height="900" loading="lazy" alt="Concept slide: the interactive health education website, its audience and motivation."></a>
     <a class="p-shot" href="assets/projects/a-day-in-sugar/slide-04.jpg" target="_blank" rel="noopener"><img src="assets/projects/a-day-in-sugar/slide-04.jpg" width="1600" height="900" loading="lazy" alt="Interface design: breakfast, lunch and dinner screens along the day’s timeline."></a>
@@ -159,7 +158,7 @@
       <p>We reframed the brief around volunteer growth to steadily build awareness and affinity, which would strengthen donations over time. For the campaign, we partnered with Uber as the channel and turned disaster preparedness into something people would actually want to try. Users play a lighthearted “disaster prep supermarket” game, racing against a timer to pick the right emergency supplies, then move straight from the game into Uber Eats to add a Red Cross recommended emergency kit to their cart in one click.</p>
       <p>By pairing a familiar, convenient channel with a playful experience, we closed the gap between knowing preparedness matters and actually doing it. Our proposal placed 2nd, and the Red Cross team valued the creativity and the reasoning behind it.</p>
   </div></section>
-  <div class="p-gallery n2">
+  <div class="p-gallery n2 small">
     <a class="p-shot" href="assets/projects/red-cross/prep-game.jpg" target="_blank" rel="noopener"><img src="assets/projects/red-cross/prep-game.jpg" width="1400" height="793" loading="lazy" alt="Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer."></a>
     <a class="p-shot" href="assets/projects/red-cross/uber-kit.jpg" target="_blank" rel="noopener"><img src="assets/projects/red-cross/uber-kit.jpg" width="1400" height="790" loading="lazy" alt="Campaign concept: adding a Red Cross recommended emergency kit in Uber Eats in one click."></a>
   </div>
@@ -172,9 +171,12 @@
   <section class="p-sec"><h3>How We Analyzed It</h3><div class="p-body">
       <p>We cleaned and prepared the data in RapidMiner, then used linear regression to rank how strongly each factor related to final grades. We trained and compared four models, Linear Regression, Random Forest, Gradient Boosted Trees, and Neural Net, using cross-validation to keep the results reliable on a relatively small sample. The Neural Net performed best and became our final prediction model. Our analysis was selected for the university’s AI Innofest Exhibition, a showcase of 100 student AI projects.</p>
   </div></section>
-  <div class="p-gallery n1">
+  <button type="button" class="toggle p-fold" aria-expanded="false" aria-controls="academic-performance-media">View the exhibition poster<span class="plus" aria-hidden="true"></span></button>
+  <div class="collapse" id="academic-performance-media"><div class="collapse-inner">
+  <div class="p-gallery n1 fold">
     <a class="p-shot" href="assets/projects/academic-performance/poster.jpg" target="_blank" rel="noopener"><img src="assets/projects/academic-performance/poster.jpg" width="1130" height="1600" loading="lazy" alt="The exhibition poster: the secret behind the grades, what really shapes your academic performance."></a>
   </div>
+  </div></div>
 </article>
   </div>
 </aside>

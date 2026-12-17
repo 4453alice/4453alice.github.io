@@ -12,7 +12,7 @@ proj(slug='spoonsaver', num=2, title='Carle Illinois Patient-Centered Health Mak
   sections=[('The Challenge', ['Hosted by the Carle Illinois College of Medicine at the University of Illinois Urbana-Champaign, this two-day Make-A-Thon brought together students from medicine, business, engineering, and design. Each team was paired with a patient and had 24 hours to understand the challenges the patient faced in daily life, explore possible solutions, and build a prototype.']),
             ('My Role', ['As a member of the business team, I helped generate design ideas and brought together input from across the team to decide which concepts to test. I also helped test the prototype against the needs we identified in the patient interviews. For the final pitch, I designed slide visuals to explain how the hardware worked and estimated the U.S. market opportunity across three customer segments.']),
             ('Pitch Deck', ['SpoonSaver is a wearable prototype designed to provide adjustable support for the lower back, pelvis, and hips of people with hypermobile Ehlers-Danlos syndrome (hEDS). It uses sensors to detect movement and muscle activity, then adjusts the firmness of its inflatable supports during everyday tasks such as standing up, lifting, and climbing stairs.'])],
-  media=[('slide-10.jpg',1500,844,'Pitch slide: two sensors, muscle activity and movement, decide when the garment firms up.'),
+  gal='six small', media=[('slide-10.jpg',1500,844,'Pitch slide: two sensors, muscle activity and movement, decide when the garment firms up.'),
          ('slide-18.jpg',1500,844,'Pitch slide: the U.S. market opportunity across three customer segments.'),
          ('slide-14.jpg',1500,844,'Pitch slide: the companion app shows the effort her body hides.'),
          ('team-at-work.jpg',1400,1050,'The team sketching ideas on a whiteboard during the Make-A-Thon.'),
@@ -22,19 +22,19 @@ proj(slug='big-ten', num=3, title='Big Ten Social Media Engagement Analysis', sh
   sections=[('The Challenge', ['Business schools post on LinkedIn and Instagram every week, but it is not clear which posts actually connect with their audiences. Our team collected 574 posts from 8 Big Ten business schools and asked which topics, formats, and post features go with higher engagement, and whether the answer differs by platform.']),
             ('My Role', ['I collected LinkedIn post data for four schools with AI-assisted collection in Claude, then checked each post against the school’s page for accuracy. For the final phase, I built the charts and the interactive Tableau dashboard, and I independently produced and revised the full final report we submitted.']),
             ('How We Analyzed It', ['We measured engagement as likes plus comments divided by followers, so schools of different sizes can be compared fairly. We cleaned and coded the posts in Python (pandas) and estimated log-linear regression models with school fixed effects and robust confidence intervals in Python (statsmodels). We then verified the results independently in Wolfram Mathematica. I built a Tableau dashboard with a platform toggle, so readers can compare LinkedIn and Instagram side by side. The final report was produced in PowerPoint.'])],
-  media=[('slide-01.jpg',1600,900,'Report cover: Big Ten Social Media Engagement.'),
-         ('slide-08.jpg',1600,900,'Report page: topic effects on engagement, LinkedIn compared with Instagram.'),
-         ('slide-15.jpg',1600,900,'Report page: the interactive Tableau dashboard.')],
+  media=[('slide-08.jpg',1600,900,'Report page: topic effects on engagement, LinkedIn compared with Instagram.'),
+         ('slide-15.jpg',1600,900,'Report page: the interactive Tableau dashboard.'),
+         ('slide-01.jpg',1600,900,'Report cover: Big Ten Social Media Engagement.')], gal='lead-wide',
   links=[('View the final report (PDF)', A+'big-ten/big-ten-report.pdf'),
          ('Explore the Tableau dashboard', 'https://public.tableau.com/app/profile/alice.cheng7306/viz/BigTenLinkedInvsInstagramEngagement/finaldashboard')])
 proj(slug='prudential', num=4, title='AI-Powered Maternity Protection Insurance', short='AI-Powered Maternity Insurance', meta='Prudential Innovation Lab Competition (Hackathon) · Team Lead · 2nd Place · Mar–Jul 2025',
   sections=[('The Challenge', ['Women face real gaps in insurance coverage across the fertility and pregnancy journey, from egg-freezing to postpartum, yet most products stay static and only pay out after something goes wrong. Our team set out to design a product that supports women earlier and more actively, competing against 200 proposals.']),
             ('My Role', ['As team lead of a three-person cross-disciplinary team, I set the product direction, integrated each member’s work into one coherent pitch, and kept the team aligned through to the final presentation. I focused on framing the concept and building a product that started from a genuine, underserved need.']),
             ('How We Designed It', ['We built a participatory insurance product powered by AI-driven risk assessment, scoring pregnancy-related risks to recommend tiered coverage and offering risk warnings and health guidance along the way rather than only paying out after the fact. To keep it trustworthy, we grounded the risk scoring in cited clinical sources and built in explainable AI so a user could understand why her score changed. The work placed 2nd among 200 proposals and secured a USD 3,000 development grant.'])],
-  media=[('pitch-1.jpg',1400,644,'Alice delivering the final pitch on stage.'),
+  gal='lead3 small', media=[('team.jpg',1400,1049,'The team celebrating with the second-place award.'),
          ('award-stage.jpg',1400,936,'Winning teams on stage at the Prudential Innovation Lab awards.'),
          ('pitch-2.jpg',1400,644,'The team presenting together during the final pitch.'),
-         ('team.jpg',1400,1049,'The team celebrating with the second-place award.')],
+         ('pitch-1.jpg',1400,644,'Alice delivering the final pitch on stage.')],
   caption='Delivering our final pitch at the Prudential Innovation Lab Competition, where we placed 2nd among 200 teams.', links=[])
 proj(slug='a-day-in-sugar', num=5, title='A Day in Sugar: An Interactive Guide to What You’re Really Eating', short='A Day in Sugar', meta='Course Project · Interactive Health Education Website',
   sections=[('The Challenge', ['In Taiwan, sugar is everywhere. Bubble tea is practically a daily habit, and even without it, we take in far more refined sugar across three meals than we realize. A single 700ml cup of full-sugar bubble tea holds nearly 62 grams of sugar, already past the WHO’s recommended daily limit of 25 grams. Yet most people have no concrete sense of how much sugar they actually consume in a day, and few resources explain it in a way that is simple and easy to grasp.']),
@@ -49,15 +49,16 @@ proj(slug='red-cross', num=6, title='Red Cross Integrated Marketing Collaboratio
   sections=[('The Challenge', ['The Red Cross wanted to raise both donations and volunteer numbers. Our audience research surfaced the real bottleneck, that even people willing to give often did not know what the organization actually did, so the deeper problem was low familiarity and affinity long before the moment of donation, not persuasion at it.']),
             ('How We Designed It', ['We reframed the brief around volunteer growth to steadily build awareness and affinity, which would strengthen donations over time. For the campaign, we partnered with Uber as the channel and turned disaster preparedness into something people would actually want to try. Users play a lighthearted “disaster prep supermarket” game, racing against a timer to pick the right emergency supplies, then move straight from the game into Uber Eats to add a Red Cross recommended emergency kit to their cart in one click.',
                                     'By pairing a familiar, convenient channel with a playful experience, we closed the gap between knowing preparedness matters and actually doing it. Our proposal placed 2nd, and the Red Cross team valued the creativity and the reasoning behind it.'])],
-  media=[('prep-game.jpg',1400,793,'Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer.'),
+  gal='small', media=[('prep-game.jpg',1400,793,'Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer.'),
          ('uber-kit.jpg',1400,790,'Campaign concept: adding a Red Cross recommended emergency kit in Uber Eats in one click.')],
   links=[])
 proj(slug='academic-performance', num=7, title='Factors Influencing Academic Performance', short='What Shapes Academic Performance', meta='Selected for the AI Innofest Exhibition · Oct–Dec 2024',
   sections=[('The Challenge', ['Student performance is shaped by many factors at once, from family background and study habits to social life and health, but it is hard to tell which ones actually matter most. Using a public dataset of 5,000-plus student records, we set out to identify the strongest predictors of final grades and to build a model that could flag students at academic risk early.']),
             ('How We Analyzed It', ['We cleaned and prepared the data in RapidMiner, then used linear regression to rank how strongly each factor related to final grades. We trained and compared four models, Linear Regression, Random Forest, Gradient Boosted Trees, and Neural Net, using cross-validation to keep the results reliable on a relatively small sample. The Neural Net performed best and became our final prediction model. Our analysis was selected for the university’s AI Innofest Exhibition, a showcase of 100 student AI projects.'])],
-  media=[('poster.jpg',1130,1600,'The exhibition poster: the secret behind the grades, what really shapes your academic performance.')],
+  gal='fold', media=[('poster.jpg',1130,1600,'The exhibition poster: the secret behind the grades, what really shapes your academic performance.')],
   links=[])
 
+RING = '<span class="ring">25 grams<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M9,23 C6,9 38,3 61,4 C86,5 98,13 96,23 C94,34 67,38 45,37 C21,36 4,31 6,21 C7,14 17,9 30,7"/></svg></span>'
 TAGS = {'awg': 'Client Practicum', 'spoonsaver': '2nd Place', 'big-ten': 'Data Storytelling', 'prudential': '2nd of 200 Proposals', 'a-day-in-sugar': 'Interactive Website', 'red-cross': '2nd Place', 'academic-performance': 'AI Innofest Exhibition'}
 e = lambda s: html.escape(s, quote=True)
 def article(p):
@@ -67,8 +68,10 @@ def article(p):
         body = []
         for t in paras:
             if t == '__AWGDEMO__':
-                body.append('<p class="p-sub">When the Data Can Show What Changed</p>\n      <!-- Demo image: upload as assets/projects/awg/demo.png and replace this placeholder with <img src="assets/projects/awg/demo.png" alt="..."> -->\n      <figure class="p-shot placeholder"><span>Demo image coming soon</span></figure>')
-            else: body.append(f'<p>{e(t)}</p>')
+                body.append('<p class="p-sub">When the Data Can Show What Changed</p>\n      <a class="p-shot p-demo" href="assets/projects/awg/demo.png" target="_blank" rel="noopener"><img src="assets/projects/awg/demo.png" width="1400" height="1083" loading="lazy" alt="Demo of the pricing assistant. Asked how the Cola tier mix moved over six quarters, it answers that the mix stayed essentially flat, shows a table of share of sales, dollar sales and cases shipped by quarter and brand tier, lists its assumptions, and offers an Inspector panel showing each step it took."></a>')
+            else:
+                para = e(t).replace('25 grams', RING)
+                body.append(f'<p>{para}</p>')
         out.append(f'  <section class="p-sec"><h3>{e(label)}</h3><div class="p-body">\n      ' + '\n      '.join(body) + '\n  </div></section>')
     if p['media']:
         figs = []
@@ -76,7 +79,12 @@ def article(p):
             src = A + p['slug'] + '/' + f
             figs.append(f'    <a class="p-shot" href="{src}" target="_blank" rel="noopener"><img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{e(alt)}"></a>')
         cap = f'\n    <p class="p-cap">{e(p["caption"])}</p>' if p.get('caption') else ''
-        out.append(f'  <div class="p-gallery n{len(p["media"])}">\n' + '\n'.join(figs) + '\n  </div>' + cap)
+        g = f'  <div class="p-gallery n{len(p["media"])} {p.get("gal", "")}">\n' + '\n'.join(figs) + '\n  </div>' + cap
+        if 'fold' in p.get('gal', ''):   # the reader chooses whether to open it
+            sid = p['slug'] + '-media'
+            g = (f'  <button type="button" class="toggle p-fold" aria-expanded="false" aria-controls="{sid}">View the exhibition poster<span class="plus" aria-hidden="true"></span></button>\n'
+                 f'  <div class="collapse" id="{sid}"><div class="collapse-inner">\n{g}\n  </div></div>')
+        out.append(g)
     if p['links']:
         out.append('  <ul class="p-links">' + ''.join(f'<li><a href="{e(u)}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}>{e(t)}</a></li>' for t, u in p['links']) + '</ul>')
     out.append('</article>')
