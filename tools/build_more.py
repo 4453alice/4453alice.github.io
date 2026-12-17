@@ -7,6 +7,8 @@ e = lambda s: html.escape(s, quote=True)
 def photo(name, alt):
     return f'<figure class="ph" data-src="assets/more/{name}"><span>Photo: {name}</span><img alt="{e(alt)}" hidden></figure>'
 
+JUDOVID = '<figure class="ph vid" data-video="assets/more/judo-3.mp4"><span>Video</span><video muted loop playsinline preload="none" aria-label="Short video of Alice throwing an opponent in a judo match" hidden></video></figure>'
+
 def section(i, sid, kicker, title, teaser, body):
     return f'''
     <section class="me" id="{sid}" aria-labelledby="{sid}-t" hidden>
@@ -39,7 +41,7 @@ S.append(section(2, 'judo', 'Judo', 'Me on the Mat', 'Women’s 52 kg, and three
             <li><b>5th Place</b><span>2025 National Intercollegiate Athletic Games</span><i>Women’s 52 kg, Open Division</i></li>
           </ol>
         </div>
-        <div class="ph-row four">''' + ''.join(photo(f, a) for f, a in (('judo-1.jpg', 'Alice with her silver medal and a teammate at the 2025 National Judo Championships'), ('judo-2.jpg', 'A throw during a judo match'), ('judo-3.jpg', 'Alice competing in a judo match'), ('judo-4.jpg', 'The university judo team together on the mat'))) + '</div>'))
+        <div class="ph-row four">''' + ''.join((JUDOVID if f == 'VID' else photo(f, a)) for f, a in (('judo-1.jpg', 'Alice with her silver medal and a teammate at the 2025 National Judo Championships'), ('judo-2.jpg', 'A throw during a judo match'), ('VID', ''), ('judo-4.jpg', 'The university judo team together on the mat'))) + '</div>'))
 S.append(section(3, 'gym', 'Weight Training', 'Me in the Gym', 'Four InBody check-ins on a figure you can turn.', '''
         <div class="me-text wide"><p>I started lifting regularly in 2025. It has made me stronger and given me time to clear my head. I love hitting a new personal record, and I’ve come to enjoy the training itself. While I’m in graduate school in the U.S., I’d like to earn a personal training certification through ISSA or NASM.</p></div>
         <div class="cloud-wrap">
@@ -105,7 +107,7 @@ def media(h):
     cls = {1: 'one', 2: 'two', 3: 'three'}[len(items)]
     return f'<div class="ph-row {cls}">' + ''.join(m if isinstance(m, str) else photo(*m) for m in items) + '</div>'
 hikes = [
-  ('trolltunga', 'Trolltunga, Norway', 'August 2025', 'A 28 km day hike that took nine hours.', 518.7, 55.2),
+  ('trolltunga', 'Trolltunga, Norway', 'August 2025', 'A 28 km day hike that took nine hours. The weather was rough, with wind, rain and fog most of the way, but I was so happy to finally see the fjord from the top.', 518.7, 55.2),
   ('fuji', 'Mount Fuji, Japan', 'July 2025', 'I climbed Mount Fuji with my family, and we watched the sunrise from the summit.', 885.4, 124.0),
   ('smokies', 'Alum Cave Bluffs, Great Smoky Mountains National Park, U.S.', 'November 2026', 'I went hiking with classmates in Tennessee. We checked how much energy we had left and decided to turn around at Alum Cave Bluffs. I’d love to come back and hike all the way to the summit.', 268.2, 123.2),
   ('hehuanshan', 'Hehuanshan, Taiwan', '2023', 'I went on a two-day, overnight hike with friends. The mountain views reminded me how beautiful Taiwan is.', 836.9, 155.2),

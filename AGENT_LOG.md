@@ -269,3 +269,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** use the uploaded photos and adjust the layout where the counts differ.
 - **Changed:** 12 uploads (up to 13.8 MB each) resized to at most 1400 px, saved as lowercase .jpg without metadata; originals removed from the current tree, including copies uploaded to the repo root. Hikes now show their own number of items: Fuji three in a row, Trolltunga the video and one photo, the Smokies two, Hehuanshan text only. The two children in the second volunteer photo have their faces blurred. Alt text written for each photo. Fixed a loader bug where hidden lazy images never loaded.
 - **Checked:** all 13 photo slots load; no script errors.
+
+### More About Me: judo video and Trolltunga caption
+
+- **Asked:** replace judo photo 3 with a match video; add to the Trolltunga caption that the weather was rough but seeing the fjord was a joy.
+- **Changed:** the 7.7 s screen recording (HEVC, 1474 x 836) cropped to 4:3 around the throw and re-encoded as 720 px H.264 without audio or metadata (4.8 MB to 0.1 MB), assets/more/judo-3.mp4, playing muted on a loop in the third slot. Trolltunga caption extended.
+- **Checked:** the video loads and plays; no script errors.
