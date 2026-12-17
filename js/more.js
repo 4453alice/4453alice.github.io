@@ -3,35 +3,8 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- sections open from their titles ----------
-  const openSection = (btn, open) => {
-    const box = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.setAttribute('aria-expanded', String(open));
-    box.classList.toggle('open', open);
-    btn.dispatchEvent(new CustomEvent('toggled', { detail: open }));
-  };
-  document.querySelectorAll('.me-title').forEach((btn) => btn.addEventListener('click', () => openSection(btn, btn.getAttribute('aria-expanded') !== 'true')));
-
-  const card = document.querySelector('.card');
-  if (card) card.addEventListener('click', () => card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true')));
-
-  // the network index opens a section and brings it into view
-  const nodes = [...document.querySelectorAll('.node')];
-  const dots = [...document.querySelectorAll('.net .dots circle')];
-  nodes.forEach((a, i) => {
-    a.addEventListener('mouseenter', () => dots[i] && dots[i].classList.add('on'));
-    a.addEventListener('mouseleave', () => dots[i] && dots[i].classList.remove('on'));
-    a.addEventListener('click', (e) => {
-      const sec = document.querySelector(a.getAttribute('href'));
-      if (!sec) return;
-      e.preventDefault();
-      const btn = sec.querySelector('.me-title');
-      if (btn && btn.getAttribute('aria-expanded') !== 'true') openSection(btn, true);
-      if (sec.id === 'learning' && card) card.setAttribute('aria-pressed', 'true');
-      sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      history.replaceState(null, '', '#' + sec.id);
-    });
-  });
+  // ---------- learning: each card turns over on its own ----------
+  document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
 
   // ---------- photos show up as soon as the files exist ----------
   document.querySelectorAll('.ph[data-src]').forEach((fig) => {
@@ -222,11 +195,147 @@
   };
   document.querySelectorAll('canvas.sketch').forEach((c) => sketcher(c, cfgs[c.dataset.sketch]));
 
-  // hairline under the navigation once the page scrolls beneath it
-  const nav = document.querySelector('.site-nav');
-  const stick = () => nav && nav.classList.toggle('stuck', window.scrollY > 8);
-  window.addEventListener('scroll', stick, { passive: true }); stick();
 
-  // a link straight to a section opens it
-  if (location.hash) { const a = document.querySelector(`.node[href="${location.hash}"]`); if (a) setTimeout(() => a.click(), 300); }
+
+  // ---------- the stage: a network of six glimpses ----------
+  const main = document.querySelector('.more-main');
+  const intro = document.querySelector('.more-intro');
+  const net = document.querySelector('.net');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const edgesG = net.querySelector('.edges'), dotsG = net.querySelector('.dots');
+  const links = [...net.querySelectorAll('.node')];
+  const ids = links.map((a) => a.dataset.id);
+  const panel = document.getElementById('panel');
+  const sections = ids.map((id) => document.getElementById(id));
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const LAYOUT = {
+    wide: [[0.12, 0.3], [0.36, 0.12], [0.6, 0.38], [0.84, 0.1], [0.22, 0.86], [0.7, 0.9]],
+    tall: [[0.1, 0.05], [0.58, 0.19], [0.16, 0.37], [0.52, 0.54], [0.12, 0.72], [0.56, 0.92]],
+  };
+  const EDGES = [[0, 1], [0, 2], [1, 2], [0, 4], [1, 4], [2, 3], [2, 4], [1, 5], [2, 5], [3, 5], [4, 5]];
+  const lines = EDGES.map(() => edgesG.appendChild(document.createElementNS(svgNS, 'line')));
+  const circles = ids.map(() => { const c = dotsG.appendChild(document.createElementNS(svgNS, 'circle')); c.setAttribute('r', 6); return c; });
+  let current = null, geom = null, tweenRaf = 0;
+
+  const fitStage = () => { main.style.setProperty('--stage-h', (window.innerHeight - main.getBoundingClientRect().top - window.scrollY) + 'px'); };
+  function target(reading) {
+    const pad = parseFloat(getComputedStyle(main).paddingLeft), W = main.clientWidth, H = main.clientHeight;
+    const hb = intro.offsetTop + intro.offsetHeight;
+    if (mobile.matches) {
+      if (reading) return { x: pad + 6, y: hb + 14, w: W - pad * 2 - 30, h: 64, lay: LAYOUT.wide.map(([x, y]) => [x * 0.68, y]) };
+      const y = hb + 28; return { x: pad, y, w: W - pad * 2 - 150, h: H - y - 80, lay: LAYOUT.tall };
+    }
+    if (reading) { const y = hb + 36, col = W * 0.3 - pad; return { x: pad, y, w: Math.max(120, col - 150), h: Math.min(H - y - 40, 560), lay: LAYOUT.tall }; }
+    const y = hb + 40, w = W - pad * 2 - 190; return { x: pad, y, w, h: Math.min(H - y - 80, w * 0.42), lay: LAYOUT.wide };
+  }
+  function draw(g) {
+    geom = g;
+    Object.assign(net.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' });
+    const P = g.lay.map(([fx, fy]) => [fx * g.w, fy * g.h]);
+    EDGES.forEach(([a, b], k) => { const l = lines[k]; l.setAttribute('x1', P[a][0]); l.setAttribute('y1', P[a][1]); l.setAttribute('x2', P[b][0]); l.setAttribute('y2', P[b][1]); });
+    circles.forEach((c, i) => { c.setAttribute('cx', P[i][0]); c.setAttribute('cy', P[i][1]); });
+    links.forEach((a, i) => { a.style.left = P[i][0] + 'px'; a.style.top = P[i][1] + 'px'; });
+  }
+  function tween(to, ms = 850) {
+    cancelAnimationFrame(tweenRaf);
+    const from = geom, t0 = performance.now();
+    if (!from || reduce) { draw(to); return; }
+    const L = (a, b, t) => a + (b - a) * t;
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / ms), u = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      draw({ x: L(from.x, to.x, u), y: L(from.y, to.y, u), w: L(from.w, to.w, u), h: L(from.h, to.h, u), lay: from.lay.map((p, i) => [L(p[0], to.lay[i][0], u), L(p[1], to.lay[i][1], u)]) });
+      if (t < 1) tweenRaf = requestAnimationFrame(step); else draw(to);
+    })(t0);
+  }
+  // the title block shrinks or grows in place (first, last, invert, play)
+  function flipIntro(change) {
+    const a = intro.getBoundingClientRect(); change(); const b = intro.getBoundingClientRect();
+    if (reduce) return;
+    intro.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.6,0,.2,1)' });
+  }
+  const mark = (id) => {
+    const i = ids.indexOf(id);
+    links.forEach((a, k) => a.classList.toggle('on', k === i));
+    circles.forEach((c, k) => c.classList.toggle('on', k === i));
+    lines.forEach((l, k) => l.classList.toggle('on', EDGES[k].includes(i)));
+  };
+  links.forEach((a, i) => {
+    a.addEventListener('mouseenter', () => circles[i].classList.add('hot'));
+    a.addEventListener('mouseleave', () => circles[i].classList.remove('hot'));
+    a.addEventListener('click', (e) => { e.preventDefault(); go(ids[i]); });
+  });
+
+  function reveal(sec, fromDot) {
+    sections.forEach((s) => { s.hidden = s !== sec; });
+    panel.hidden = false; panel.scrollTop = 0;
+    panel.querySelector('.p-count').textContent = `${ids.indexOf(sec.id) + 1} / ${ids.length}`;
+    sec.dispatchEvent(new Event('activate'));
+    sec.querySelector('h2').focus({ preventScroll: true });
+    if (reduce) return;
+    // a dot leaves the network and lands on the section number; the section unfolds from there
+    const d = fromDot.getBoundingClientRect(), n = sec.querySelector('.me-num').getBoundingClientRect(), p = panel.getBoundingClientRect();
+    const sx = d.left + d.width / 2, sy = d.top + d.height / 2, ex = n.left + 10, ey = n.top + n.height / 2;
+    const fly = document.body.appendChild(document.createElement('span')); fly.className = 'flyer';
+    fly.animate([{ transform: `translate(${sx}px, ${sy}px)` }, { transform: `translate(${(sx + ex) / 2}px, ${Math.min(sy, ey) - 40}px)`, offset: 0.5 }, { transform: `translate(${ex}px, ${ey}px) scale(1.4)` }],
+      { duration: 560, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).onfinish = () => fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = () => fly.remove();
+    fly.style.left = '0'; fly.style.top = '0';
+    const cx = ex - p.left, cy = ey - p.top, R = Math.hypot(Math.max(cx, p.width - cx), Math.max(cy, p.height - cy));
+    panel.animate([{ clipPath: `circle(0px at ${cx}px ${cy}px)`, opacity: 1 }, { clipPath: `circle(${R}px at ${cx}px ${cy}px)`, opacity: 1 }],
+      { duration: 900, delay: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+  }
+
+  function apply(id) {
+    if (id === current) return;
+    const sec = id && document.getElementById(id);
+    if (id && !sec) return;
+    if (!id) {   // back to the overview
+      const done = () => { panel.hidden = true; sections.forEach((s) => { s.hidden = true; }); };
+      if (reduce) done(); else panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = (e) => { done(); e.target.cancel(); };
+      flipIntro(() => main.classList.remove('reading'));
+      tween(target(false)); current = null; mark(null);
+      return;
+    }
+    const wasReading = !!current;
+    current = id; mark(id);
+    const dot = circles[ids.indexOf(id)];
+    if (!wasReading) {
+      flipIntro(() => main.classList.add('reading'));
+      const t = target(true); tween(t);
+      if (mobile.matches) main.style.setProperty('--panel-top', (t.y + t.h + 26) + 'px');
+      setTimeout(() => reveal(sec, dot), reduce ? 0 : 860);
+    } else if (reduce) reveal(sec, dot);
+    else panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }).onfinish = (e) => { e.target.cancel(); reveal(sec, dot); };
+  }
+  function go(id) {
+    const hash = id ? '#' + id : '';
+    if (location.hash !== hash) history.pushState(null, '', hash || location.pathname);
+    apply(id);
+  }
+  window.addEventListener('popstate', () => apply(location.hash.slice(1) || null));
+  panel.querySelector('.p-back').addEventListener('click', () => go(null));
+  panel.querySelector('.p-prev').addEventListener('click', () => go(ids[(ids.indexOf(current) + 5) % 6]));
+  panel.querySelector('.p-next').addEventListener('click', () => go(ids[(ids.indexOf(current) + 1) % 6]));
+  intro.querySelector('.home-link').addEventListener('click', (e) => { if (current) { e.preventDefault(); go(null); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) go(null); });
+
+  // first visit: the dots appear and the lines join them one by one
+  fitStage();
+  const start = location.hash.slice(1);
+  draw(target(false));
+  if (start && ids.includes(start)) apply(start);
+  else if (!reduce) {
+    net.classList.add('drawing');
+    circles.forEach((c) => { c.style.opacity = 0; });
+    const seen = new Set();
+    const pop = (i, at) => { if (seen.has(i)) return; seen.add(i); circles[i].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: at, fill: 'forwards' }).onfinish = () => { circles[i].style.opacity = ''; }; };
+    EDGES.forEach(([a, b], k) => {
+      const l = lines[k], len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value), at = 300 + k * 190;
+      pop(a, at - 120); pop(b, at + 420);
+      l.style.strokeDasharray = len; l.style.strokeDashoffset = len;
+      l.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 560, delay: at, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' })
+        .onfinish = (e) => { l.style.strokeDasharray = ''; l.style.strokeDashoffset = ''; e.target.cancel(); };
+    });
+    setTimeout(() => net.classList.remove('drawing'), 300 + EDGES.length * 190 + 500);
+  }
+  window.addEventListener('resize', () => { fitStage(); draw(target(!!current)); if (mobile.matches && current) main.style.setProperty('--panel-top', (geom.y + geom.h + 26) + 'px'); });
 })();

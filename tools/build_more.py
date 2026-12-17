@@ -1,38 +1,36 @@
-import time, html
-LAND = open('tools/land.d').read()
+import time, html, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAND = open(os.path.join(HERE, 'land.d')).read() if os.path.exists(os.path.join(HERE, 'land.d')) else open('/tmp/land.d').read()
 V = time.strftime('%Y%m%d%H%M')
 e = lambda s: html.escape(s, quote=True)
 
-def photo(name, alt, cls=''):
-    return f'<figure class="ph {cls}" data-src="assets/more/{name}"><span>Photo: {name}</span><img alt="{e(alt)}" hidden></figure>'
+def photo(name, alt):
+    return f'<figure class="ph" data-src="assets/more/{name}"><span>Photo: {name}</span><img alt="{e(alt)}" hidden></figure>'
 
-def section(i, sid, kicker, title, teaser, body, cls=''):
+def section(i, sid, kicker, title, teaser, body):
     return f'''
-  <section class="me {cls}" id="{sid}" aria-labelledby="{sid}-t">
-    <header class="me-head">
-      <span class="me-num" aria-hidden="true">{i}</span>
-      <button type="button" class="me-title" id="{sid}-t" aria-expanded="false" aria-controls="{sid}-body">
-        <span class="kick">{kicker}</span>
-        <span class="name">{title}</span>
-        <span class="tease">{teaser}</span>
-        <span class="plus" aria-hidden="true"></span>
-      </button>
-    </header>
-    {body}
-  </section>'''
+    <section class="me" id="{sid}" aria-labelledby="{sid}-t" hidden>
+      <header class="me-head">
+        <span class="me-num" aria-hidden="true">{i}</span>
+        <div><p class="kick">{kicker}</p><h2 class="name" id="{sid}-t" tabindex="-1">{title}</h2><p class="tease">{teaser}</p></div>
+      </header>
+      <div class="me-body">{body}
+      </div>
+    </section>'''
 
-ballet = section(1, 'ballet', 'Ballet', 'Me at the Barre', 'Ten years of ballet, 2009 to 2018.', '''
-    <div class="me-grid">
-      <canvas class="sketch" data-sketch="ballet" width="460" height="420" role="img" aria-label="A loose pencil sketch of a ballerina turning in place, looping."></canvas>
-      <div class="collapse" id="ballet-body"><div class="collapse-inner"><div class="me-text">
-        <p>I studied ballet at Rose Historic Site – Tsai Jui-yueh Dance Research Institute from 2009 to 2018. I loved dancing and still look back fondly on those years.</p>
-      </div></div></div>
-    </div>''', 'left')
-
-judo = section(2, 'judo', 'Judo', 'Me on the Mat', 'Women’s 52 kg, and three national results in 2025.', '''
-    <div class="me-grid">
-      <div class="collapse" id="judo-body"><div class="collapse-inner"><div class="me-text">
-        <p>After a car accident in college, I had to stop playing volleyball. I wanted to try a new sport, so I joined the judo team. I came to love how much judo brings together: technique, discipline, conditioning, flexibility, strength, and quick thinking. I’m grateful to Coach Pan (潘明舉) for teaching me and to my teammates for all the hours we spent training together.</p>
+S = []
+S.append(section(1, 'ballet', 'Ballet', 'Me at the Barre', 'Ten years of ballet, 2009 to 2018.', '''
+        <div class="duo">
+          <canvas class="sketch" data-sketch="ballet" role="img" aria-label="A loose pencil sketch of a ballerina turning in place, looping."></canvas>
+          <div class="me-text"><p>I studied ballet at Rose Historic Site – Tsai Jui-yueh Dance Research Institute from 2009 to 2018. I loved dancing and still look back fondly on those years.</p></div>
+        </div>'''))
+S.append(section(2, 'judo', 'Judo', 'Me on the Mat', 'Women’s 52 kg, and three national results in 2025.', '''
+        <div class="duo flip-cols">
+          <div class="me-text">
+            <p>After a car accident in college, I had to stop playing volleyball. I wanted to try a new sport, so I joined the judo team. I came to love how much judo brings together: technique, discipline, conditioning, flexibility, strength, and quick thinking. I’m grateful to Coach Pan (潘明舉) for teaching me and to my teammates for all the hours we spent training together.</p>
+          </div>
+          <canvas class="sketch wide" data-sketch="judo" role="img" aria-label="A loose pencil sketch of two judoka: one turns in and throws the other with tai-otoshi, looping."></canvas>
+        </div>
         <div class="board">
           <p class="kg">52<span>kg</span></p>
           <ol class="results">
@@ -41,58 +39,58 @@ judo = section(2, 'judo', 'Judo', 'Me on the Mat', 'Women’s 52 kg, and three n
             <li><b>5th Place</b><span>2025 National Intercollegiate Athletic Games</span><i>Women’s 52 kg, Open Division</i></li>
           </ol>
         </div>
-        <div class="ph-row four">''' + ''.join(photo(f'judo-{n}.jpg', f'Judo photo {n}') for n in range(1, 5)) + '''</div>
-      </div></div></div>
-      <canvas class="sketch" data-sketch="judo" width="520" height="420" role="img" aria-label="A loose pencil sketch of two judoka: one turns in and throws the other with tai-otoshi, looping."></canvas>
-    </div>''', 'right')
-
-gym = section(3, 'gym', 'Weight Training', 'Me in the Gym', 'Four InBody check-ins on a figure you can turn.', '''
-    <div class="collapse" id="gym-body"><div class="collapse-inner">
-      <div class="me-text wide"><p>I started lifting regularly in 2025. It has made me stronger and given me time to clear my head. I love hitting a new personal record, and I’ve come to enjoy the training itself. While I’m in graduate school in the U.S., I’d like to earn a personal training certification through ISSA or NASM.</p></div>
-      <div class="cloud-wrap">
-        <div class="cloud" tabindex="0" role="slider" aria-label="Training check-in. Drag, swipe or use the arrow keys to turn the figure." aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="February 10, 2025">
-          <canvas class="cloud-canvas" aria-hidden="true"></canvas>
-          <p class="cloud-hint">Rotate to explore four training check-ins.</p>
-        </div>
-        <div class="readings" aria-live="polite">
-          <div class="dates" role="group" aria-label="Check-in dates">
-            <button type="button" data-i="0" aria-pressed="true">Feb 10, 2025</button>
-            <button type="button" data-i="1" aria-pressed="false">Apr 27, 2025</button>
-            <button type="button" data-i="2" aria-pressed="false">Mar 1, 2026</button>
-            <button type="button" data-i="3" aria-pressed="false">May 1, 2026</button>
+        <div class="ph-row four">''' + ''.join(photo(f'judo-{n}.jpg', f'Judo photo {n}') for n in range(1, 5)) + '</div>'))
+S.append(section(3, 'gym', 'Weight Training', 'Me in the Gym', 'Four InBody check-ins on a figure you can turn.', '''
+        <div class="me-text wide"><p>I started lifting regularly in 2025. It has made me stronger and given me time to clear my head. I love hitting a new personal record, and I’ve come to enjoy the training itself. While I’m in graduate school in the U.S., I’d like to earn a personal training certification through ISSA or NASM.</p></div>
+        <div class="cloud-wrap">
+          <div class="cloud" tabindex="0" role="slider" aria-label="Training check-in. Drag, swipe or use the arrow keys to turn the figure." aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="February 10, 2025">
+            <canvas class="cloud-canvas" aria-hidden="true"></canvas>
+            <p class="cloud-hint">Rotate to explore four training check-ins.</p>
           </div>
-          <p class="r-date"></p>
-          <dl class="r-list">
-            <div><dt>Body weight</dt><dd><span class="v" data-k="w"></span><span class="u">kg</span><span class="d" data-k="w"></span></dd></div>
-            <div><dt>Skeletal muscle mass</dt><dd><span class="v" data-k="m"></span><span class="u">kg</span><span class="d" data-k="m"></span></dd></div>
-            <div><dt>Body fat mass</dt><dd><span class="v" data-k="f"></span><span class="u">kg</span><span class="d" data-k="f"></span></dd></div>
-            <div><dt>Body fat</dt><dd><span class="v" data-k="p"></span><span class="u">%</span><span class="d" data-k="p"></span></dd></div>
-          </dl>
-          <p class="r-note">InBody 270. Changes are shown against the previous check-in.</p>
+          <div class="readings" aria-live="polite">
+            <div class="dates" role="group" aria-label="Check-in dates">
+              <button type="button" data-i="0" aria-pressed="true">Feb 10, 2025</button>
+              <button type="button" data-i="1" aria-pressed="false">Apr 27, 2025</button>
+              <button type="button" data-i="2" aria-pressed="false">Mar 1, 2026</button>
+              <button type="button" data-i="3" aria-pressed="false">May 1, 2026</button>
+            </div>
+            <p class="r-date"></p>
+            <dl class="r-list">
+              <div><dt>Body weight</dt><dd><span class="v" data-k="w"></span><span class="u">kg</span><span class="d" data-k="w"></span></dd></div>
+              <div><dt>Skeletal muscle mass</dt><dd><span class="v" data-k="m"></span><span class="u">kg</span><span class="d" data-k="m"></span></dd></div>
+              <div><dt>Body fat mass</dt><dd><span class="v" data-k="f"></span><span class="u">kg</span><span class="d" data-k="f"></span></dd></div>
+              <div><dt>Body fat</dt><dd><span class="v" data-k="p"></span><span class="u">%</span><span class="d" data-k="p"></span></dd></div>
+            </dl>
+            <p class="r-note">InBody 270. Changes are shown against the previous check-in.</p>
+          </div>
+        </div>'''))
+
+# loose line drawings for the backs of the learning cards
+GLYPH = {
+ 'Ice Skating': '<path d="M22,18 C24,40 22,52 26,60 L62,60 C70,60 74,54 66,50 L46,44 C42,36 44,24 42,16 Z"/><path d="M16,72 L80,72 C84,72 86,68 84,66"/><path d="M28,62 L28,72 M60,62 L60,72"/><path d="M30,26 L40,26 M30,34 L41,34"/>',
+ 'Calisthenics': '<path d="M10,14 L86,16"/><path d="M14,10 L14,20 M82,12 L82,22"/><circle cx="48" cy="30" r="6"/><path d="M38,15 L43,26 M58,16 L53,26"/><path d="M48,36 C49,48 47,56 48,62 M48,62 C44,70 42,78 44,86 M48,62 C52,70 56,76 54,86"/>',
+ 'Skiing': '<path d="M8,76 L88,52"/><path d="M14,86 L90,62"/><path d="M84,52 C88,50 92,50 90,54 M86,62 C90,60 94,60 92,64"/><path d="M30,22 L46,80 M60,18 L64,74"/><path d="M42,72 L50,70 M60,68 L68,68"/>',
+ 'Tennis': '<ellipse cx="38" cy="34" rx="20" ry="25" transform="rotate(-28 38 34)"/><path d="M28,16 L50,52 M22,26 L44,58 M34,10 L56,46 M20,38 L60,32 M22,48 L56,42"/><path d="M50,56 L74,88"/><circle cx="76" cy="28" r="7"/><path d="M70,25 C74,28 76,32 74,35"/>',
+}
+cards = ''.join(f'''
+          <button type="button" class="card" aria-pressed="false" aria-label="{n}. Turn the card.">
+            <span class="card-in">
+              <span class="face front"><span class="cn">{n}</span><span class="tap">turn</span></span>
+              <span class="face back"><svg viewBox="0 0 96 96" aria-hidden="true"><g filter="url(#pencil-card)">{GLYPH[n]}</g></svg><span class="cn small">{n}</span></span>
+            </span>
+          </button>''' for n in ('Ice Skating', 'Calisthenics', 'Skiing', 'Tennis'))
+S.append(f'''
+    <section class="me learn" id="learning" aria-labelledby="learning-t" hidden>
+      <header class="me-head">
+        <span class="me-num" aria-hidden="true">4</span>
+        <div><p class="kick">Learning</p><h2 class="name" id="learning-t" tabindex="-1">Me, Still Learning <span class="wip">In progress</span></h2><p class="tease">The sports I’m excited to get better at. Turn each card.</p></div>
+      </header>
+      <div class="me-body">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="pencil-card"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+        <div class="cards">{cards}
         </div>
       </div>
-    </div></div>''', 'full')
-
-learning = f'''
-  <section class="me learn" id="learning" aria-labelledby="learning-t">
-    <header class="me-head">
-      <span class="me-num" aria-hidden="true">4</span>
-      <button type="button" class="card" id="learning-t" aria-pressed="false" aria-label="Me, Still Learning. In progress. Show what I am learning.">
-        <span class="card-in">
-          <span class="face front">
-            <span class="kick">Learning</span>
-            <span class="name">Me, Still Learning</span>
-            <span class="wip">In progress</span>
-            <span class="tap">Turn the card</span>
-          </span>
-          <span class="face back">
-            <span class="kick">These are the sports I’m excited to get better at</span>
-            <span class="acts"><span>Ice Skating</span><span>Calisthenics</span><span>Skiing</span><span>Tennis</span></span>
-          </span>
-        </span>
-      </button>
-    </header>
-  </section>'''
+    </section>''')
 
 hikes = [
   ('trolltunga', 'Trolltunga, Norway', 'August 2025', 'A 28 km day hike that took nine hours.', 518.7, 55.2),
@@ -105,50 +103,32 @@ pos = {h[0]: (h[4], h[5]) for h in hikes}
 route = ''
 for a, b in zip(order, order[1:]):
     (x1, y1), (x2, y2) = pos[a], pos[b]
-    mx, my = (x1 + x2) / 2, min(y1, y2) - abs(x2 - x1) * 0.18
-    route += f'<path class="route" d="M{x1},{y1} Q{mx:.1f},{my:.1f} {x2},{y2}"/>'
+    route += f'<path class="route" d="M{x1},{y1} Q{(x1+x2)/2:.1f},{min(y1,y2)-abs(x2-x1)*0.18:.1f} {x2},{y2}"/>'
 markers = ''.join(f'<g class="pin" data-h="{h[0]}" transform="translate({h[4]},{h[5]})" tabindex="0" role="button" aria-label="{e(h[1])}, {h[2]}"><circle class="halo" r="14"/><circle class="pt" r="5"/></g>' for h in hikes)
-cards = ''.join(f'''<article class="hike" data-h="{h[0]}" hidden>
-          <p class="h-date">{h[2]}</p><h3>{e(h[1])}</h3><p>{e(h[3])}</p>
-          <div class="ph-row two">{photo(h[0] + '-1.jpg', h[1] + ' photo 1')}{photo(h[0] + '-2.jpg', h[1] + ' photo 2')}</div>
-        </article>''' for h in hikes)
-grat = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="383" />' for x in range(0, 1001, 125)) + ''.join(f'<line x1="0" y1="{y:.1f}" x2="1000" y2="{y:.1f}" />' for y in [ (80 - lat) / 138 * 383.33 for lat in (60, 30, 0, -30)])
-trails = section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes, on a map.', f'''
-    <div class="collapse" id="trails-body"><div class="collapse-inner">
-      <div class="map-wrap">
+hcards = ''.join(f'''<article class="hike" data-h="{h[0]}" hidden>
+            <div><p class="h-date">{h[2]}</p><h3>{e(h[1])}</h3><p>{e(h[3])}</p></div>
+            <div class="ph-row two">{photo(h[0] + '-1.jpg', h[1] + ' photo 1')}{photo(h[0] + '-2.jpg', h[1] + ' photo 2')}</div>
+          </article>''' for h in hikes)
+grat = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="383"/>' for x in range(0, 1001, 125)) + ''.join(f'<line x1="0" y1="{(80-l)/138*383.33:.1f}" x2="1000" y2="{(80-l)/138*383.33:.1f}"/>' for l in (60, 30, 0, -30))
+S.append(section(5, 'trails', 'Trails', 'Me on the Trail', 'Four favorite hikes. Choose a marker.', f'''
         <svg class="world" viewBox="0 -10 1000 400" role="group" aria-label="World map with four hikes. Choose a marker.">
-          <g class="grat">{grat}</g>
-          <path class="land" d="{LAND}"/>
-          {route}
-          {markers}
+          <g class="grat">{grat}</g><path class="land" d="{LAND}"/>{route}{markers}
         </svg>
-        <div class="hike-cards">
-        <p class="h-hint">Choose a marker to read about the hike.</p>
-        {cards}
-        </div>
-      </div>
-      <p class="credit">Map data: Natural Earth via world-atlas.</p>
-    </div></div>''', 'full')
+        <div class="hike-cards"><p class="h-hint">Choose a marker on the map to read about the hike.</p>{hcards}</div>
+        <p class="credit">Map data: Natural Earth via world-atlas.</p>'''))
+S.append(section(6, 'volunteer', 'Volunteering', 'Me as a Volunteer', 'Two weeks in Saint-Jean-Bonnefonds, France.', '''
+        <div class="postcard">
+          <div class="pc-photos">''' + photo('volunteer-1.jpg', 'Volunteering in Saint-Jean-Bonnefonds, photo 1') + photo('volunteer-2.jpg', 'Volunteering in Saint-Jean-Bonnefonds, photo 2') + '''</div>
+          <div class="pc-text">
+            <span class="stamp" aria-hidden="true"><span>Saint-Jean-<br>Bonnefonds</span><b>2023</b></span>
+            <p>In the summer of 2023, I wanted to spend time somewhere unfamiliar and take on a role I’d never tried before. I spent two weeks volunteering in Saint-Jean-Bonnefonds, France, where I worked with other volunteers to plan walking routes and make signs so local children could walk to school together more safely.</p>
+            <svg class="walk" viewBox="0 0 300 60" aria-hidden="true"><path d="M6,44 C50,10 80,52 122,30 S196,8 236,34 S284,40 294,18"/><circle cx="6" cy="44" r="4"/><circle cx="294" cy="18" r="4"/></svg>
+          </div>
+        </div>'''))
 
-vol = section(6, 'volunteer', 'Volunteering', 'Me as a Volunteer', 'Two weeks in Saint-Jean-Bonnefonds, France.', '''
-    <div class="collapse" id="volunteer-body"><div class="collapse-inner">
-      <div class="postcard">
-        <div class="pc-photos">''' + photo('volunteer-1.jpg', 'Volunteering in Saint-Jean-Bonnefonds, photo 1') + photo('volunteer-2.jpg', 'Volunteering in Saint-Jean-Bonnefonds, photo 2') + '''</div>
-        <div class="pc-text">
-          <span class="stamp" aria-hidden="true"><span>Saint-Jean-<br>Bonnefonds</span><b>2023</b></span>
-          <p>In the summer of 2023, I wanted to spend time somewhere unfamiliar and take on a role I’d never tried before. I spent two weeks volunteering in Saint-Jean-Bonnefonds, France, where I worked with other volunteers to plan walking routes and make signs so local children could walk to school together more safely.</p>
-          <svg class="walk" viewBox="0 0 300 60" aria-hidden="true"><path d="M6,44 C50,10 80,52 122,30 S196,8 236,34 S284,40 294,18"/><circle cx="6" cy="44" r="4"/><circle cx="294" cy="18" r="4"/></svg>
-        </div>
-      </div>
-    </div></div>''', 'right')
-
-nodes = [('ballet', 'Me at the Barre', '2009–2018', 150, 120), ('judo', 'Me on the Mat', '52 kg', 395, 70), ('gym', 'Me in the Gym', 'since 2025', 640, 140),
-         ('learning', 'Me, Still Learning', 'in progress', 860, 60), ('trails', 'Me on the Trail', '4 hikes', 250, 290), ('volunteer', 'Me as a Volunteer', 'summer 2023', 735, 300)]
-edges = [(0,1),(1,2),(2,3),(0,4),(1,4),(1,5),(2,5),(3,5),(4,5),(0,2),(2,4),(3,2)]
-nodexy = [(n[3], n[4]) for n in nodes]
-net = ''.join(f'<line x1="{nodexy[a][0]}" y1="{nodexy[a][1]}" x2="{nodexy[b][0]}" y2="{nodexy[b][1]}"/>' for a, b in edges)
-netdots = ''.join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x, y in nodexy)
-netlinks = ''.join(f'<a class="node" href="#{n[0]}" style="left:{n[3]/10}%;top:{n[4]/3.6}%"><span class="nn">{e(n[1])}</span><span class="nd">{e(n[2])}</span></a>' for n in nodes)
+nodes = [('ballet', 'Me at the Barre', '2009–2018'), ('judo', 'Me on the Mat', '52 kg'), ('gym', 'Me in the Gym', 'since 2025'),
+         ('learning', 'Me, Still Learning', 'in progress'), ('trails', 'Me on the Trail', '4 hikes'), ('volunteer', 'Me as a Volunteer', 'summer 2023')]
+netlinks = ''.join(f'<a class="node" href="#{n[0]}" data-id="{n[0]}"><span class="nn">{e(n[1])}</span><span class="nd">{e(n[2])}</span></a>' for n in nodes)
 
 page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -182,27 +162,23 @@ page = f'''<!DOCTYPE html>
 
 <main id="main" class="more-main">
   <header class="more-intro">
-    <h1 class="giant">More About Me</h1>
+    <h1 class="giant"><a href="more.html" class="home-link">More About Me</a></h1>
     <p class="tagline">Outside of work and school, I’m usually moving, learning something new, or somewhere I haven’t been before.</p>
   </header>
 
-  <nav class="net" aria-label="Sections">
-    <svg viewBox="0 0 1000 360" aria-hidden="true"><g class="edges">{net}</g><g class="dots">{netdots}</g></svg>
+  <nav class="net" aria-label="Six glimpses">
+    <svg class="net-art" aria-hidden="true"><g class="edges"></g><g class="dots"></g></svg>
     {netlinks}
   </nav>
-{ballet}
-{judo}
-{gym}
-{learning}
-{trails}
-{vol}
+  <p class="net-hint">Choose a dot to take a closer look.</p>
 
-  <footer class="block outro">
-    <div class="hello">
-      <p class="spaced small">Thanks for stopping by</p>
-      <p class="reach"><span class="end-dot" aria-hidden="true"><span class="ball"></span><span class="shadow"></span></span><a href="about.html">Back to About</a></p>
+  <div class="stage-panel" id="panel" hidden>
+    <div class="panel-bar">
+      <button type="button" class="p-back">&larr; All six</button>
+      <span class="p-nav"><button type="button" class="p-prev" aria-label="Previous">&larr;</button><span class="p-count" aria-live="polite"></span><button type="button" class="p-next" aria-label="Next">&rarr;</button></span>
     </div>
-  </footer>
+{''.join(S)}
+  </div>
 </main>
 </body>
 </html>

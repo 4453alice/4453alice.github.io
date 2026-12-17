@@ -10,12 +10,12 @@ const DATA = [
 ].map((d) => ({ ...d, p: Math.round((d.f / d.w) * 1000) / 10 }));
 
 const wrap = document.querySelector('.cloud');
-const btn = document.getElementById('gym-t');
-if (wrap && btn) {
+const sec = document.getElementById('gym');
+if (wrap && sec) {
   let started = false;
   const go = () => { if (!started) { started = true; requestAnimationFrame(() => init()); } };
-  btn.addEventListener('toggled', (e) => { if (e.detail) go(); });
-  if (btn.getAttribute('aria-expanded') === 'true') go();
+  sec.addEventListener('activate', go);
+  if (!sec.hidden) go();
   render(0);   // fill the readings even before the figure loads
 }
 
@@ -107,8 +107,8 @@ function init() {
 
   const Q = Math.PI / 2;
   let yaw = 0, target = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, idx = 0;
-  const setIdx = (i) => { i = ((i % 4) + 4) % 4; if (i !== idx) { idx = i; render(i); } markMat.forEach((m, k) => m.color.set(k === i ? 0xb5653f : 0xb9bdb4)); };
-  setIdx(0); markMat[0].color.set(0xb5653f);
+  const setIdx = (i) => { i = ((i % 4) + 4) % 4; if (i !== idx) { idx = i; render(i); } markMat.forEach((m, k) => m.color.set(k === i ? 0x9f5f58 : 0xb9bdb4)); };
+  setIdx(0); markMat[0].color.set(0x9f5f58);
   const goTo = (i) => { const cur = Math.round(target / Q); let d = (((i - cur) % 4) + 4) % 4; if (d === 3) d = -1; target = (cur + d) * Q; setIdx(i); };
 
   canvas.parentElement.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastT = e.timeStamp; vel = 0; wrap.setPointerCapture(e.pointerId); });
