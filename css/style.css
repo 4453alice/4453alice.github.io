@@ -241,3 +241,17 @@ body::after {
 @media (max-aspect-ratio: 4/5) {
   .stage3d canvas { -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 72%); mask-image: linear-gradient(to bottom, #000 58%, transparent 72%); }
 }
+
+/* ---------- page transitions ---------- */
+/* leaving the homepage: labels step back while the camera moves in, then paper covers it */
+.leave-veil { position: fixed; inset: 0; z-index: 60; background: #f1f1f0; opacity: 0; pointer-events: none; }
+body.leaving .label, body.leaving .leaders, body.leaving header, body.leaving .contact, body.leaving .hint { opacity: 0; transition: opacity 0.3s; }
+/* between pages: the old page fades, the new one rises in softly (browsers that support it) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 0.3s ease both; }
+::view-transition-new(root) { animation: vt-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

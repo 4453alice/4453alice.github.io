@@ -275,3 +275,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** replace judo photo 3 with a match video; add to the Trolltunga caption that the weather was rough but seeing the fjord was a joy.
 - **Changed:** the 7.7 s screen recording (HEVC, 1474 x 836) cropped to 4:3 around the throw and re-encoded as 720 px H.264 without audio or metadata (4.8 MB to 0.1 MB), assets/more/judo-3.mp4, playing muted on a loop in the third slot. Trolltunga caption extended.
 - **Checked:** the video loads and plays; no script errors.
+
+### Page transitions
+
+- **Asked (earlier):** option A when leaving the homepage (move in on the chosen pillar), option C between inner pages (a simple fade).
+- **Changed:** choosing a pillar or its label on the homepage now hides the labels, lines and header, zooms the orthographic camera up to eight times onto that pillar while it lights up, and lays a paper-coloured veil over it before going to the page (0.84 s); a back navigation restores the homepage. Pages use cross-document view transitions: the old page fades out and the new one rises in over 0.55 s in browsers that support it, and simply loads elsewhere. Both are skipped for reduced-motion users; modifier-clicks still open new tabs.
+- **Checked:** zoom frames, navigation, back button; every page loads without script errors.

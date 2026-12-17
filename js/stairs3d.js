@@ -484,12 +484,8 @@ function endDrag(e) {
   canvas.style.cursor = active ? 'pointer' : 'grab';
   if (moved < 6 && downKey) {
     const link = labels.find((el) => el.dataset.key === downKey);
-    if (touch.matches) {
-      setActive(downKey);
-      setTimeout(() => { window.location.href = link.href; }, 450);
-    } else {
-      window.location.href = link.href;
-    }
+    setActive(downKey);
+    leaveTo(downKey, link.href);
   }
 }
 canvas.addEventListener('pointerup', endDrag);
@@ -503,7 +499,36 @@ for (const el of labels) {
   el.addEventListener('focus', () => setActive(key));
   el.addEventListener('blur', () => setActive(null));
 }
-window.addEventListener('pageshow', () => setActive(null));
+window.addEventListener('pageshow', () => { setActive(null); resetLeave(); });
+
+// ---------- leaving: the camera moves in on the chosen pillar, then the page goes ----------
+let leaving = null;
+const veil = document.createElement('div');
+veil.className = 'leave-veil';
+document.body.appendChild(veil);
+function leaveTo(key, href) {
+  if (leaving) return;
+  if (reduceMotion) { window.location.href = href; return; }
+  const a = pillars[key].group.localToWorld(pillars[key].anchor.clone()).applyMatrix4(camera.matrixWorldInverse);
+  leaving = { start: performance.now(), href, cx: a.x, cy: a.y, L: camera.left, R: camera.right, T: camera.top, B: camera.bottom, key };
+  document.body.classList.add('leaving');
+  veil.animate([{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }], { duration: 820, easing: 'ease-in', fill: 'forwards' });
+  setTimeout(() => { window.location.href = href; }, 840);
+}
+function resetLeave() {
+  if (!leaving) return;
+  leaving = null;
+  document.body.classList.remove('leaving');
+  veil.getAnimations().forEach((x) => x.cancel());
+  resize();
+}
+for (const el of labels) {
+  el.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // new tab: leave it alone
+    e.preventDefault();
+    leaveTo(el.dataset.key, el.href);
+  });
+}
 
 // ---------- loop ----------
 const clock = new THREE.Clock();
@@ -537,6 +562,15 @@ function frame() {
     p.edgeMat.opacity = 0.45 + 0.4 * p.glow;
   }
 
+  if (leaving) {
+    const t = Math.min(1, (performance.now() - leaving.start) / 820);
+    const z = 1 + 7 * (t * t * (3 - 2 * t));   // zoom in up to 8x on the pillar
+    const L = leaving;
+    camera.left = L.cx + (L.L - L.cx) / z; camera.right = L.cx + (L.R - L.cx) / z;
+    camera.top = L.cy + (L.T - L.cy) / z; camera.bottom = L.cy + (L.B - L.cy) / z;
+    camera.updateProjectionMatrix();
+    for (const [k, p] of Object.entries(pillars)) if (k === L.key) p.glow = Math.max(p.glow, 1);
+  }
   renderer.render(scene, camera);
   drawLeaders();
   requestAnimationFrame(frame);
