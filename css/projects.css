@@ -121,17 +121,31 @@
 .p-gallery.lead3 .p-shot:first-child { grid-row: span 3; }
 /* 6. the analysis page leads; the cover sits small beside it */
 .p-gallery.lead-wide { grid-template-columns: 2.2fr 1fr; }
-.p-demo { margin: 0.4rem 0 1.2rem; max-width: 34rem; }
+.p-demo { margin: 0.4rem 0 1.2rem; max-width: 26rem; cursor: default; }
+.p-demo figcaption { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; padding: 0.45rem 0 0; background: #f4f4f2; }
 /* 10. the poster stays folded until asked for */
 .p-fold { margin-top: 2rem; }
-.p-gallery.fold { margin-top: 1rem; grid-template-columns: minmax(0, 22rem); }
+.p-gallery.fold { margin-top: 1rem; grid-template-columns: minmax(0, 26rem); }
 
-/* 8. a hand-drawn ring around the daily limit */
-.ring { position: relative; white-space: nowrap; }
-.ring svg { position: absolute; left: -14%; top: -42%; width: 128%; height: 184%; overflow: visible; pointer-events: none; }
-.ring path { fill: none; stroke: #ff6a13; stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+/* galleries set to the right of the column */
+.p-gallery.right { margin-left: auto; justify-content: end; }
+.p-fold.right, .p-gallery.fold.right { margin-left: auto; }
+/* Make-A-Thon: slides stacked in one column, photos in the other, aligned right */
+.p-gallery.split { width: min(100%, 34rem); grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 0.55rem; align-items: start; }
+.p-gallery.split .p-shot { grid-row: auto; }
+.p-gallery.split .p-shot:nth-child(n+4) { grid-column: 2; }
+/* Red Cross: one column, between the two earlier sizes */
+.p-gallery.column { grid-template-columns: minmax(0, 18rem); gap: 0.55rem; }
+.p-gallery.column .p-shot:first-child { grid-row: auto; }
+
+/* 8. a coloured-pencil ring drawn under the daily limit */
+.ring { position: relative; white-space: nowrap; z-index: 0; }
+.ring svg { position: absolute; left: -14%; top: -42%; width: 128%; height: 184%; overflow: visible; pointer-events: none; z-index: -1; }
+.ring path { fill: none; stroke: #ff6a13; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.95; }
+.ring path.second { stroke-width: 1.4; opacity: 0.45; }
 @media (prefers-reduced-motion: no-preference) {
   .project:not([hidden]) .ring path { animation: ring 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.7s both; }
+  .project:not([hidden]) .ring path.second { animation-delay: 1.3s; }
 }
 @keyframes ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (max-width: 760px) {
@@ -139,4 +153,8 @@
   .p-gallery.six .p-shot, .p-gallery.six .p-shot:nth-child(n+4) { grid-column: auto; }
   .p-gallery.six .p-shot:first-child { grid-column: 1 / -1; }
   .p-gallery.lead3 .p-shot:first-child { grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .p-gallery.split { width: 100%; }
+  .p-gallery.column { grid-template-columns: minmax(0, 100%); }
 }

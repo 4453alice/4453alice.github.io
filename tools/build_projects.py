@@ -12,7 +12,7 @@ proj(slug='spoonsaver', num=2, title='Carle Illinois Patient-Centered Health Mak
   sections=[('The Challenge', ['Hosted by the Carle Illinois College of Medicine at the University of Illinois Urbana-Champaign, this two-day Make-A-Thon brought together students from medicine, business, engineering, and design. Each team was paired with a patient and had 24 hours to understand the challenges the patient faced in daily life, explore possible solutions, and build a prototype.']),
             ('My Role', ['As a member of the business team, I helped generate design ideas and brought together input from across the team to decide which concepts to test. I also helped test the prototype against the needs we identified in the patient interviews. For the final pitch, I designed slide visuals to explain how the hardware worked and estimated the U.S. market opportunity across three customer segments.']),
             ('Pitch Deck', ['SpoonSaver is a wearable prototype designed to provide adjustable support for the lower back, pelvis, and hips of people with hypermobile Ehlers-Danlos syndrome (hEDS). It uses sensors to detect movement and muscle activity, then adjusts the firmness of its inflatable supports during everyday tasks such as standing up, lifting, and climbing stairs.'])],
-  gal='six small', media=[('slide-10.jpg',1500,844,'Pitch slide: two sensors, muscle activity and movement, decide when the garment firms up.'),
+  gal='split right', media=[('slide-10.jpg',1500,844,'Pitch slide: two sensors, muscle activity and movement, decide when the garment firms up.'),
          ('slide-18.jpg',1500,844,'Pitch slide: the U.S. market opportunity across three customer segments.'),
          ('slide-14.jpg',1500,844,'Pitch slide: the companion app shows the effort her body hides.'),
          ('team-at-work.jpg',1400,1050,'The team sketching ideas on a whiteboard during the Make-A-Thon.'),
@@ -31,8 +31,8 @@ proj(slug='prudential', num=4, title='AI-Powered Maternity Protection Insurance'
   sections=[('The Challenge', ['Women face real gaps in insurance coverage across the fertility and pregnancy journey, from egg-freezing to postpartum, yet most products stay static and only pay out after something goes wrong. Our team set out to design a product that supports women earlier and more actively, competing against 200 proposals.']),
             ('My Role', ['As team lead of a three-person cross-disciplinary team, I set the product direction, integrated each member’s work into one coherent pitch, and kept the team aligned through to the final presentation. I focused on framing the concept and building a product that started from a genuine, underserved need.']),
             ('How We Designed It', ['We built a participatory insurance product powered by AI-driven risk assessment, scoring pregnancy-related risks to recommend tiered coverage and offering risk warnings and health guidance along the way rather than only paying out after the fact. To keep it trustworthy, we grounded the risk scoring in cited clinical sources and built in explainable AI so a user could understand why her score changed. The work placed 2nd among 200 proposals and secured a USD 3,000 development grant.'])],
-  gal='lead3 small', media=[('team.jpg',1400,1049,'The team celebrating with the second-place award.'),
-         ('award-stage.jpg',1400,936,'Winning teams on stage at the Prudential Innovation Lab awards.'),
+  gal='lead3 small', media=[('award-stage.jpg',1400,936,'Winning teams on stage at the Prudential Innovation Lab awards.'),
+         ('team.jpg',1400,1049,'The team celebrating with the second-place award.'),
          ('pitch-2.jpg',1400,644,'The team presenting together during the final pitch.'),
          ('pitch-1.jpg',1400,644,'Alice delivering the final pitch on stage.')],
   caption='Delivering our final pitch at the Prudential Innovation Lab Competition, where we placed 2nd among 200 teams.', links=[])
@@ -49,16 +49,23 @@ proj(slug='red-cross', num=6, title='Red Cross Integrated Marketing Collaboratio
   sections=[('The Challenge', ['The Red Cross wanted to raise both donations and volunteer numbers. Our audience research surfaced the real bottleneck, that even people willing to give often did not know what the organization actually did, so the deeper problem was low familiarity and affinity long before the moment of donation, not persuasion at it.']),
             ('How We Designed It', ['We reframed the brief around volunteer growth to steadily build awareness and affinity, which would strengthen donations over time. For the campaign, we partnered with Uber as the channel and turned disaster preparedness into something people would actually want to try. Users play a lighthearted “disaster prep supermarket” game, racing against a timer to pick the right emergency supplies, then move straight from the game into Uber Eats to add a Red Cross recommended emergency kit to their cart in one click.',
                                     'By pairing a familiar, convenient channel with a playful experience, we closed the gap between knowing preparedness matters and actually doing it. Our proposal placed 2nd, and the Red Cross team valued the creativity and the reasoning behind it.'])],
-  gal='small', media=[('prep-game.jpg',1400,793,'Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer.'),
+  gal='column', media=[('prep-game.jpg',1400,793,'Campaign concept: the disaster prep supermarket game, picking emergency supplies against a timer.'),
          ('uber-kit.jpg',1400,790,'Campaign concept: adding a Red Cross recommended emergency kit in Uber Eats in one click.')],
   links=[])
 proj(slug='academic-performance', num=7, title='Factors Influencing Academic Performance', short='What Shapes Academic Performance', meta='Selected for the AI Innofest Exhibition · Oct–Dec 2024',
   sections=[('The Challenge', ['Student performance is shaped by many factors at once, from family background and study habits to social life and health, but it is hard to tell which ones actually matter most. Using a public dataset of 5,000-plus student records, we set out to identify the strongest predictors of final grades and to build a model that could flag students at academic risk early.']),
             ('How We Analyzed It', ['We cleaned and prepared the data in RapidMiner, then used linear regression to rank how strongly each factor related to final grades. We trained and compared four models, Linear Regression, Random Forest, Gradient Boosted Trees, and Neural Net, using cross-validation to keep the results reliable on a relatively small sample. The Neural Net performed best and became our final prediction model. Our analysis was selected for the university’s AI Innofest Exhibition, a showcase of 100 student AI projects.'])],
-  gal='fold', media=[('poster.jpg',1130,1600,'The exhibition poster: the secret behind the grades, what really shapes your academic performance.')],
+  gal='fold right', media=[('poster.jpg',1130,1600,'The exhibition poster: the secret behind the grades, what really shapes your academic performance.')],
   links=[])
 
-RING = '<span class="ring">25 grams<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M9,23 C6,9 38,3 61,4 C86,5 98,13 96,23 C94,34 67,38 45,37 C21,36 4,31 6,21 C7,14 17,9 30,7"/></svg></span>'
+RING = ('<span class="ring">25 grams<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'
+  '<defs><filter id="pencil" x="-10%" y="-30%" width="120%" height="160%">'
+  '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>'
+  '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/>'
+  '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="grain"/>'
+  '<feComposite in="d" in2="grain" operator="in"/></filter></defs>'
+  '<g filter="url(#pencil)"><path pathLength="1" d="M9,23 C6,9 38,3 61,4 C86,5 98,13 96,23 C94,34 67,38 45,37 C21,36 4,31 6,21 C7,14 17,9 30,7"/>'
+  '<path class="second" pathLength="1" d="M12,21 C10,10 40,5 62,6 C84,7 96,14 94,24 C92,33 66,36 46,35 C24,34 7,29 8,20"/></g></svg></span>')
 TAGS = {'awg': 'Client Practicum', 'spoonsaver': '2nd Place', 'big-ten': 'Data Storytelling', 'prudential': '2nd of 200 Proposals', 'a-day-in-sugar': 'Interactive Website', 'red-cross': '2nd Place', 'academic-performance': 'AI Innofest Exhibition'}
 e = lambda s: html.escape(s, quote=True)
 def article(p):
@@ -68,7 +75,7 @@ def article(p):
         body = []
         for t in paras:
             if t == '__AWGDEMO__':
-                body.append('<p class="p-sub">When the Data Can Show What Changed</p>\n      <a class="p-shot p-demo" href="assets/projects/awg/demo.png" target="_blank" rel="noopener"><img src="assets/projects/awg/demo.png" width="1400" height="1083" loading="lazy" alt="Demo of the pricing assistant. Asked how the Cola tier mix moved over six quarters, it answers that the mix stayed essentially flat, shows a table of share of sales, dollar sales and cases shipped by quarter and brand tier, lists its assumptions, and offers an Inspector panel showing each step it took."></a>')
+                body.append('<p class="p-sub">When the Data Can Show What Changed</p>\n      <figure class="p-shot p-demo"><img src="assets/projects/awg/demo.jpg" width="1000" height="774" loading="lazy" alt="Demo of the pricing assistant answering how a product category&#39;s tier mix moved over six quarters: a written answer, a table by quarter and brand tier, its stated assumptions, and an Inspector panel. The answer and figures are blurred to protect client data."><figcaption>Client figures blurred.</figcaption></figure>')
             else:
                 para = e(t).replace('25 grams', RING)
                 body.append(f'<p>{para}</p>')

@@ -87,7 +87,7 @@
   if (!reduce) {
     const defs = el('defs', {});
     const grad = el('radialGradient', { id: 'mist' }, defs);
-    [[0, '#ffffff', 1], [0.22, '#eef6f6', 0.95], [0.5, '#9fbcc0', 0.38], [0.78, '#386c72', 0.1], [1, '#386c72', 0]].forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, grad));
+    [[0, '#ffffff', 1], [0.22, '#eef6f6', 0.9], [0.5, '#b4cbce', 0.2], [0.78, '#386c72', 0.04], [1, '#386c72', 0]].forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, grad));
     const blur = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
     el('feGaussianBlur', { stdDeviation: 4 }, blur);
     const glow = el('circle', { r: 30, fill: 'url(#mist)', filter: 'url(#soft)', class: 'mist', opacity: 0 });
