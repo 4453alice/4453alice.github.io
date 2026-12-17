@@ -257,3 +257,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 
 - **Asked:** play a Trolltunga video on a loop.
 - **Changed:** the first Trolltunga slot is now a silent, looping, inline video that loads assets/more/trolltunga.mp4 when present, plays only while on screen, and stays still for reduced-motion users; a placeholder shows until the file exists.
+
+### More About Me: Trolltunga video and a self-turning figure
+
+- **Asked:** compress and loop the Trolltunga video; make the training figure turn slowly on its own with the readings following it.
+- **Changed:** the 6.8 s 1080p HEVC clip re-encoded as 960 px H.264 at 24 fps without audio or metadata (7.6 MB to 0.9 MB), saved as assets/more/trolltunga.mp4. The point-cloud figure now turns at 0.2 rad/s, so the side facing the viewer, and the readings, move to the next check-in about every eight seconds; dragging, arrow keys or a date button take over and the turning resumes 4.5 s later; it stays still for reduced-motion users.
+- **Checked:** readings advance in order over 24 s; video loads and plays; no script errors.

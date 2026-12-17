@@ -107,11 +107,15 @@ function init() {
 
   const Q = Math.PI / 2;
   let yaw = 0, target = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, idx = 0;
+  // turns on its own, slowly; any touch pauses it for a few seconds
+  const SPIN = 0.2;   // radians per second, about eight seconds per check-in
+  let resumeAt = 0;
+  const hold = () => { resumeAt = performance.now() + 4500; };
   const setIdx = (i) => { i = ((i % 4) + 4) % 4; if (i !== idx) { idx = i; render(i); } markMat.forEach((m, k) => m.color.set(k === i ? 0x9f5f58 : 0xb9bdb4)); };
   setIdx(0); markMat[0].color.set(0x9f5f58);
   const goTo = (i) => { const cur = Math.round(target / Q); let d = (((i - cur) % 4) + 4) % 4; if (d === 3) d = -1; target = (cur + d) * Q; setIdx(i); };
 
-  canvas.parentElement.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastT = e.timeStamp; vel = 0; wrap.setPointerCapture(e.pointerId); });
+  canvas.parentElement.addEventListener('pointerdown', (e) => { hold(); dragging = true; lastX = e.clientX; lastT = e.timeStamp; vel = 0; wrap.setPointerCapture(e.pointerId); });
   wrap.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const dx = e.clientX - lastX, dt = Math.max(1, e.timeStamp - lastT);
@@ -123,14 +127,15 @@ function init() {
     if (!dragging) return; dragging = false;
     if (e.timeStamp - lastT > 160) vel = 0;
     const k = Math.round((yaw + Math.max(-3, Math.min(3, vel)) * 0.25) / Q);
-    target = k * Q; setIdx(k);
+    target = k * Q; setIdx(k); hold();
   };
   wrap.addEventListener('pointerup', release); wrap.addEventListener('pointercancel', release);
   wrap.addEventListener('keydown', (e) => {
+    hold();
     if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { goTo(idx + 1); e.preventDefault(); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { goTo(idx - 1); e.preventDefault(); }
   });
-  document.querySelectorAll('.dates button').forEach((b) => b.addEventListener('click', () => goTo(+b.dataset.i)));
+  document.querySelectorAll('.dates button').forEach((b) => b.addEventListener('click', () => { hold(); goTo(+b.dataset.i); }));
 
   const resize = () => {
     const r = wrap.getBoundingClientRect();
@@ -143,6 +148,11 @@ function init() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function tick(now) {
     const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+    if (!dragging && !reduce && visible && now > resumeAt) {
+      // drift: the target moves on steadily, and the readings follow the side facing you
+      target += SPIN * dt;
+      setIdx(Math.round(target / Q));
+    }
     if (!dragging) yaw += (target - yaw) * (reduce ? 1 : 1 - Math.pow(0.004, dt));
     fig.rotation.y = yaw;
     if (visible) renderer.render(scene, camera);
