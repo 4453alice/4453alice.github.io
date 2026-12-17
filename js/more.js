@@ -4,8 +4,29 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- learning: each card clears to show the sport ----------
-  // tap shows one card's name on touchscreens; hover does it with a pointer
-  document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => { const on = !c.classList.contains('on'); document.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.toggle('on', on); }));
+  // hover (or a first tap on a touchscreen) clears the photo and shows the name;
+  // a click, or a second tap, plays a short practice video inside the card
+  const cards = [...document.querySelectorAll('.card')];
+  const hoverable = window.matchMedia('(hover: hover)');
+  const stop = (c) => { c.classList.remove('playing'); c.setAttribute('aria-pressed', 'false'); const v = c.querySelector('video'); if (v) v.pause(); };
+  const play = (c) => {
+    cards.forEach((x) => { if (x !== c) { stop(x); x.classList.remove('on'); } });
+    const v = c.querySelector('video');
+    if (!v.src) v.src = v.dataset.src;
+    c.classList.add('playing', 'on'); c.setAttribute('aria-pressed', 'true');
+    v.currentTime = 0; v.play().catch(() => {});
+  };
+  cards.forEach((c) => {
+    const toggle = () => {
+      if (c.classList.contains('playing')) { stop(c); return; }
+      if (!hoverable.matches && !c.classList.contains('on')) { cards.forEach((x) => { stop(x); x.classList.remove('on'); }); c.classList.add('on'); return; }
+      play(c);
+    };
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+  // leaving the section stops any video
+  document.querySelectorAll('.node, .p-back, .p-prev, .p-next').forEach((b) => b.addEventListener('click', () => cards.forEach(stop)));
 
   // ---------- photos show up as soon as the files exist ----------
   document.querySelectorAll('.ph[data-src]').forEach((fig) => {

@@ -76,17 +76,19 @@ GLYPH = {
 }
 SLUG = {'Ice Skating': 'skating', 'Calisthenics': 'calisthenics', 'Snowboarding': 'snowboarding', 'Tennis': 'tennis'}
 cards = ''.join(f'''
-          <figure class="card" tabindex="0" aria-label="{k:02d}. {n}">
+          <figure class="card" tabindex="0" role="button" aria-pressed="false" aria-label="{k:02d}. {n}. Play a short video of me practising.">
             <svg class="fallback" viewBox="0 0 96 96" aria-hidden="true">{GLYPH[n]}</svg>
             <span class="bg" style="background-image:url(assets/more/learn-{SLUG[n]}.jpg)"></span>
+            <video muted loop playsinline preload="none" data-src="assets/more/learn-{SLUG[n]}.mp4" aria-hidden="true"></video>
             <span class="no" aria-hidden="true">{k:02d}</span>
+            <span class="play" aria-hidden="true"></span>
             <figcaption class="cn">{n}</figcaption>
           </figure>''' for k, n in enumerate(('Ice Skating', 'Calisthenics', 'Snowboarding', 'Tennis'), 1))
 S.append(f'''
     <section class="me learn" id="learning" aria-labelledby="learning-t" hidden>
       <header class="me-head">
         <span class="me-num" aria-hidden="true">4</span>
-        <div><p class="kick">Learning</p><h2 class="name" id="learning-t" tabindex="-1">Me, Still Learning <span class="wip" aria-label="In progress"><span>In progress</span></span></h2><p class="tease">The sports I’m excited to get better at.</p></div>
+        <div><p class="kick">Learning</p><h2 class="name" id="learning-t" tabindex="-1">Me, Still Learning <span class="wip" aria-label="In progress"><span>In progress</span></span></h2><p class="tease">The sports I’m excited to get better at. Choose one to watch me practise.</p></div>
       </header>
       <div class="me-body">
         <div class="cards">{cards}

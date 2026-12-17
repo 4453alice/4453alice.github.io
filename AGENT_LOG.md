@@ -298,3 +298,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 
 - **Asked:** remove the line under the title.
 - **Changed:** the visible tagline is gone (kept only as the page description for search engines); the network lays out from the title alone.
+
+### More About Me: practice videos on the learning cards
+
+- **Asked:** keep the hover reveal, and play a practice video inside the card when one is chosen (option B).
+- **Changed:** four square clips (tennis, skating, snowboarding, calisthenics) trimmed to 8 s at most, 480 x 480 H.264 without audio or metadata (5 to 28 MB down to 0.1 to 0.6 MB), loaded only when first played. A click or Enter plays the clip inside the card with the name over it, and stops any other; clicking again stops it; leaving the section stops all. On touchscreens the first tap reveals the name and the second plays. A small play mark shows on hover.
+- **Checked:** desktop hover, play and switch; phone two-tap; no script errors.
