@@ -3,8 +3,9 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- learning: each card turns over on its own ----------
-  document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+  // ---------- learning: each card clears to show the sport ----------
+  // tap shows one card's name on touchscreens; hover does it with a pointer
+  document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => { const on = !c.classList.contains('on'); document.querySelectorAll('.card').forEach((x) => x.classList.remove('on')); c.classList.toggle('on', on); }));
 
   // ---------- photos show up as soon as the files exist ----------
   document.querySelectorAll('.ph[data-src]').forEach((fig) => {

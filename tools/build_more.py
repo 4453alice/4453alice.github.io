@@ -69,26 +69,22 @@ S.append(section(3, 'gym', 'Weight Training', 'Me in the Gym', 'Four InBody chec
 GLYPH = {
  'Ice Skating': '<path d="M22,18 C24,40 22,52 26,60 L62,60 C70,60 74,54 66,50 L46,44 C42,36 44,24 42,16 Z"/><path d="M16,72 L80,72 C84,72 86,68 84,66"/><path d="M28,62 L28,72 M60,62 L60,72"/><path d="M30,26 L40,26 M30,34 L41,34"/>',
  'Calisthenics': '<path d="M10,14 L86,16"/><path d="M14,10 L14,20 M82,12 L82,22"/><circle cx="48" cy="30" r="6"/><path d="M38,15 L43,26 M58,16 L53,26"/><path d="M48,36 C49,48 47,56 48,62 M48,62 C44,70 42,78 44,86 M48,62 C52,70 56,76 54,86"/>',
- 'Skiing': '<path d="M8,76 L88,52"/><path d="M14,86 L90,62"/><path d="M84,52 C88,50 92,50 90,54 M86,62 C90,60 94,60 92,64"/><path d="M30,22 L46,80 M60,18 L64,74"/><path d="M42,72 L50,70 M60,68 L68,68"/>',
+ 'Snowboarding': '<path d="M8,76 L88,52"/><path d="M14,86 L90,62"/><path d="M84,52 C88,50 92,50 90,54 M86,62 C90,60 94,60 92,64"/><path d="M30,22 L46,80 M60,18 L64,74"/><path d="M42,72 L50,70 M60,68 L68,68"/>',
  'Tennis': '<ellipse cx="38" cy="34" rx="20" ry="25" transform="rotate(-28 38 34)"/><path d="M28,16 L50,52 M22,26 L44,58 M34,10 L56,46 M20,38 L60,32 M22,48 L56,42"/><path d="M50,56 L74,88"/><circle cx="76" cy="28" r="7"/><path d="M70,25 C74,28 76,32 74,35"/>',
 }
-SLUG = {'Ice Skating': 'skating', 'Calisthenics': 'calisthenics', 'Skiing': 'skiing', 'Tennis': 'tennis'}
+SLUG = {'Ice Skating': 'skating', 'Calisthenics': 'calisthenics', 'Snowboarding': 'snowboarding', 'Tennis': 'tennis'}
 cards = ''.join(f'''
-          <button type="button" class="card" aria-pressed="false" aria-label="Card {k}. Turn it to see the sport.">
-            <span class="card-in">
-              <span class="face front">
-                <svg class="fallback" viewBox="0 0 96 96" aria-hidden="true">{GLYPH[n]}</svg>
-                <span class="bg" style="background-image:url(assets/more/learn-{SLUG[n]}.jpg)"></span>
-                <span class="no">0{k}</span>
-              </span>
-              <span class="face back"><span class="cn">{n}</span></span>
-            </span>
-          </button>''' for k, n in enumerate(('Ice Skating', 'Calisthenics', 'Skiing', 'Tennis'), 1))
+          <figure class="card" tabindex="0" aria-label="{k:02d}. {n}">
+            <svg class="fallback" viewBox="0 0 96 96" aria-hidden="true">{GLYPH[n]}</svg>
+            <span class="bg" style="background-image:url(assets/more/learn-{SLUG[n]}.jpg)"></span>
+            <span class="no" aria-hidden="true">{k:02d}</span>
+            <figcaption class="cn">{n}</figcaption>
+          </figure>''' for k, n in enumerate(('Ice Skating', 'Calisthenics', 'Snowboarding', 'Tennis'), 1))
 S.append(f'''
     <section class="me learn" id="learning" aria-labelledby="learning-t" hidden>
       <header class="me-head">
         <span class="me-num" aria-hidden="true">4</span>
-        <div><p class="kick">Learning</p><h2 class="name" id="learning-t" tabindex="-1">Me, Still Learning <span class="wip" aria-label="In progress"><span>In progress</span></span></h2><p class="tease">The sports I’m excited to get better at. Turn each card.</p></div>
+        <div><p class="kick">Learning</p><h2 class="name" id="learning-t" tabindex="-1">Me, Still Learning <span class="wip" aria-label="In progress"><span>In progress</span></span></h2><p class="tease">The sports I’m excited to get better at.</p></div>
       </header>
       <div class="me-body">
         <div class="cards">{cards}

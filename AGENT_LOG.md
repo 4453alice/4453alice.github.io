@@ -241,3 +241,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 - **Asked:** smaller, more refined Learning cards set straight in a row (after a supplied numbered-tile reference): the front a number over a misted black-and-white photo of the sport, the back the sport's name; "In progress" handwritten and written out slowly, without the tilted dashed outline; a smaller postcard with smaller photos.
 - **Changed:** four square 8.6rem cards in one row (two by two on phones), large white numerals 01 to 04 bleeding off the bottom-right edge over a greyscale, blurred photo (assets/more/learn-skating.jpg, learn-calisthenics.jpg, learn-skiing.jpg, learn-tennis.jpg once uploaded; a blurred line drawing stands in until then); the back shows the name with a short accent rule. "In progress" is set in Architects Daughter (OFL, assets/fonts/) and revealed left to right in steps when the section opens. Postcard capped at 40rem with a narrower photo column and smaller stamp.
 - **Checked:** 1440 × 900; no script errors.
+
+### More About Me: learning cards without the flip
+
+- **Asked:** the flip showed the front numeral through the back in some browsers; choose a simpler interaction (option B: reveal in place); rename Skiing to Snowboarding.
+- **Changed:** the cards no longer turn. Each shows its numeral over a misted greyscale photo; on hover, focus or tap the photo sharpens and takes back some colour, the numeral sinks away and the sport's name rises in. No 3D, so behaviour matches across browsers. Skiing renamed to Snowboarding (photo file learn-snowboarding.jpg).
+- **Checked:** 1440 × 900 hover states; no script errors.
