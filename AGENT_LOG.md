@@ -309,3 +309,9 @@ Leader lines tangled after rotating because the four labels stayed in fixed plac
 
 - **Asked:** a misted paper effect on the calisthenics video.
 - **Changed:** while it plays, that video is softened (lower saturation and contrast, a little lighter and blurred) under a translucent paper-coloured layer with a fine grain. Applied in CSS, so the video file is unchanged.
+
+### More About Me: emphasis on skeletal muscle
+
+- **Asked:** show skeletal muscle mass in the page colour and ring 25.1 kg in coloured pencil.
+- **Changed:** the skeletal muscle row is set in #9F5F58; when the figure reaches the check-in with the highest reading (May 1, 2026, 25.1 kg) a two-pass pencil ring draws itself around the number, beneath it.
+- **Checked:** first and last check-ins; no script errors.

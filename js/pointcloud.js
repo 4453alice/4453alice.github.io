@@ -28,6 +28,13 @@ function render(i) {
     document.querySelector(`.d[data-k="${k}"]`).textContent = delta === null ? 'first' : (delta > 0 ? '+' : delta < 0 ? '−' : '±') + Math.abs(delta).toFixed(1);
   }
   document.querySelectorAll('.dates button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  // ring the highest skeletal muscle reading in coloured pencil
+  const key = document.querySelector('.r-list .key');
+  if (key) {
+    const best = Math.max(...DATA.map((x) => x.m));
+    key.classList.remove('peak'); void key.offsetWidth;
+    key.classList.toggle('peak', d.m === best);
+  }
   if (wrap) { wrap.setAttribute('aria-valuenow', String(i + 1)); wrap.setAttribute('aria-valuetext', d.long); }
 }
 

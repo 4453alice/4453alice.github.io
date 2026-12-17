@@ -59,7 +59,7 @@ S.append(section(3, 'gym', 'Weight Training', 'Me in the Gym', 'Four InBody chec
             <p class="r-date"></p>
             <dl class="r-list">
               <div><dt>Body weight</dt><dd><span class="v" data-k="w"></span><span class="u">kg</span><span class="d" data-k="w"></span></dd></div>
-              <div><dt>Skeletal muscle mass</dt><dd><span class="v" data-k="m"></span><span class="u">kg</span><span class="d" data-k="m"></span></dd></div>
+              <div class="key"><dt>Skeletal muscle mass</dt><dd><span class="ringed"><span class="v" data-k="m"></span><svg class="pencil-ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="pencil-m" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></defs><g filter="url(#pencil-m)"><path pathLength="1" d="M9,23 C6,9 38,3 61,4 C86,5 98,13 96,23 C94,34 67,38 45,37 C21,36 4,31 6,21 C7,14 17,9 30,7"/><path class="second" pathLength="1" d="M12,21 C10,10 40,5 62,6 C84,7 96,14 94,24 C92,33 66,36 46,35 C24,34 7,29 8,20"/></g></svg></span><span class="u">kg</span><span class="d" data-k="m"></span></dd></div>
               <div><dt>Body fat mass</dt><dd><span class="v" data-k="f"></span><span class="u">kg</span><span class="d" data-k="f"></span></dd></div>
               <div><dt>Body fat</dt><dd><span class="v" data-k="p"></span><span class="u">%</span><span class="d" data-k="p"></span></dd></div>
             </dl>
